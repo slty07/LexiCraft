@@ -23,6 +23,7 @@ A local-first editorial reading vocabulary training web app featuring sense reco
 - **Non-Modal Split-Drawer Nuance Workbench**: 5-level discrete 2D spectrum plot (connotation × formality, colorblind-safe dual color + shape encoding), live sentence swap sandbox (`1`–`4` hotkeys), comparison matrix with click-any-word lookup, and optional BYOK follow-up Q&A.
 - **Meara Stratified Self-Calibration**: 50-word random draw from an 80-real + 20-pseudoword pool, high-band 4-item spot check, false-alarm validity guard (>30%), Wilson 95% confidence interval + PAV monotonic smoothing (no fabricated vocabulary-size numbers).
 - **FSRS Spaced Repetition & Offline Quick Review**: Deterministic replay from local IndexedDB attempt logs, same-day deduplication, first-encounter anchoring, rolling 2–3 set dynamic band advice, and zero-API offline quick review rotating sentences across sets and parts.
+- **Offline EN-ZH Click-to-Lookup**: 4-tier lookup (active/library sets → lazy-loaded 20.7k-word offline EN-ZH dictionary derived from BSD-3-Clause [english-vocabulary](./THIRD_PARTY_NOTICES.md) → 3.5s timeout remote fallback → Youdao / Cambridge links).
 - **4-Protocol BYOK & Zero-API Prompt Import**: Supports OpenAI-compatible, Gemini native, Anthropic native, and local Ollama protocols, plus built-in Prompt copying and manual JSON import (`jsonrepair` + Zod + semantic validation).
 
 ## Local Development

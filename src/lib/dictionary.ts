@@ -1,5 +1,6 @@
 import type { AnyVocabSetV2, ConnotationLevel } from '@/schemas/vocabSet';
 import { getLookupCandidates, lemmatizeWord, normalizeWordToken } from '@/lib/lemmatizer';
+import { lookupOfflineDict } from '@/lib/offlineDict';
 import {
   getCachedDictEntry,
   getDefaultStores,
@@ -23,8 +24,18 @@ export interface LocalWordLookupResult {
   example?: string;
   exampleZh?: string;
   isTargetWord: boolean;
+  fromOtherSet?: boolean;
   /** Other lemmas from the same contrast pool (local near-synonym evidence for Wordbook planner). */
   poolPeers: string[];
+}
+
+export interface OfflineDictLookupResult {
+  tier: 'L1_OFFLINE_DICT';
+  queriedWord: string;
+  word: string;
+  lemma: string;
+  ipa: string;
+  zhGloss: string;
 }
 
 export interface RemoteWordLookupResult {
@@ -49,6 +60,7 @@ export interface FallbackWordLookupResult {
 
 export type WordLookupResult =
   | LocalWordLookupResult
+  | OfflineDictLookupResult
   | RemoteWordLookupResult
   | FallbackWordLookupResult;
 
@@ -66,17 +78,12 @@ function collectPoolPeersForWord(lemma: string, vocabSet: AnyVocabSetV2): string
   return Array.from(peers);
 }
 
-/**
- * L1 zero-latency lookup against the active v2 set (targetWords + all Part 2/3 contrast pools).
- */
-export function lookupLocalWord(
+function searchSingleVocabSet(
   rawWord: string,
-  vocabSet?: AnyVocabSetV2 | null,
+  candidates: Set<string>,
+  vocabSet: AnyVocabSetV2,
+  fromOtherSet: boolean,
 ): LocalWordLookupResult | null {
-  if (!vocabSet) return null;
-  const candidates = new Set(getLookupCandidates(rawWord));
-  if (candidates.size === 0) return null;
-
   // 1. Check targetWords
   for (const entry of vocabSet.targetWords) {
     const entryNorm = normalizeWordToken(entry.word);
@@ -97,6 +104,7 @@ export function lookupLocalWord(
         example: entry.example,
         exampleZh: entry.exampleZh,
         isTargetWord: true,
+        fromOtherSet,
         poolPeers: collectPoolPeersForWord(lemmaNorm, vocabSet),
       };
     }
@@ -123,9 +131,37 @@ export function lookupLocalWord(
           register: cw.register,
           collocations: cw.goodCollocations,
           isTargetWord: cw.isTarget,
+          fromOtherSet,
           poolPeers: peers,
         };
       }
+    }
+  }
+
+  return null;
+}
+
+/**
+ * L1 zero-latency lookup: searches active v2 set first, then falls back across allSets (built-in + custom).
+ */
+export function lookupLocalWord(
+  rawWord: string,
+  vocabSet?: AnyVocabSetV2 | null,
+  allSets?: AnyVocabSetV2[],
+): LocalWordLookupResult | null {
+  const candidates = new Set(getLookupCandidates(rawWord));
+  if (candidates.size === 0) return null;
+
+  if (vocabSet) {
+    const activeHit = searchSingleVocabSet(rawWord, candidates, vocabSet, false);
+    if (activeHit) return activeHit;
+  }
+
+  if (allSets && allSets.length > 0) {
+    for (const s of allSets) {
+      if (vocabSet && s.id === vocabSet.id) continue;
+      const hit = searchSingleVocabSet(rawWord, candidates, s, true);
+      if (hit) return hit;
     }
   }
 
@@ -174,11 +210,15 @@ export async function lookupWord(
   rawWord: string,
   options?: {
     vocabSet?: AnyVocabSetV2 | null;
+    allSets?: AnyVocabSetV2[];
     stores?: LexiDbStores;
     fetchImpl?: typeof fetch;
+    skipOfflineDict?: boolean;
+    remoteTimeoutMs?: number;
   },
 ): Promise<WordLookupResult> {
-  const localHit = lookupLocalWord(rawWord, options?.vocabSet);
+  // L1: Active set -> All sets in library
+  const localHit = lookupLocalWord(rawWord, options?.vocabSet, options?.allSets);
   if (localHit) return localHit;
 
   const lemma = lemmatizeWord(rawWord);
@@ -193,8 +233,24 @@ export async function lookupWord(
     };
   }
 
+  // L1.5: Lazy-loaded built-in offline EN-ZH reading dictionary (100% offline, Mainland-ready)
+  if (!options?.skipOfflineDict) {
+    const offlineHit = await lookupOfflineDict(candidates);
+    if (offlineHit) {
+      return {
+        tier: 'L1_OFFLINE_DICT',
+        queriedWord: rawWord,
+        word: offlineHit.word,
+        lemma: offlineHit.word,
+        ipa: offlineHit.ipa,
+        zhGloss: offlineHit.zhGloss,
+      };
+    }
+  }
+
   const stores = options?.stores ?? getDefaultStores();
 
+  // L2 Cache: IndexedDB
   for (const cand of candidates) {
     try {
       const cached = await getCachedDictEntry(cand, stores);
@@ -213,13 +269,18 @@ export async function lookupWord(
     }
   }
 
+  // L2 Remote: Free Dictionary API with strict 3.5s abort timeout so Mainland networks never hang
   const fetchFn = options?.fetchImpl ?? globalThis.fetch;
+  const timeoutMs = options?.remoteTimeoutMs ?? 3500;
   let hadNetworkFailure = false;
 
   for (const cand of candidates) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const resp = await fetchFn(
         `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cand)}`,
+        { signal: controller.signal },
       );
       if (!resp.ok) continue;
       const json = (await resp.json()) as RawFreeDictEntry[];
@@ -244,6 +305,8 @@ export async function lookupWord(
     } catch {
       hadNetworkFailure = true;
       break;
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -253,7 +316,7 @@ export async function lookupWord(
     lemma,
     reason: hadNetworkFailure ? 'network_error' : 'not_found',
     message: hadNetworkFailure
-      ? '当前离线或无法连接公开词典接口，已保留词形还原结果（P1 接入 BYOK 后可按语境精讲）。'
-      : `公开词典未收录 “${lemma}”，可收藏至生词本待后续结合上下文精讲。`,
+      ? `暂未连上公开词典，已保留原形 “${lemma}”，可点下方外链查义或收藏。`
+      : `本地词库未收录 “${lemma}”，可点下方外链查义或收藏。`,
   };
 }

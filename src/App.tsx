@@ -1053,7 +1053,7 @@ export default function App() {
   const activeSet = allSets.find((s) => s.id === activeSetId) ?? BUILTIN_DEMO_SETS[0];
 
   return (
-    <WordLookupProvider activeSet={activeSet}>
+    <WordLookupProvider activeSet={activeSet} allSets={allSets}>
       <LexiCraftShell activeSet={activeSet} />
     </WordLookupProvider>
   );

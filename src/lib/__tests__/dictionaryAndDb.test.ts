@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it, vi } from 'vitest';
-import { BAND3_FLAGSHIP_SET } from '@/data/demoSets';
+import { BAND1_URBAN_SET, BAND3_FLAGSHIP_SET, BUILTIN_DEMO_SETS } from '@/data/demoSets';
 import { areCognatesOrSameWord, lemmatizeWord } from '@/lib/lemmatizer';
 import { lookupWord } from '@/lib/dictionary';
 import {
@@ -82,6 +82,7 @@ describe('3-tier dictionary lookup (v2 pools + poolPeers) & IndexedDB stores', (
       vocabSet: BAND3_FLAGSHIP_SET,
       stores,
       fetchImpl: mockFetch,
+      skipOfflineDict: true,
     });
     expect(first.tier).toBe('L2_REMOTE');
     if (first.tier === 'L2_REMOTE') {
@@ -93,9 +94,64 @@ describe('3-tier dictionary lookup (v2 pools + poolPeers) & IndexedDB stores', (
       vocabSet: BAND3_FLAGSHIP_SET,
       stores,
       fetchImpl: mockFetch,
+      skipOfflineDict: true,
     });
     expect(second.tier).toBe('L2_CACHED');
     expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  it('searches across allSets at L1 before hitting offline dictionary', async () => {
+    const stores = createIsolatedStores(`test_allsets_${Date.now()}`);
+    const hit = await lookupWord('reluctant', {
+      vocabSet: BAND3_FLAGSHIP_SET,
+      allSets: BUILTIN_DEMO_SETS,
+      stores,
+    });
+    expect(hit.tier).toBe('L1_LOCAL');
+    if (hit.tier === 'L1_LOCAL') {
+      expect(hit.word).toBe(BAND1_URBAN_SET.targetWords[0].word);
+      expect(hit.fromOtherSet).toBe(true);
+    }
+  });
+
+  it('resolves ordinary reading words via built-in offline EN-ZH dictionary without network', async () => {
+    const stores = createIsolatedStores(`test_offline_zh_${Date.now()}`);
+    const mockFetch = vi.fn();
+    const hit = await lookupWord('scrutinizing', {
+      vocabSet: BAND3_FLAGSHIP_SET,
+      stores,
+      fetchImpl: mockFetch,
+    });
+    expect(hit.tier).toBe('L1_OFFLINE_DICT');
+    if (hit.tier === 'L1_OFFLINE_DICT') {
+      expect(hit.word).toBe('scrutinize');
+      expect(hit.zhGloss.length).toBeGreaterThan(0);
+    }
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  it('aborts hanging remote L2 fetch via timeout and returns graceful fallback', async () => {
+    const stores = createIsolatedStores(`test_timeout_${Date.now()}`);
+    const mockFetch = vi.fn().mockImplementation(
+      (_url: string, init?: RequestInit) =>
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => {
+            reject(new DOMException('Aborted', 'AbortError'));
+          });
+        }),
+    );
+
+    const res = await lookupWord('zzzzunlistedword', {
+      vocabSet: BAND3_FLAGSHIP_SET,
+      stores,
+      fetchImpl: mockFetch,
+      skipOfflineDict: true,
+      remoteTimeoutMs: 40,
+    });
+    expect(res.tier).toBe('FALLBACK');
+    if (res.tier === 'FALLBACK') {
+      expect(res.reason).toBe('network_error');
+    }
   });
 
   it('returns graceful fallback when offline', async () => {
@@ -106,6 +162,7 @@ describe('3-tier dictionary lookup (v2 pools + poolPeers) & IndexedDB stores', (
       vocabSet: BAND3_FLAGSHIP_SET,
       stores,
       fetchImpl: mockFetch,
+      skipOfflineDict: true,
     });
     expect(res.tier).toBe('FALLBACK');
     if (res.tier === 'FALLBACK') {

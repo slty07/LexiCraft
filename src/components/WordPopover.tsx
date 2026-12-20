@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import * as Popover from '@radix-ui/react-popover';
-import { Bookmark, BookmarkCheck, Loader2, Sparkles, Volume2, X } from 'lucide-react';
+import { Bookmark, BookmarkCheck, ExternalLink, Loader2, Sparkles, Volume2, X } from 'lucide-react';
 import type { AnyVocabSetV2 } from '@/schemas/vocabSet';
 import { lookupWord, type WordLookupResult } from '@/lib/dictionary';
 import {
@@ -39,9 +39,11 @@ export function useWordLookup(): WordLookupContextValue {
 
 export function WordLookupProvider({
   activeSet,
+  allSets,
   children,
 }: {
   activeSet: AnyVocabSetV2 | null;
+  allSets?: AnyVocabSetV2[];
   children: ReactNode;
 }) {
   const [anchor, setAnchor] = useState<ActiveLookupAnchor | null>(null);
@@ -86,12 +88,12 @@ export function WordLookupProvider({
       setLlmGlossError(null);
       setLlmGlossLoading(false);
 
-      lookupWord(word, { vocabSet: activeSet }).then((res) => {
+      lookupWord(word, { vocabSet: activeSet, allSets }).then((res) => {
         setResult(res);
         setLoading(false);
       });
     },
-    [activeSet],
+    [activeSet, allSets],
   );
 
   const handleRequestLlmGloss = async () => {
@@ -135,6 +137,16 @@ export function WordLookupProvider({
         collocations: result.collocations,
         poolPeers: result.poolPeers,
         contextSentence: anchor?.contextSentence ?? result.example,
+      });
+    } else if (result.tier === 'L1_OFFLINE_DICT') {
+      toggleWordbookItem({
+        word: result.word,
+        ipa: result.ipa,
+        pos: '',
+        zhGloss: result.zhGloss.replace(/\n+/g, '；'),
+        enGloss: '',
+        collocations: [],
+        contextSentence: anchor?.contextSentence,
       });
     } else if (result.tier === 'L2_REMOTE' || result.tier === 'L2_CACHED') {
       const firstDef = result.meanings[0]?.definitions[0]?.definition ?? '';
@@ -260,9 +272,24 @@ export function WordLookupProvider({
                             className="text-[11px]"
                             style={{ color: 'var(--ink-muted)' }}
                           >
-                            {result.isTargetWord ? '本组目标词' : '本组对照池'}
+                            {result.fromOtherSet
+                              ? '题组库词条'
+                              : result.isTargetWord
+                                ? '本组目标词'
+                                : '本组对照池'}
                           </span>
                         </>
+                      )}
+                      {result.tier === 'L1_OFFLINE_DICT' && (
+                        <span
+                          className="font-mono-code rounded px-1.5 py-0.5 text-[11px]"
+                          style={{
+                            backgroundColor: 'var(--bg-subtle)',
+                            color: 'var(--ink-muted)',
+                          }}
+                        >
+                          离线英汉词典
+                        </span>
                       )}
                       {(result.tier === 'L2_REMOTE' || result.tier === 'L2_CACHED') && (
                         <span
@@ -413,6 +440,20 @@ export function WordLookupProvider({
                   </div>
                 )}
 
+                {result.tier === 'L1_OFFLINE_DICT' && (
+                  <div
+                    className="space-y-2 border-t pt-2.5"
+                    style={{ borderColor: 'var(--border-hairline)' }}
+                  >
+                    {result.queriedWord.toLowerCase() !== result.word.toLowerCase() && (
+                      <p className="text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                        词形还原：{anchor?.word} → <strong>{result.word}</strong>
+                      </p>
+                    )}
+                    <p className="whitespace-pre-line text-sm zh-rationale">{result.zhGloss}</p>
+                  </div>
+                )}
+
                 {(result.tier === 'L2_REMOTE' || result.tier === 'L2_CACHED') && (
                   <div
                     className="max-h-60 space-y-2.5 overflow-y-auto border-t pt-2.5 pr-1"
@@ -461,6 +502,35 @@ export function WordLookupProvider({
                     }}
                   >
                     {result.message}
+                  </div>
+                )}
+
+                {/* Mainland-friendly external dictionary links for non-L1 lookups */}
+                {result.tier !== 'L1_LOCAL' && resolvedLemma && (
+                  <div
+                    className="flex items-center gap-3 border-t pt-2 text-[11px]"
+                    style={{ borderColor: 'var(--border-hairline)', color: 'var(--ink-muted)' }}
+                  >
+                    <a
+                      href={`https://dict.youdao.com/result?word=${encodeURIComponent(resolvedLemma)}&lang=en`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 hover:underline"
+                      style={{ color: 'var(--ink-secondary)' }}
+                    >
+                      <span>有道词典</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                    <a
+                      href={`https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/${encodeURIComponent(resolvedLemma)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 hover:underline"
+                      style={{ color: 'var(--ink-secondary)' }}
+                    >
+                      <span>剑桥词典</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
                   </div>
                 )}
 
