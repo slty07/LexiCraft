@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "@fontsource-variable/newsreader/standard.css";
+@import "@fontsource-variable/newsreader/standard-italic.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@theme {
+  --font-editorial: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --font-ui: "Inter Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Archival Paper surfaces */
+  --bg-paper: #FAF8F4;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2EFE8;
+  --bg-hover: #EBE6DC;
+
+  /* Hairline borders */
+  --border-hairline: #E5DFD3;
+  --border-strong: #C9C0B0;
+
+  /* Primary editorial ink */
+  --ink-primary: #1C1B18;
+  --ink-secondary: #534F48;
+  --ink-muted: #767066;
+  --ink-inverse: #FAF8F4;
+
+  /* Grading feedback axis (completely isolated from connotation axis) */
+  --grade-correct: #1B6B4F;
+  --grade-correct-bg: #ECF7F2;
+  --grade-correct-border: #1B6B4F;
+
+  --grade-near: #7C510B;
+  --grade-near-bg: #FCF5E6;
+  --grade-near-border: #C68B2C;
+
+  --grade-wrong: #B42318;
+  --grade-wrong-bg: #FDF1F0;
+  --grade-wrong-border: #B42318;
+
+  /* 5-level Connotation diverging axis (Plum <-> Stone <-> Sapphire) */
+  --conn-neg2: #6D235C;
+  --conn-neg2-bg: #F8ECF5;
+  --conn-neg1: #964B84;
+  --conn-neg1-bg: #FAF2F8;
+  --conn-neu: #5C5852;
+  --conn-neu-bg: #F2F0EB;
+  --conn-pos1: #2D6099;
+  --conn-pos1-bg: #EEF4FB;
+  --conn-pos2: #18447A;
+  --conn-pos2-bg: #E5EFF9;
+
+  /* Editorial highlights */
+  --cue-bg: rgba(198, 139, 44, 0.14);
+  --cue-underline: #C68B2C;
+  --cue-text: #7C510B;
+
+  --colloc-bg: rgba(28, 27, 24, 0.06);
+  --colloc-underline: #534F48;
+
+  --shadow-card: 0 1px 2px rgba(28, 27, 24, 0.04), 0 4px 16px rgba(28, 27, 24, 0.03);
+  --shadow-popover: 0 12px 32px rgba(28, 27, 24, 0.14), 0 2px 6px rgba(28, 27, 24, 0.06);
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  /* Deep Ink Night surfaces */
+  --bg-paper: #121417;
+  --bg-surface: #191C21;
+  --bg-subtle: #21252C;
+  --bg-hover: #2A3039;
+
+  --border-hairline: #2A3038;
+  --border-strong: #3E4653;
+
+  --ink-primary: #F0EDE6;
+  --ink-secondary: #B8B2A6;
+  --ink-muted: #888278;
+  --ink-inverse: #121417;
+
+  /* Grading feedback axis (dark tuned) */
+  --grade-correct: #58C49B;
+  --grade-correct-bg: rgba(88, 196, 155, 0.12);
+  --grade-correct-border: #58C49B;
+
+  --grade-near: #E8B95B;
+  --grade-near-bg: rgba(232, 185, 91, 0.12);
+  --grade-near-border: #D9A641;
+
+  --grade-wrong: #F2746B;
+  --grade-wrong-bg: rgba(242, 116, 107, 0.12);
+  --grade-wrong-border: #F2746B;
+
+  /* 5-level Connotation diverging axis (dark tuned) */
+  --conn-neg2: #E28AD3;
+  --conn-neg2-bg: rgba(226, 138, 211, 0.14);
+  --conn-neg1: #C795BE;
+  --conn-neg1-bg: rgba(199, 149, 190, 0.12);
+  --conn-neu: #A6A199;
+  --conn-neu-bg: rgba(166, 161, 153, 0.12);
+  --conn-pos1: #7FB1E3;
+  --conn-pos1-bg: rgba(127, 177, 227, 0.12);
+  --conn-pos2: #5B9BF0;
+  --conn-pos2-bg: rgba(91, 155, 240, 0.15);
+
+  --cue-bg: rgba(232, 185, 91, 0.14);
+  --cue-underline: #E8B95B;
+  --cue-text: #E8B95B;
+
+  --colloc-bg: rgba(240, 237, 230, 0.08);
+  --colloc-underline: #9C968B;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.2);
+  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+html,
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.editorial-measure {
+  max-width: 68ch;
+}
+
+.zh-rationale {
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+/* Subtle interactive affordance for clickable English words */
+.clickable-word {
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 120ms ease, text-decoration-color 120ms ease;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+}
+
+.clickable-word:hover {
+  background-color: var(--bg-hover);
+  text-decoration-color: var(--border-strong);
+}
+
+.clickable-word:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 1px;
+}
+
+/* Desktop non-modal split layout matching NuanceWorkbench (lg:w-[45vw] lg:max-w-[640px]) */
+@media (min-width: 1024px) {
+  .workbench-split-active {
+    padding-right: min(45vw, 640px);
+  }
+}

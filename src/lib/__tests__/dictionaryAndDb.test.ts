@@ -1,0 +1,177 @@
+import 'fake-indexeddb/auto';
+import { describe, expect, it, vi } from 'vitest';
+import { BAND3_FLAGSHIP_SET } from '@/data/demoSets';
+import { areCognatesOrSameWord, lemmatizeWord } from '@/lib/lemmatizer';
+import { lookupWord } from '@/lib/dictionary';
+import {
+  appendAttemptEvent,
+  clearAllLocalStores,
+  createIsolatedStores,
+  getAllAttemptEvents,
+  getAllStoredSets,
+  getCachedDictEntry,
+  putCachedDictEntry,
+  putStoredSet,
+} from '@/storage/db';
+
+describe('lemmatizer & cognate guard', () => {
+  it('lemmatizes inflected forms cleanly without corrupting -ous/-is words', () => {
+    expect(lemmatizeWord('bolstered')).toBe('bolster');
+    expect(lemmatizeWord('mitigated')).toBe('mitigate');
+    expect(lemmatizeWord('scrutinizing')).toBe('scrutinize');
+    expect(lemmatizeWord('policies')).toBe('policy');
+    expect(lemmatizeWord('criteria')).toBe('criterion');
+    expect(lemmatizeWord('committee’s')).toBe('committee');
+    expect(lemmatizeWord('tenuous')).toBe('tenuous');
+    expect(lemmatizeWord('crisis')).toBe('crisis');
+  });
+
+  it('detects inflectional and derivational cognates via Porter stemming', () => {
+    expect(areCognatesOrSameWord('mitigate', 'mitigation')).toBe(true);
+    expect(areCognatesOrSameWord('bolstered', 'bolster')).toBe(true);
+    expect(areCognatesOrSameWord('pervasive', 'pervade')).toBe(true);
+    expect(areCognatesOrSameWord('concise', 'cursory')).toBe(false);
+    expect(areCognatesOrSameWord('prestigious', 'pervasive')).toBe(false);
+  });
+});
+
+describe('3-tier dictionary lookup (v2 pools + poolPeers) & IndexedDB stores', () => {
+  it('resolves target words and Part 2/3 contrast pool words at L1 with poolPeers evidence', async () => {
+    const stores = createIsolatedStores(`test_l1_${Date.now()}`);
+    const hit1 = await lookupWord('mitigated', { vocabSet: BAND3_FLAGSHIP_SET, stores });
+    expect(hit1.tier).toBe('L1_LOCAL');
+    if (hit1.tier === 'L1_LOCAL') {
+      expect(hit1.word).toBe('mitigate');
+      expect(hit1.isTargetWord).toBe(true);
+      expect(hit1.poolPeers).toEqual(expect.arrayContaining(['shrink', 'abolish', 'subtract']));
+    }
+
+    const hit2 = await lookupWord('laconic', { vocabSet: BAND3_FLAGSHIP_SET, stores });
+    expect(hit2.tier).toBe('L1_LOCAL');
+    if (hit2.tier === 'L1_LOCAL') {
+      expect(hit2.word).toBe('laconic');
+      expect(hit2.isTargetWord).toBe(false);
+      expect(hit2.poolPeers).toEqual(expect.arrayContaining(['concise', 'succinct', 'cursory']));
+    }
+  });
+
+  it('fetches L2 remote dictionary with lemmatization, caches in IndexedDB, and serves L2_CACHED next time', async () => {
+    const stores = createIsolatedStores(`test_l2_${Date.now()}`);
+    const mockFetch = vi.fn().mockImplementation(async (url: string) => {
+      if (url.endsWith('/scrutinize')) {
+        return new Response(
+          JSON.stringify([
+            {
+              word: 'scrutinize',
+              phonetic: '/ˈskruːtənaɪz/',
+              meanings: [
+                {
+                  partOfSpeech: 'verb',
+                  definitions: [{ definition: 'examine or inspect closely and thoroughly' }],
+                },
+              ],
+            },
+          ]),
+          { status: 200, headers: { 'Content-Type': 'application/json' } },
+        );
+      }
+      return new Response(null, { status: 404 });
+    });
+
+    const first = await lookupWord('scrutinizing', {
+      vocabSet: BAND3_FLAGSHIP_SET,
+      stores,
+      fetchImpl: mockFetch,
+    });
+    expect(first.tier).toBe('L2_REMOTE');
+    if (first.tier === 'L2_REMOTE') {
+      expect(first.word).toBe('scrutinize');
+    }
+
+    mockFetch.mockClear();
+    const second = await lookupWord('scrutinizing', {
+      vocabSet: BAND3_FLAGSHIP_SET,
+      stores,
+      fetchImpl: mockFetch,
+    });
+    expect(second.tier).toBe('L2_CACHED');
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  it('returns graceful fallback when offline', async () => {
+    const stores = createIsolatedStores(`test_offline_${Date.now()}`);
+    const mockFetch = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
+
+    const res = await lookupWord('ostensibly', {
+      vocabSet: BAND3_FLAGSHIP_SET,
+      stores,
+      fetchImpl: mockFetch,
+    });
+    expect(res.tier).toBe('FALLBACK');
+    if (res.tier === 'FALLBACK') {
+      expect(res.reason).toBe('network_error');
+    }
+  });
+
+  it('persists attempt events per-key and custom v2 sets in isolated IndexedDB stores', async () => {
+    const stores = createIsolatedStores(`test_repo_${Date.now()}`);
+    await putStoredSet(BAND3_FLAGSHIP_SET, stores);
+    const sets = await getAllStoredSets(stores);
+    expect(sets).toHaveLength(1);
+    expect(sets[0].id).toBe(BAND3_FLAGSHIP_SET.id);
+
+    await appendAttemptEvent(
+      {
+        id: 'att_1',
+        timestamp: '2026-12-19T10:00:00.000Z',
+        setId: BAND3_FLAGSHIP_SET.id,
+        targetWord: 'cursory',
+        part: 'part2',
+        questionId: 'p2g1_slot_b',
+        mode: 'choice',
+        outcome: 'correct',
+        submittedValue: 'laconic',
+      },
+      stores,
+    );
+
+    const attempts = await getAllAttemptEvents(stores);
+    expect(attempts).toHaveLength(1);
+    expect(attempts[0].submittedValue).toBe('laconic');
+  });
+
+  it('clears sets, attempts, and dictionary cache via clearAllLocalStores', async () => {
+    const stores = createIsolatedStores(`test_clear_${Date.now()}`);
+    await putStoredSet(BAND3_FLAGSHIP_SET, stores);
+    await appendAttemptEvent(
+      {
+        id: 'att_clear_1',
+        timestamp: '2026-12-20T10:00:00.000Z',
+        setId: BAND3_FLAGSHIP_SET.id,
+        targetWord: 'cursory',
+        part: 'part1',
+        questionId: 'p1_1',
+        mode: 'choice',
+        outcome: 'correct',
+        submittedValue: 'opt_1',
+      },
+      stores,
+    );
+    await putCachedDictEntry(
+      'scrutinize',
+      {
+        word: 'scrutinize',
+        ipa: '/ˈskruːtənaɪz/',
+        meanings: [],
+        fetchedAt: '2026-12-20T10:00:00.000Z',
+      },
+      stores,
+    );
+
+    await clearAllLocalStores(stores);
+
+    expect(await getAllStoredSets(stores)).toEqual([]);
+    expect(await getAllAttemptEvents(stores)).toEqual([]);
+    expect(await getCachedDictEntry('scrutinize', stores)).toBeUndefined();
+  });
+});
