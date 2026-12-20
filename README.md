@@ -1,5 +1,9 @@
 # LexiCraft
 
+> [!CAUTION]
+> **声明 / Disclaimer**
+> 本项目仅为个人学习与测试演示原型（Prototype / Demo），**未处于持续维护状态（Unmaintained）**，亦**未经专业安全审计（Not Security-Audited）**。**严禁直接用于任何生产环境（Do Not Use in Production）**，亦请勿在公共部署或不可信环境中输入高权限 API Key 或敏感业务数据。
+
 面向高阶英文阅读词汇的本地优先（Local-First）训练应用，涵盖词义识别、语境与感情色彩对照、固定搭配边界、4+1 语篇完形、近义辨析工作台、Meara 分层自检与 FSRS 间隔复习。
 
 ## 核心能力
