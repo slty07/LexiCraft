@@ -6,8 +6,6 @@ import { PartCompleteBanner } from '@/components/drill/PartCompleteBanner';
 interface Part3CollocationProps {
   set: VocabSetV2;
   state: DrillSessionState;
-  autoAdvanceEnabled: boolean;
-  autoAdvancePaused: boolean;
   onSelectSlot: (itemId: string, slotId: string) => void;
   onSelectWord: (itemId: string, wordId: string, slotId?: string) => void;
   onClearSlot: (itemId: string, slotId: string) => void;
@@ -19,8 +17,6 @@ interface Part3CollocationProps {
 export function Part3Collocation({
   set,
   state,
-  autoAdvanceEnabled,
-  autoAdvancePaused,
   onSelectSlot,
   onSelectWord,
   onClearSlot,
@@ -89,9 +85,6 @@ export function Part3Collocation({
           partTag="Part 03 Complete"
           scoreText={`本节得分 ${correctSlots}/${totalSlots} (${Math.round((correctSlots / totalSlots) * 100)}%)`}
           nextLabel="进入 Part 04"
-          autoAdvanceEnabled={autoAdvanceEnabled}
-          autoAdvancePaused={autoAdvancePaused}
-          delaySeconds={4}
           onNext={onNextPart}
         />
       )}

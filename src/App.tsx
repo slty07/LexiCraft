@@ -103,8 +103,6 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
   // Non-modal right-hand Nuance Workbench (z-30) + focus-following hotkey region
   const [workbench, setWorkbench] = useState<WorkbenchState | null>(null);
   const [focusedRegion, setFocusedRegion] = useState<'drill' | 'workbench'>('drill');
-  // Track which parts have already auto-advanced once so revisiting never auto-jumps again
-  const [autoAdvancedParts, setAutoAdvancedParts] = useState<Record<string, boolean>>({});
 
   const standardSet = activeSet.kind === 'standard' ? activeSet : BUILTIN_DEMO_SETS[0];
 
@@ -124,7 +122,6 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
   useEffect(() => {
     setWorkbench(null);
     setFocusedRegion('drill');
-    setAutoAdvancedParts({});
     if (activeSet.kind === 'standard' && drillState.setId !== activeSet.id) {
       dispatch({
         type: 'RESET_SESSION',
@@ -141,7 +138,6 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
     setRestartConfirmOpen(false);
     setWorkbench(null);
     setFocusedRegion('drill');
-    setAutoAdvancedParts({});
     closeWordLookup();
     dispatch({
       type: 'RESET_SESSION',
@@ -354,9 +350,16 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
       }
     },
     onEnter: () => {
-      if (activeSet.kind !== 'standard' || isLookupOpen) return;
+      if (activeSet.kind !== 'standard' || isLookupOpen || Boolean(workbench)) return;
       if (!drillState.sessionStarted) {
         dispatch({ type: 'START_SESSION' });
+        return;
+      }
+      if (drillState.activePart === 'part1') {
+        if (activeSet.part1_synonym.every((q) => Boolean(drillState.part1Answers[q.id]))) {
+          dispatch({ type: 'SET_PART', part: 'part2' });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
         return;
       }
       if (drillState.activePart === 'part2' || drillState.activePart === 'part3') {
@@ -365,11 +368,24 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
             ? activeSet.part2_nuance
             : activeSet.part3_collocation;
         const nextGrp = list.find((g) => !drillState.contrastSubmitted[g.id]);
-        if (!nextGrp) return;
-        const selections = drillState.contrastSelections[nextGrp.id] ?? {};
-        if (nextGrp.slots.every((s) => Boolean(selections[s.id]))) {
-          handleSubmitContrastItem(nextGrp.id);
+        if (nextGrp) {
+          const selections = drillState.contrastSelections[nextGrp.id] ?? {};
+          if (nextGrp.slots.every((s) => Boolean(selections[s.id]))) {
+            handleSubmitContrastItem(nextGrp.id);
+          }
+          return;
         }
+        // All groups in this Part already submitted -> Enter advances once reader is ready
+        dispatch({
+          type: 'SET_PART',
+          part: drillState.activePart === 'part2' ? 'part3' : 'part4',
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      if (drillState.activePart === 'part4' && drillState.clozeSubmitted) {
+        dispatch({ type: 'SET_PART', part: 'summary' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },
   });
@@ -416,10 +432,7 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
     },
   ];
 
-  const switchPart = useCallback((part: DrillPartKey, fromPart?: DrillPartKey) => {
-    if (fromPart) {
-      setAutoAdvancedParts((prev) => ({ ...prev, [fromPart]: true }));
-    }
+  const switchPart = useCallback((part: DrillPartKey) => {
     if (part !== 'part2' && part !== 'part3') {
       setWorkbench(null);
       setFocusedRegion('drill');
@@ -834,10 +847,8 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
               <Part1Synonym
                 set={activeSet}
                 state={drillState}
-                autoAdvanceEnabled={!summary.completedAll && !autoAdvancedParts.part1}
-                autoAdvancePaused={isLookupOpen || anyModalOpen}
                 onAnswer={handleAnswerPart1}
-                onNextPart={() => switchPart('part2', 'part1')}
+                onNextPart={() => switchPart('part2')}
               />
             )}
 
@@ -845,8 +856,6 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
               <Part2Nuance
                 set={activeSet}
                 state={drillState}
-                autoAdvanceEnabled={!summary.completedAll && !autoAdvancedParts.part2}
-                autoAdvancePaused={isLookupOpen || Boolean(workbench) || anyModalOpen}
                 onSelectSlot={(itemId, slotId) =>
                   dispatch({ type: 'SELECT_CONTRAST_SLOT', itemId, slotId })
                 }
@@ -858,7 +867,7 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
                 }
                 onSubmitItem={handleSubmitContrastItem}
                 onOpenWorkbench={handleOpenWorkbench}
-                onNextPart={() => switchPart('part3', 'part2')}
+                onNextPart={() => switchPart('part3')}
               />
             )}
 
@@ -866,8 +875,6 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
               <Part3Collocation
                 set={activeSet}
                 state={drillState}
-                autoAdvanceEnabled={!summary.completedAll && !autoAdvancedParts.part3}
-                autoAdvancePaused={isLookupOpen || Boolean(workbench) || anyModalOpen}
                 onSelectSlot={(itemId, slotId) =>
                   dispatch({ type: 'SELECT_CONTRAST_SLOT', itemId, slotId })
                 }
@@ -879,7 +886,7 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
                 }
                 onSubmitItem={handleSubmitContrastItem}
                 onOpenWorkbench={handleOpenWorkbench}
-                onNextPart={() => switchPart('part4', 'part3')}
+                onNextPart={() => switchPart('part4')}
               />
             )}
 
@@ -887,8 +894,6 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
               <Part4Cloze
                 set={activeSet}
                 state={drillState}
-                autoAdvanceEnabled={!summary.completedAll && !autoAdvancedParts.part4}
-                autoAdvancePaused={isLookupOpen || anyModalOpen}
                 onSelectBlank={(blankIndex) =>
                   dispatch({ type: 'SELECT_ACTIVE_BLANK', blankIndex })
                 }
@@ -902,7 +907,7 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
                   dispatch({ type: 'SET_CLOZE_TYPED', blankIndex, value })
                 }
                 onSubmitCloze={handleSubmitCloze}
-                onGoSummary={() => switchPart('summary', 'part4')}
+                onGoSummary={() => switchPart('summary')}
               />
             )}
 

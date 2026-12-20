@@ -16,7 +16,7 @@ interface GuideModalProps {
 
 const SHORTCUT_ROWS = [
   { key: '1 – 4', desc: 'Part 1 选义 / Part 2–3 填当前空 / 焦点在工作台时实时替换候选词 / 自检评分' },
-  { key: 'Enter', desc: '开练遮罩直接开始 / 提交当前多空对照组 / 离线速刷进入下一词' },
+  { key: 'Enter', desc: '开练遮罩开始 / 提交当前对照组 / 本节看完解析后进入下一节 / 速刷下一词' },
   { key: 'N', desc: '在 Part 2 / Part 3 快速展开或收起右侧近义辨析工作台' },
   { key: 'Backspace', desc: '词汇表自检时撤回上一词重新评定' },
   { key: 'Esc', desc: '分层关闭：先关顶层查词卡，再关工作台或弹窗' },
@@ -111,7 +111,7 @@ export function GuideModal({ open, onOpenChange }: GuideModalProps) {
               <section className="space-y-2 border-t pt-4" style={{ borderColor: 'var(--border-hairline)' }}>
                 <h3 className="text-sm font-semibold">开练前模式锁定与线性推进</h3>
                 <p style={{ color: 'var(--ink-secondary)' }}>
-                  每次开练前需先选定「盲刷 / 带词卡预习」与「7 选 5 芯片 / 手打主动提取」，开始后锁定不可中途切换。做题期间阶段导航栏隐藏以防剧透，完成每节后自动倒计时进入下一节（打开查词卡或工作台时自动暂停），进入结算页后解锁 01–05 导航自由回看。手打模式下，若拼写仅差 1 字母或填写原形未变形，会给予「拼写近似 / 词形提示」0.5 分。
+                  每次开练前需先选定「盲刷 / 带词卡预习」与「7 选 5 芯片 / 手打主动提取」，开始后锁定不可中途切换。做题期间阶段导航栏隐藏以防剧透，完成每节后可安心阅读全部解析，点击底部按钮或按 Enter 进入下一节；进入结算页后解锁 01–05 导航自由回看。手打模式下，若拼写仅差 1 字母或填写原形未变形，会给予「拼写近似 / 词形提示」0.5 分。
                 </p>
               </section>
 

@@ -16,8 +16,6 @@ import { PartCompleteBanner } from '@/components/drill/PartCompleteBanner';
 interface Part4ClozeProps {
   set: VocabSetV2;
   state: DrillSessionState;
-  autoAdvanceEnabled: boolean;
-  autoAdvancePaused: boolean;
   onSelectBlank: (blankIndex: number) => void;
   onAssignChip: (wordBankId: string) => void;
   onClearBlank: (blankIndex: number) => void;
@@ -29,8 +27,6 @@ interface Part4ClozeProps {
 export function Part4Cloze({
   set,
   state,
-  autoAdvanceEnabled,
-  autoAdvancePaused,
   onSelectBlank,
   onAssignChip,
   onClearBlank,
@@ -593,9 +589,6 @@ export function Part4Cloze({
             partTag="Part 04 Complete"
             scoreText={`本节得分 ${points}/${part4_cloze.blanks.length}`}
             nextLabel="查看结算"
-            autoAdvanceEnabled={autoAdvanceEnabled}
-            autoAdvancePaused={autoAdvancePaused}
-            delaySeconds={4}
             onNext={onGoSummary}
           />
         </motion.div>

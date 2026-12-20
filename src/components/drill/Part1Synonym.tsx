@@ -12,8 +12,6 @@ import { useAppStore } from '@/store/useAppStore';
 interface Part1SynonymProps {
   set: VocabSetV2;
   state: DrillSessionState;
-  autoAdvanceEnabled: boolean;
-  autoAdvancePaused: boolean;
   onAnswer: (questionId: string, optionId: string) => void;
   onNextPart: () => void;
 }
@@ -21,8 +19,6 @@ interface Part1SynonymProps {
 export function Part1Synonym({
   set,
   state,
-  autoAdvanceEnabled,
-  autoAdvancePaused,
   onAnswer,
   onNextPart,
 }: Part1SynonymProps) {
@@ -298,9 +294,6 @@ export function Part1Synonym({
           partTag="Part 01 Complete"
           scoreText={`本节正确率 ${correctCount}/${set.part1_synonym.length} (${Math.round((correctCount / set.part1_synonym.length) * 100)}%)`}
           nextLabel="进入 Part 02"
-          autoAdvanceEnabled={autoAdvanceEnabled}
-          autoAdvancePaused={autoAdvancePaused}
-          delaySeconds={3}
           onNext={onNextPart}
         />
       )}
