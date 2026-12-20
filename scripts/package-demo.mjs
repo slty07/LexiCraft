@@ -23,7 +23,7 @@ fs.rmSync(demoDir, { recursive: true, force: true });
 fs.mkdirSync(demoDir, { recursive: true });
 fs.cpSync(distDir, demoAppDir, { recursive: true });
 
-// 2. Zero-dependency Windows PowerShell 5.1 local HTTP server (binds strictly 127.0.0.1)
+// 2. Zero-dependency Windows PowerShell 5.1 local HTTP server (pure user-mode TcpListener on 127.0.0.1)
 const psServerScript = `\uFEFFparam(
   [switch]$NoBrowser,
   [int]$StartPort = 4173
@@ -57,15 +57,14 @@ $listener = $null
 $boundPort = $null
 
 for ($p = $StartPort; $p -le 4199; $p++) {
-  $candidate = New-Object System.Net.HttpListener
-  $candidate.Prefixes.Add("http://127.0.0.1:$p/")
+  $candidate = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $p)
   try {
     $candidate.Start()
     $listener = $candidate
     $boundPort = $p
     break
   } catch {
-    $candidate.Close()
+    try { $candidate.Stop() } catch {}
   }
 }
 
@@ -77,9 +76,9 @@ if (-not $listener) {
 $url = "http://127.0.0.1:$boundPort/"
 Write-Host ''
 Write-Host '==================================================' -ForegroundColor Cyan
-Write-Host "  LexiCraft Demo 已启动: $url" -ForegroundColor Green
-Write-Host '  所有练习数据仅保存在你的浏览器本地。' -ForegroundColor Gray
-Write-Host '  使用期间请保持本窗口打开，按 Ctrl+C 可关闭服务。' -ForegroundColor Yellow
+Write-Host "  LexiCraft Demo is running at: $url" -ForegroundColor Green
+Write-Host '  Local-first mode: all progress stays in your browser.' -ForegroundColor Gray
+Write-Host '  Keep this window open while practicing (Ctrl+C to stop).' -ForegroundColor Yellow
 Write-Host '==================================================' -ForegroundColor Cyan
 Write-Host ''
 
@@ -87,36 +86,75 @@ if (-not $NoBrowser) {
   Start-Process $url
 }
 
-try {
-  while ($listener.IsListening) {
-    $context = $listener.GetContext()
-    $req = $context.Request
-    $res = $context.Response
+function Send-HttpResponse {
+  param(
+    [System.IO.Stream]$Stream,
+    [int]$StatusCode,
+    [string]$StatusText,
+    [string]$ContentType,
+    [byte[]]$Body,
+    [bool]$HeadOnly
+  )
+  $len = if ($Body) { $Body.Length } else { 0 }
+  $headerStr = "HTTP/1.1 $StatusCode $StatusText\`r\`nContent-Type: $ContentType\`r\`nContent-Length: $len\`r\`nConnection: close\`r\`n\`r\`n"
+  $headerBytes = [System.Text.Encoding]::ASCII.GetBytes($headerStr)
+  $Stream.Write($headerBytes, 0, $headerBytes.Length)
+  if (-not $HeadOnly -and $len -gt 0) {
+    $Stream.Write($Body, 0, $len)
+  }
+  $Stream.Flush()
+}
 
+$safePrefix = $rootFull.TrimEnd([System.IO.Path]::DirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar
+
+try {
+  while ($true) {
+    $client = $listener.AcceptTcpClient()
     try {
-      $rawPath = [System.Uri]::UnescapeDataString($req.Url.AbsolutePath)
-      if ([string]::IsNullOrEmpty($rawPath) -or $rawPath -eq '/') {
+      $client.ReceiveTimeout = 5000
+      $client.SendTimeout = 10000
+      $stream = $client.GetStream()
+      $reader = [System.IO.StreamReader]::new($stream, [System.Text.Encoding]::ASCII, $false, 1024, $true)
+      $requestLine = $reader.ReadLine()
+      if ([string]::IsNullOrWhiteSpace($requestLine)) { continue }
+
+      # Drain HTTP request headers until blank line
+      while ($true) {
+        $line = $reader.ReadLine()
+        if ($null -eq $line -or $line.Length -eq 0) { break }
+      }
+
+      $parts = $requestLine.Split(' ')
+      $method = if ($parts.Length -ge 1) { $parts[0].ToUpperInvariant() } else { 'GET' }
+      $rawTarget = if ($parts.Length -ge 2) { $parts[1] } else { '/' }
+
+      if ($method -ne 'GET' -and $method -ne 'HEAD') {
+        $msg = [System.Text.Encoding]::UTF8.GetBytes('Method Not Allowed')
+        Send-HttpResponse -Stream $stream -StatusCode 405 -StatusText 'Method Not Allowed' -ContentType 'text/plain; charset=utf-8' -Body $msg -HeadOnly $false
+        continue
+      }
+
+      $pathOnly = $rawTarget.Split('?')[0]
+      $decodedPath = [System.Uri]::UnescapeDataString($pathOnly)
+      if ([string]::IsNullOrEmpty($decodedPath) -or $decodedPath -eq '/') {
         $relPath = 'index.html'
       } else {
-        $relPath = $rawPath.TrimStart('/').Replace('/', [System.IO.Path]::DirectorySeparatorChar)
+        $relPath = $decodedPath.TrimStart('/').Replace('/', [System.IO.Path]::DirectorySeparatorChar)
       }
 
       $fullPath = [System.IO.Path]::GetFullPath((Join-Path $rootFull $relPath))
-      $safePrefix = $rootFull.TrimEnd([System.IO.Path]::DirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar
-
       if (($fullPath -ne $rootFull) -and (-not $fullPath.StartsWith($safePrefix, [System.StringComparison]::OrdinalIgnoreCase))) {
-        $res.StatusCode = 403
-        $res.Close()
+        $msg = [System.Text.Encoding]::UTF8.GetBytes('Forbidden')
+        Send-HttpResponse -Stream $stream -StatusCode 403 -StatusText 'Forbidden' -ContentType 'text/plain; charset=utf-8' -Body $msg -HeadOnly ($method -eq 'HEAD')
         continue
       }
 
       if (-not (Test-Path $fullPath -PathType Leaf)) {
-        # SPA fallback for non-asset routes
         if ([string]::IsNullOrEmpty([System.IO.Path]::GetExtension($fullPath))) {
           $fullPath = Join-Path $rootFull 'index.html'
         } else {
-          $res.StatusCode = 404
-          $res.Close()
+          $msg = [System.Text.Encoding]::UTF8.GetBytes('Not Found')
+          Send-HttpResponse -Stream $stream -StatusCode 404 -StatusText 'Not Found' -ContentType 'text/plain; charset=utf-8' -Body $msg -HeadOnly ($method -eq 'HEAD')
           continue
         }
       }
@@ -126,21 +164,15 @@ try {
       if (-not $contentType) { $contentType = 'application/octet-stream' }
 
       $bytes = [System.IO.File]::ReadAllBytes($fullPath)
-      $res.StatusCode = 200
-      $res.ContentType = $contentType
-      $res.ContentLength64 = $bytes.Length
-      $res.OutputStream.Write($bytes, 0, $bytes.Length)
-      $res.OutputStream.Close()
+      Send-HttpResponse -Stream $stream -StatusCode 200 -StatusText 'OK' -ContentType $contentType -Body $bytes -HeadOnly ($method -eq 'HEAD')
     } catch {
-      try {
-        $res.StatusCode = 500
-        $res.Close()
-      } catch {}
+      # Ignore client disconnects or aborted sockets
+    } finally {
+      try { $client.Close() } catch {}
     }
   }
 } finally {
   $listener.Stop()
-  $listener.Close()
 }
 `;
 
