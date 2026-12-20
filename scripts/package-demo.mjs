@@ -30,6 +30,7 @@ const psServerScript = `\uFEFFparam(
 )
 
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 $rootFull = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'app'))
 
 if (-not (Test-Path (Join-Path $rootFull 'index.html'))) {
@@ -74,13 +75,8 @@ if (-not $listener) {
 }
 
 $url = "http://127.0.0.1:$boundPort/"
-Write-Host ''
-Write-Host '==================================================' -ForegroundColor Cyan
-Write-Host "  LexiCraft Demo is running at: $url" -ForegroundColor Green
-Write-Host '  Local-first mode: all progress stays in your browser.' -ForegroundColor Gray
-Write-Host '  Keep this window open while practicing (Ctrl+C to stop).' -ForegroundColor Yellow
-Write-Host '==================================================' -ForegroundColor Cyan
-Write-Host ''
+Write-Host "LexiCraft Demo: $url" -ForegroundColor Green
+Write-Host 'Keep this window open; close it or press Ctrl+C to stop.' -ForegroundColor DarkGray
 
 if (-not $NoBrowser) {
   Start-Process $url
@@ -178,17 +174,22 @@ try {
 
 fs.writeFileSync(path.join(demoDir, 'app-server.ps1'), psServerScript, 'utf8');
 
-// 3. Foolproof Windows launcher (.bat)
-const batScript = `@echo off
-chcp 65001 >nul
-title LexiCraft Reading Vocabulary Demo
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0app-server.ps1"
-if errorlevel 1 (
-  echo.
-  echo Failed to start LexiCraft Demo. Press any key to exit...
-  pause >nul
-)
-`;
+// 3. Foolproof Windows launcher (.bat) — strictly CRLF line endings for cmd.exe
+const batLines = [
+  '@echo off',
+  'setlocal',
+  'chcp 65001 >nul 2>&1',
+  'cls',
+  'title LexiCraft Demo',
+  'powershell -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0app-server.ps1"',
+  'if errorlevel 1 (',
+  '  echo.',
+  '  echo Failed to start LexiCraft Demo. Press any key to exit...',
+  '  pause >nul',
+  ')',
+  '',
+];
+const batScript = batLines.join('\r\n');
 
 fs.writeFileSync(path.join(demoDir, '双击启动-LexiCraft.bat'), batScript, 'utf8');
 
