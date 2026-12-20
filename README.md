@@ -1,42 +1,53 @@
 # LexiCraft
 
+**English** | [简体中文](./README-zh-CN.md)
+
 > [!CAUTION]
-> **声明 / Disclaimer**
-> 本项目仅为个人学习与测试演示原型（Prototype / Demo），**未处于持续维护状态（Unmaintained）**，亦**未经专业安全审计（Not Security-Audited）**。**严禁直接用于任何生产环境（Do Not Use in Production）**，亦请勿在公共部署或不可信环境中输入高权限 API Key 或敏感业务数据。
+> **Disclaimer — Prototype Only**
+> This project is a personal learning and demo prototype. It is **unmaintained**, has **not undergone any security audit**, and is **strictly prohibited for production use**. Do not expose it in public/untrusted environments or enter privileged API keys or sensitive data.
 
-面向高阶英文阅读词汇的本地优先（Local-First）训练应用，涵盖词义识别、语境与感情色彩对照、固定搭配边界、4+1 语篇完形、近义辨析工作台、Meara 分层自检与 FSRS 间隔复习。
+> [!NOTE]
+> **Target Audience**: LexiCraft is specifically built for **native Simplified Chinese speakers** learning advanced English reading vocabulary (B1 → C2 / GRE). While all English practice passages, sentences, and lexical items are authentic English, the UI and word-by-word rationales are written in Simplified Chinese.
 
-## 核心能力
-- **6 套内置 22 分制精编题组**（零 API 开箱即用，覆盖 Band 1 B1 → Band 4 C2/GRE 共 30 个目标词）
-- **四阶防盲选设计 + 开练模式锁**：Part 1 选义 → Part 2 语境多空对照 → Part 3 搭配多空对照 → Part 4 `4+1` 完形（支持 7 选 5 芯片 / 手打主动提取）→ 可选 Part 5 语境造句
-- **非模态右侧近义辨析工作台**：5 级离散 2D 语感谱、句中替换试炼、四词多维对比矩阵、工作台内点词查义
-- **Meara 词汇表自检定级**：80 真词 + 20 仿真伪词抽池、高档 4 题抽查、Wilson 95% 区间与 PAV 单调平滑
-- **FSRS 间隔记忆与零 API 离线速刷**：本地 IndexedDB 持久化作答日志、跨题组轮换原句、动态升降档建议
-- **4 协议 BYOK & 零 API Prompt 导入**：支持 OpenAI 兼容 / Gemini 原生 / Anthropic 原生 / 本地 Ollama，亦支持复制 Prompt 外部生成后粘贴 JSON 导入
+A local-first editorial reading vocabulary training web app featuring sense recognition, multi-slot connotation/nuance contrast, collocation boundaries, 4+1 discourse cloze, an interactive nuance workbench, Meara stratified self-calibration, and FSRS spaced repetition.
 
-## 本地开发
+## Key Features
+- **6 Built-In Hand-Crafted 22-Point Sets** (zero API required): Covers all four difficulty bands — Band 1 (B1), Band 2 (B2 ×2), Band 3 (C1 ×2), and Band 4 (C2/GRE) — totaling 30 distinct target words.
+- **Anti-Blind-Guess 4-Stage Drill & Pre-Start Mode Lock**:
+  - Part 1: Sense recognition (5 pts)
+  - Part 2: Shared-pool connotation & nuance contrast, 3 clusters × 4 words → 2 slots (6 pts)
+  - Part 3: Shared-pool collocation contrast, 2 clusters × 4 verbs → 3 slots (6 pts)
+  - Part 4: 4+1 discourse cloze with 1 pool carryover answer, 1 rejected target word, and 1 distractor (5 pts; supports 7-choose-5 chips or hand-typed recall)
+  - Optional Part 5: Active sentence-writing lab with live cognate detection
+  - Blind/Preview and Chips/Hand-Typed modes are locked before the drill begins; stage navigation stays hidden during linear drilling and unlocks on completion.
+- **Non-Modal Split-Drawer Nuance Workbench**: 5-level discrete 2D spectrum plot (connotation × formality, colorblind-safe dual color + shape encoding), live sentence swap sandbox (`1`–`4` hotkeys), comparison matrix with click-any-word lookup, and optional BYOK follow-up Q&A.
+- **Meara Stratified Self-Calibration**: 50-word random draw from an 80-real + 20-pseudoword pool, high-band 4-item spot check, false-alarm validity guard (>30%), Wilson 95% confidence interval + PAV monotonic smoothing (no fabricated vocabulary-size numbers).
+- **FSRS Spaced Repetition & Offline Quick Review**: Deterministic replay from local IndexedDB attempt logs, same-day deduplication, first-encounter anchoring, rolling 2–3 set dynamic band advice, and zero-API offline quick review rotating sentences across sets and parts.
+- **4-Protocol BYOK & Zero-API Prompt Import**: Supports OpenAI-compatible, Gemini native, Anthropic native, and local Ollama protocols, plus built-in Prompt copying and manual JSON import (`jsonrepair` + Zod + semantic validation).
+
+## Local Development
 
 ```bash
 npm install
-npm run dev      # http://127.0.0.1:5173/
-npm run test     # 运行 Vitest 单元测试
-npm run build    # TypeScript 检查 + 生产构建
+npm run dev      # Start local dev server at http://127.0.0.1:5173/
+npm run test     # Run Vitest unit tests
+npm run build    # TypeScript check + production build
 ```
 
-## 给同学分发测试 Demo（两种方式）
+## Sharing a Demo
 
-### 方式一：本地免安装傻瓜版（发压缩包）
+### Option 1: Standalone Zero-Install Demo Bundle
 ```bash
 npm run package:demo
 ```
-产物位于 `release/LexiCraft-Demo.zip`（已加入 `.gitignore`，不进 Git 仓库）。同学解压后：
-- **Windows**：直接双击 `双击启动-LexiCraft.bat`（基于系统自带 PowerShell，无需安装 Node.js 或 Python），自动在浏览器打开 `http://127.0.0.1:4173/`。
-- **macOS**：双击 `start-demo.command`。
+Builds the static app and packages `release/LexiCraft-Demo.zip` (excluded from Git via `.gitignore`):
+- **Windows**: Unzip and double-click `双击启动-LexiCraft.bat` (powered by built-in PowerShell user-mode `TcpListener` on `127.0.0.1` — no Node.js or Python installation required).
+- **macOS**: Unzip and double-click `start-demo.command` (uses built-in `python3`).
 
-### 方式二：GitHub Pages 在线直链
-仓库内置 `.github/workflows/deploy-pages.yml`。将本仓库推送至 GitHub 并在 **Settings → Pages → Build and deployment** 选择 **GitHub Actions**，即可自动发布 HTTPS 在线 Demo 链接。
+### Option 2: GitHub Pages
+A GitHub Actions workflow is included at [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml). Push to `main` and enable **Settings → Pages → Build and deployment → GitHub Actions** to publish a static demo URL.
 
-## 数据与隐私控制
-- **零后端数据库**：所有作答记录、自定义题组、词典缓存存储在用户各自浏览器的 IndexedDB，生词本与偏好存储在 `localStorage`，多人测试完全隔离。
-- **密钥隔离**：API Key 默认仅保存在当前标签页的 `sessionStorage`，整库备份 JSON 默认绝不包含任何密钥。
-- **一键重置**：可在应用内 `AI 出题 → 备份 → 清空本地数据` 一键复原初始测试状态（保留 API Key）。
+## Local Data & Privacy
+- **Zero Backend Database**: All attempt logs, custom sets, and dictionary cache entries stay in each user's local browser IndexedDB; wordbook and UI preferences stay in `localStorage`. Each tester has a completely isolated local state.
+- **API Key Isolation**: API keys default to `sessionStorage` (cleared when the tab closes) and are excluded from JSON backup exports.
+- **One-Click Reset**: Testers can wipe local progress anytime via **AI 出题 → 备份 → 清空本地数据** (API keys are preserved).
