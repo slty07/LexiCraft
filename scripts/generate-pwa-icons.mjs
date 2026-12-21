@@ -85,11 +85,11 @@ const COLORS = {
 
 /**
  * Sample LexiCraft editorial book emblem at normalized coordinates u, v in [0, 1].
- * When maskable=true, fills entire canvas with Archival Paper and shrinks emblem into safe 68% zone.
+ * mode: 'standard' | 'maskable' | 'android-foreground'
  */
-function sampleIcon(u, v, maskable) {
+function sampleIcon(u, v, mode) {
   // Base background
-  if (!maskable) {
+  if (mode === 'standard') {
     // Subtle rounded square card for standard icon
     if (!inRoundedRect(u, v, 0.02, 0.02, 0.96, 0.96, 0.21)) {
       return [0, 0, 0, 0];
@@ -100,7 +100,8 @@ function sampleIcon(u, v, maskable) {
   }
 
   // Transform into emblem coordinate space (s, t) in [0, 1]
-  const scale = maskable ? 0.68 : 0.78;
+  // Android adaptive icon foreground safe zone is 66/108 (~0.61); maskable is 0.68
+  const scale = mode === 'android-foreground' ? 0.58 : mode === 'maskable' ? 0.68 : 0.78;
   const s = (u - 0.5) / scale + 0.5;
   const t = (v - 0.5) / scale + 0.5;
 
@@ -113,7 +114,6 @@ function sampleIcon(u, v, maskable) {
 
     // Left open page
     if (inRoundedRect(s, t, 0.15, 0.22, 0.325, 0.56, 0.045)) {
-      // Serif "L" / reading lines on left page
       const inLine1 = s >= 0.205 && s <= 0.42 && t >= 0.34 && t <= 0.385;
       const inLine2 = s >= 0.205 && s <= 0.39 && t >= 0.46 && t <= 0.505;
       const inLine3 = s >= 0.205 && s <= 0.415 && t >= 0.58 && t <= 0.625;
@@ -125,7 +125,6 @@ function sampleIcon(u, v, maskable) {
 
     // Right open page
     if (inRoundedRect(s, t, 0.525, 0.22, 0.325, 0.56, 0.045)) {
-      // Warm amber editorial bookmark ribbon near top-right
       const inRibbonBody = s >= 0.675 && s <= 0.775 && t >= 0.22 && t <= 0.50;
       const notchDepth = 0.055;
       const distFromMid = Math.abs(s - 0.725) / 0.05;
@@ -133,7 +132,6 @@ function sampleIcon(u, v, maskable) {
       if (inRibbonBody && !inRibbonNotch) {
         return COLORS.amber;
       }
-      // Subtle lower lines on right page
       const inRLine1 = s >= 0.58 && s <= 0.795 && t >= 0.58 && t <= 0.62;
       const inRLine2 = s >= 0.58 && s <= 0.74 && t >= 0.67 && t <= 0.71;
       if (inRLine1 || inRLine2) {
@@ -145,10 +143,10 @@ function sampleIcon(u, v, maskable) {
     return COLORS.ink;
   }
 
-  return COLORS.paper;
+  return mode === 'android-foreground' ? [0, 0, 0, 0] : COLORS.paper;
 }
 
-function renderIconPng(size, maskable) {
+function renderIconPng(size, mode) {
   const rgba = Buffer.alloc(size * size * 4);
   const ss = 4; // 4x4 supersampling for crisp anti-aliased edges
   const invTotal = 1 / (ss * ss);
@@ -164,7 +162,7 @@ function renderIconPng(size, maskable) {
         for (let sx = 0; sx < ss; sx++) {
           const u = (x + (sx + 0.5) / ss) / size;
           const v = (y + (sy + 0.5) / ss) / size;
-          const c = sampleIcon(u, v, maskable);
+          const c = sampleIcon(u, v, mode);
           const alphaNorm = c[3] / 255;
           r += c[0] * alphaNorm;
           g += c[1] * alphaNorm;
@@ -205,16 +203,39 @@ const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512
 fs.writeFileSync(path.join(publicDir, 'favicon.svg'), faviconSvg, 'utf8');
 
 const specs = [
-  { file: 'icon-192.png', size: 192, maskable: false },
-  { file: 'icon-512.png', size: 512, maskable: false },
-  { file: 'icon-maskable-512.png', size: 512, maskable: true },
-  { file: 'apple-touch-icon-180.png', size: 180, maskable: true },
+  { file: 'icon-192.png', size: 192, mode: 'standard' },
+  { file: 'icon-512.png', size: 512, mode: 'standard' },
+  { file: 'icon-maskable-512.png', size: 512, mode: 'maskable' },
+  { file: 'apple-touch-icon-180.png', size: 180, mode: 'maskable' },
 ];
 
 for (const spec of specs) {
-  const png = renderIconPng(spec.size, spec.maskable);
+  const png = renderIconPng(spec.size, spec.mode);
   const out = path.join(iconsDir, spec.file);
   fs.writeFileSync(out, png);
   console.log(`[pwa-icons] Wrote ${spec.file} (${spec.size}x${spec.size}, ${png.length} bytes)`);
 }
 console.log('[pwa-icons] Wrote public/favicon.svg');
+
+// Also sync Android mipmap launcher icons when Capacitor android/ project exists
+const androidResDir = path.join(projectRoot, 'android', 'app', 'src', 'main', 'res');
+if (fs.existsSync(androidResDir)) {
+  const androidDensities = [
+    { dir: 'mipmap-mdpi', legacy: 48, fg: 108 },
+    { dir: 'mipmap-hdpi', legacy: 72, fg: 162 },
+    { dir: 'mipmap-xhdpi', legacy: 96, fg: 216 },
+    { dir: 'mipmap-xxhdpi', legacy: 144, fg: 324 },
+    { dir: 'mipmap-xxxhdpi', legacy: 192, fg: 432 },
+  ];
+  for (const d of androidDensities) {
+    const dirPath = path.join(androidResDir, d.dir);
+    if (!fs.existsSync(dirPath)) continue;
+    const legacyPng = renderIconPng(d.legacy, 'standard');
+    const roundPng = renderIconPng(d.legacy, 'maskable');
+    const fgPng = renderIconPng(d.fg, 'android-foreground');
+    fs.writeFileSync(path.join(dirPath, 'ic_launcher.png'), legacyPng);
+    fs.writeFileSync(path.join(dirPath, 'ic_launcher_round.png'), roundPng);
+    fs.writeFileSync(path.join(dirPath, 'ic_launcher_foreground.png'), fgPng);
+    console.log(`[android-icons] Synced ${d.dir} (${d.legacy}px / ${d.fg}px fg)`);
+  }
+}

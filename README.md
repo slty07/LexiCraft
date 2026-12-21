@@ -49,6 +49,11 @@ Builds the static app and packages `release/LexiCraft-Demo.zip` (excluded from G
 A GitHub Actions workflow is included at [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml). Push to `main` and enable **Settings → Pages → Build and deployment → GitHub Actions** to publish a static demo URL.
 - **Android / iOS Offline Install (PWA)**: Open the published URL once in Chrome/Edge (Android) or Safari (iOS) and choose **Install app / Add to Home Screen** — all 6 built-in sets, fonts, and the 20.7k offline EN-ZH dictionary are precached for full offline use.
 
+### Option 3: Standalone Offline Android `.apk` (Built via GitHub Actions)
+A Capacitor Android project (`android/`) and workflow ([`.github/workflows/build-android-apk.yml`](./.github/workflows/build-android-apk.yml)) are included:
+- Every push to `main` (or manual **Actions → Build LexiCraft Android APK → Run workflow**) compiles a self-contained, 100% offline `LexiCraft-Android-Demo.apk` (bundled with all 6 built-in sets, local fonts, and the 20.7k EN-ZH offline dictionary — no Android Studio required locally).
+- Download `LexiCraft-Android-Demo-APK` from the workflow's **Artifacts** section and install directly on Android 8.0+.
+
 ## Local Data & Privacy
 - **Zero Backend Database**: All attempt logs, custom sets, and dictionary cache entries stay in each user's local browser IndexedDB; wordbook and UI preferences stay in `localStorage`. Each tester has a completely isolated local state.
 - **API Key Isolation**: API keys default to `sessionStorage` (cleared when the tab closes) and are excluded from JSON backup exports.

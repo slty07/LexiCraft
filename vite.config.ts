@@ -179,57 +179,63 @@ function lexiCraftLocalProxyPlugin(): Plugin {
   };
 }
 
+const isCapacitorBuild = process.env.CAPACITOR_BUILD === '1';
+
 export default defineConfig({
   base: './',
   plugins: [
     react(),
     tailwindcss(),
     lexiCraftLocalProxyPlugin(),
-    VitePWA({
-      registerType: 'autoUpdate',
-      injectRegister: 'auto',
-      includeAssets: ['favicon.svg', 'icons/apple-touch-icon-180.png'],
-      manifest: {
-        name: 'LexiCraft · 阅读词汇训练室',
-        short_name: 'LexiCraft',
-        description: '面向中文母语者的本地优先高阶英文阅读词汇训练工具',
-        lang: 'zh-CN',
-        start_url: './',
-        scope: './',
-        display: 'standalone',
-        orientation: 'portrait-primary',
-        background_color: '#FAF8F4',
-        theme_color: '#FAF8F4',
-        icons: [
-          {
-            src: './icons/icon-192.png',
-            sizes: '192x192',
-            type: 'image/png',
-            purpose: 'any',
-          },
-          {
-            src: './icons/icon-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'any',
-          },
-          {
-            src: './icons/icon-maskable-512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'maskable',
-          },
-        ],
-      },
-      workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-        navigateFallbackDenylist: [/^\/__llm_proxy/],
-        cleanupOutdatedCaches: true,
-        clientsClaim: true,
-        skipWaiting: true,
-      },
-    }),
+    ...(!isCapacitorBuild
+      ? [
+          VitePWA({
+            registerType: 'autoUpdate',
+            injectRegister: 'auto',
+            includeAssets: ['favicon.svg', 'icons/apple-touch-icon-180.png'],
+            manifest: {
+              name: 'LexiCraft · 阅读词汇训练室',
+              short_name: 'LexiCraft',
+              description: '面向中文母语者的本地优先高阶英文阅读词汇训练工具',
+              lang: 'zh-CN',
+              start_url: './',
+              scope: './',
+              display: 'standalone',
+              orientation: 'portrait-primary',
+              background_color: '#FAF8F4',
+              theme_color: '#FAF8F4',
+              icons: [
+                {
+                  src: './icons/icon-192.png',
+                  sizes: '192x192',
+                  type: 'image/png',
+                  purpose: 'any',
+                },
+                {
+                  src: './icons/icon-512.png',
+                  sizes: '512x512',
+                  type: 'image/png',
+                  purpose: 'any',
+                },
+                {
+                  src: './icons/icon-maskable-512.png',
+                  sizes: '512x512',
+                  type: 'image/png',
+                  purpose: 'maskable',
+                },
+              ],
+            },
+            workbox: {
+              globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+              maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+              navigateFallbackDenylist: [/^\/__llm_proxy/],
+              cleanupOutdatedCaches: true,
+              clientsClaim: true,
+              skipWaiting: true,
+            },
+          }),
+        ]
+      : []),
   ],
   resolve: {
     alias: {

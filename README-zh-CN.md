@@ -46,6 +46,11 @@ npm run package:demo
 仓库已附带自动部署配置 [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml)。推送到 `main` 分支并在仓库的 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**，即可自动发布静态在线测试地址。
 - **Android / iOS 手机离线安装（PWA）**：用手机浏览器（Android Chrome / Edge 或 iOS Safari）打开一次在线链接，点击菜单中的「安装应用 / 添加到主屏幕」即可生成桌面图标并全屏离线使用（全部 6 套内置题组、本地字体与 2 万词离线英汉词典均会自动预缓存）。
 
+### 方式三：独立离线 Android `.apk` 安装包（GitHub Actions 自动编译）
+仓库已集成 Capacitor Android 工程（`android/`）与自动构建工作流 [`.github/workflows/build-android-apk.yml`](./.github/workflows/build-android-apk.yml)：
+- 每次推送到 `main` 分支（或在 **Actions → Build LexiCraft Android APK → Run workflow** 手动触发），云端会自动编译出完全离线的 `LexiCraft-Android-Demo.apk`（内置 6 套题组、本地字体与 2 万词离线英汉词典，本机无需安装 Android Studio）；
+- 在 Actions 页面底部的 **Artifacts** 下载解压后即可通过微信/QQ 直接发送给 Android 8.0+ 手机安装使用，无需访问 GitHub Pages。
+
 ## 本地数据与隐私控制
 - **零后端数据库**：作答记录、自定义题组与查词缓存保存在各自浏览器的 IndexedDB 中，生词本与界面偏好保存在 `localStorage` 中，多人测试完全隔离、互不干扰。
 - **密钥隔离**：接口密钥默认仅保存在当前标签页的会话存储中，关闭标签页即清除；导出的整库备份文件绝不包含任何密钥。
