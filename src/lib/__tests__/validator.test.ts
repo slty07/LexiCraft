@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BUILTIN_DEMO_SETS, BAND3_FLAGSHIP_SET } from '@/data/demoSets';
 import { parseAndValidateAnyVocabSet, parseAndValidateVocabSet } from '@/lib/validator';
@@ -254,6 +256,21 @@ describe('v2 validator & built-in demo sets', () => {
       expect(res.data.targetWords[0].lemma).toBe(res.data.targetWords[0].word.toLowerCase());
       expect(res.data.targetWords[0].connotationLevel).toBe(-1);
       expect(res.data.part4_cloze.blanks[0].acceptedForms.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('validates every shareable JSON set in sets/ with 0 errors and 0 warnings', () => {
+    const setsDir = path.resolve(process.cwd(), 'sets');
+    if (!fs.existsSync(setsDir)) return;
+    const files = fs.readdirSync(setsDir).filter((f) => f.endsWith('.json')).sort();
+    expect(files.length).toBeGreaterThanOrEqual(5);
+    for (const file of files) {
+      const raw = fs.readFileSync(path.join(setsDir, file), 'utf8');
+      const res = parseAndValidateAnyVocabSet(raw, { source: 'imported' });
+      expect(res.ok, `${file}: ${!res.ok ? res.errors.join(' | ') : ''}`).toBe(true);
+      if (res.ok) {
+        expect(res.warnings, `${file} warnings: ${res.warnings.join(' | ')}`).toEqual([]);
+      }
     }
   });
 });

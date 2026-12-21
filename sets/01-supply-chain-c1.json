@@ -1,0 +1,658 @@
+{
+  "kind": "standard",
+  "meta": {
+    "band": "band3",
+    "topic": "Geoeconomics & Supply Chains",
+    "title": "The Myth of Clean Decoupling",
+    "subtitle": "各国高喊供应链脱钩，资本与零部件却在第三国悄然重新缠绕",
+    "estimatedMinutes": 11,
+    "reviewWordsIncluded": []
+  },
+  "targetWords": [
+    {
+      "word": "resilient",
+      "lemma": "resilient",
+      "ipa": "/rɪˈzɪliənt/",
+      "pos": "adj.",
+      "zhGloss": "有韧性的；抗冲击且能迅速恢复的",
+      "enGloss": "able to withstand or recover quickly from difficult conditions",
+      "connotationLevel": "2",
+      "register": "Formal / Economic",
+      "collocations": ["resilient supply chain", "remarkably resilient", "economically resilient"],
+      "example": "Manufacturers discovered that a resilient supply chain requires redundant regional hubs rather than single-country bets.",
+      "exampleZh": "制造商们发现，有韧性的供应链需要多个区域枢纽互为备份，而非押注单一国家。"
+    },
+    {
+      "word": "volatile",
+      "lemma": "volatile",
+      "ipa": "/ˈvɒlətaɪl/",
+      "pos": "adj.",
+      "zhGloss": "剧烈波动的；动荡不稳的",
+      "enGloss": "liable to change rapidly and unpredictably, especially for the worse",
+      "connotationLevel": "-1",
+      "register": "Formal / Financial",
+      "collocations": ["volatile commodity prices", "volatile geopolitical climate", "highly volatile market"],
+      "example": "Volatile shipping tariffs forced electronics assemblers to renegotiate contracts every quarter.",
+      "exampleZh": "剧烈波动的海运关税迫使电子组装厂每季度都得重新谈判合同。"
+    },
+    {
+      "word": "entrench",
+      "lemma": "entrench",
+      "ipa": "/ɪnˈtrentʃ/",
+      "pos": "v.",
+      "zhGloss": "使根深蒂固；使难以动摇",
+      "enGloss": "to establish an attitude, habit, or system so firmly that change is very difficult",
+      "connotationLevel": "-1",
+      "register": "Formal / Analytical",
+      "collocations": ["entrench dominance", "entrench trade dependencies", "deeply entrenched"],
+      "example": "Subsidies intended for domestic startups ended up entrenching the dominance of incumbent conglomerates.",
+      "exampleZh": "原本面向本土初创企业的补贴，最终反而让老牌大财团的垄断地位更加根深蒂固。"
+    },
+    {
+      "word": "circumvent",
+      "lemma": "circumvent",
+      "ipa": "/ˌsɜːrkəmˈvent/",
+      "pos": "v.",
+      "zhGloss": "规避；绕过（禁令、关税或规则）",
+      "enGloss": "to find a clever or indirect way around an obstacle, rule, or restriction",
+      "connotationLevel": "-1",
+      "register": "Formal / Legal",
+      "collocations": ["circumvent tariffs", "circumvent export controls", "circumvent regulations"],
+      "example": "Exporters routinely routed components through third-country ports to circumvent steep import tariffs.",
+      "exampleZh": "出口商惯常将零部件经由第三国港口转运，以规避高额进口关税。"
+    },
+    {
+      "word": "precipitate",
+      "lemma": "precipitate",
+      "ipa": "/prɪˈsɪpɪteɪt/",
+      "pos": "v.",
+      "zhGloss": "骤然引发；加速导致（危机或剧变）",
+      "enGloss": "to cause an undesirable event or situation to happen suddenly or sooner than expected",
+      "connotationLevel": "-1",
+      "register": "Formal / Editorial",
+      "collocations": ["precipitate a crisis", "precipitate a shortage", "precipitate capital flight"],
+      "example": "An abrupt export ban on rare minerals could precipitate a global shortage of battery cathodes.",
+      "exampleZh": "对稀有矿产的突然出口禁令可能会骤然引发全球电池正极材料短缺。"
+    }
+  ],
+  "part1_synonym": [
+    {
+      "id": "sc_p1_1",
+      "targetWord": "resilient",
+      "pos": "adj.",
+      "correctOptionId": "sc_p1_1_b",
+      "options": [
+        { "id": "sc_p1_1_a", "label": "unwilling to adapt to external change", "rationale": "那是 rigid / inflexible 的意思；resilient 恰恰强调面对冲击时的弹性与恢复力。" },
+        { "id": "sc_p1_1_b", "label": "capable of absorbing shocks and bouncing back", "rationale": "准确对应 resilient 的核心义：抗压且能迅速复原。" },
+        { "id": "sc_p1_1_c", "label": "dependent on continuous state subsidies", "rationale": "与词义无关，属于按“产业政策”语境硬凑的干扰项。" },
+        { "id": "sc_p1_1_d", "label": "temporarily suspended during a crisis", "rationale": "受字形与“停滞”联想干扰，并非 resilient 的释义。" }
+      ]
+    },
+    {
+      "id": "sc_p1_2",
+      "targetWord": "volatile",
+      "pos": "adj.",
+      "correctOptionId": "sc_p1_2_c",
+      "options": [
+        { "id": "sc_p1_2_a", "label": "expanding steadily over several decades", "rationale": "反义陷阱，volatile 强调剧烈且不可预测的起伏，而非稳步增长。" },
+        { "id": "sc_p1_2_b", "label": "strictly regulated by international treaties", "rationale": "语境干扰项，与价格或局势动荡无关。" },
+        { "id": "sc_p1_2_c", "label": "prone to sudden, unpredictable swings", "rationale": "精准对应金融与地缘语境下的 volatile（易骤变、动荡不稳）。" },
+        { "id": "sc_p1_2_d", "label": "voluntarily agreed upon by trading partners", "rationale": "形近词陷阱，把 volatile 和 voluntary 混淆。" }
+      ]
+    },
+    {
+      "id": "sc_p1_3",
+      "targetWord": "entrench",
+      "pos": "v.",
+      "correctOptionId": "sc_p1_3_a",
+      "options": [
+        { "id": "sc_p1_3_a", "label": "embed so firmly that reform becomes difficult", "rationale": "准确对应 entrench（源自“挖战壕固守”），指使格局、依赖或偏见根深蒂固。" },
+        { "id": "sc_p1_3_b", "label": "gradually phase out an outdated practice", "rationale": "反义干扰项，意思是逐步淘汰。" },
+        { "id": "sc_p1_3_c", "label": "intrude unlawfully onto another's territory", "rationale": "形近词陷阱，这是 encroach（侵占）的释义。" },
+        { "id": "sc_p1_3_d", "label": "bundle multiple shipments into one container", "rationale": "物流语境杜撰干扰项，与词义无关。" }
+      ]
+    },
+    {
+      "id": "sc_p1_4",
+      "targetWord": "circumvent",
+      "pos": "v.",
+      "correctOptionId": "sc_p1_4_d",
+      "options": [
+        { "id": "sc_p1_4_a", "label": "enforce a legal restriction aggressively", "rationale": "与“规避规则”方向相反。" },
+        { "id": "sc_p1_4_b", "label": "encircle a rival port with naval vessels", "rationale": "被词根 circum-（周围）误导，实际并非物理包围。" },
+        { "id": "sc_p1_4_c", "label": "formally appeal a court ruling", "rationale": "这是通过正规程序申诉，而 circumvent 是绕开规则找空子。" },
+        { "id": "sc_p1_4_d", "label": "bypass a rule or barrier through an indirect route", "rationale": "准确命中 circumvent（巧计绕过关税、禁令或监管）。" }
+      ]
+    },
+    {
+      "id": "sc_p1_5",
+      "targetWord": "precipitate",
+      "pos": "v.",
+      "correctOptionId": "sc_p1_5_b",
+      "options": [
+        { "id": "sc_p1_5_a", "label": "delay a painful decision indefinitely", "rationale": "反义陷阱，precipitate 是加速并突然触发，而非拖延。" },
+        { "id": "sc_p1_5_b", "label": "trigger an unwelcome event abruptly", "rationale": "精准对应动词 precipitate（骤然引发危机、短缺或暴跌）。" },
+        { "id": "sc_p1_5_c", "label": "participate cautiously in a joint venture", "rationale": "形近词陷阱，把 precipitate 与 participate 混淆。" },
+        { "id": "sc_p1_5_d", "label": "forecast economic growth with high accuracy", "rationale": "与词义无关，属于经济学语境干扰。" }
+      ]
+    }
+  ],
+  "part2_nuance": [
+    {
+      "id": "sc_p2_1",
+      "kind": "nuance",
+      "anchorWord": "resilient",
+      "pool": [
+        {
+          "id": "sc_p2_1_w1",
+          "word": "resilient",
+          "ipa": "/rɪˈzɪliənt/",
+          "coreGloss": "absorbing shocks and recovering rapidly",
+          "zhGloss": "有韧性的；能抗冲击并复原的",
+          "connotationLevel": "2",
+          "formalityLevel": "4",
+          "register": "Formal / Editorial",
+          "goodCollocations": ["resilient supply chain", "resilient economy"],
+          "avoidWith": "不用于形容冥顽不化、拒绝改变的制度",
+          "isTarget": true
+        },
+        {
+          "id": "sc_p2_1_w2",
+          "word": "rigid",
+          "ipa": "/ˈrɪdʒɪd/",
+          "coreGloss": "stiff and unable to bend or adapt",
+          "zhGloss": "僵化的；死板不灵活的",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["rigid quotas", "rigid hierarchy"],
+          "avoidWith": "不能用于赞扬系统灵活抗压",
+          "isTarget": false
+        },
+        {
+          "id": "sc_p2_1_w3",
+          "word": "durable",
+          "ipa": "/ˈdjʊərəbl/",
+          "coreGloss": "long-lasting and resistant to wear",
+          "zhGloss": "耐用的；持久的",
+          "connotationLevel": "1",
+          "formalityLevel": "3",
+          "register": "Neutral",
+          "goodCollocations": ["durable goods", "durable peace"],
+          "avoidWith": "偏重物理耐磨或持续时间，不突出“受挫后反弹”",
+          "isTarget": false
+        },
+        {
+          "id": "sc_p2_1_w4",
+          "word": "stubborn",
+          "ipa": "/ˈstʌbərn/",
+          "coreGloss": "doggedly refusing to yield or decline",
+          "zhGloss": "顽固的；居高不下的",
+          "connotationLevel": "-1",
+          "formalityLevel": "3",
+          "register": "General",
+          "goodCollocations": ["stubborn inflation", "stubborn resistance"],
+          "avoidWith": "带负面情绪，不用于褒扬供应链健康",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "sc_p2_1_s1",
+          "sentenceWithBlank": "By diversifying across three continents, the automaker built a ______ supply network that bounced back within weeks of the port strike.",
+          "cuePhrases": ["bounced back within weeks"],
+          "correctWordId": "sc_p2_1_w1",
+          "verdicts": [
+            { "wordId": "sc_p2_1_w1", "verdict": "exact", "explanation": "“数周内迅速反弹”精准对应 resilient 的弹性与复原力。" },
+            { "wordId": "sc_p2_1_w2", "verdict": "contradicts", "explanation": "rigid 指僵化死板，与“多元布局后迅速反弹”语义正相反。" },
+            { "wordId": "sc_p2_1_w3", "verdict": "awkward", "explanation": "durable 强调经久耐用，无法呼应 bounced back（受冲击后弹回）。" },
+            { "wordId": "sc_p2_1_w4", "verdict": "contradicts", "explanation": "stubborn 带负面固执色彩，不用于称赞供应链体系。" }
+          ]
+        },
+        {
+          "id": "sc_p2_1_s2",
+          "sentenceWithBlank": "Critics warned that ______ local-content quotas would choke off innovation rather than protect factories during a downturn.",
+          "cuePhrases": ["choke off innovation"],
+          "correctWordId": "sc_p2_1_w2",
+          "verdicts": [
+            { "wordId": "sc_p2_1_w1", "verdict": "contradicts", "explanation": "resilient 是高度褒义词，不会与“扼杀创新”搭配。" },
+            { "wordId": "sc_p2_1_w2", "verdict": "exact", "explanation": "rigid（僵化死板的配额）完美解释为何会 choke off innovation。" },
+            { "wordId": "sc_p2_1_w3", "verdict": "contradicts", "explanation": "durable 为褒义“持久”，与批评者的负面判断冲突。" },
+            { "wordId": "sc_p2_1_w4", "verdict": "awkward", "explanation": "stubborn 多形容人或通胀等难降的现象，修饰“配额条款”生硬。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc_p2_2",
+      "kind": "nuance",
+      "anchorWord": "volatile",
+      "pool": [
+        {
+          "id": "sc_p2_2_w1",
+          "word": "volatile",
+          "ipa": "/ˈvɒlətaɪl/",
+          "coreGloss": "swinging sharply and unpredictably",
+          "zhGloss": "剧烈波动的；动荡的",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal / Financial",
+          "goodCollocations": ["volatile prices", "volatile market"],
+          "avoidWith": "不用于褒扬灵活应变",
+          "isTarget": true
+        },
+        {
+          "id": "sc_p2_2_w2",
+          "word": "nimble",
+          "ipa": "/ˈnɪmbəl/",
+          "coreGloss": "quick and light in adapting to change",
+          "zhGloss": "敏捷灵活的；应变快的",
+          "connotationLevel": "2",
+          "formalityLevel": "4",
+          "register": "Editorial",
+          "goodCollocations": ["nimble competitor", "nimble logistics"],
+          "avoidWith": "不能用于形容失控的市场震荡",
+          "isTarget": false
+        },
+        {
+          "id": "sc_p2_2_w3",
+          "word": "erratic",
+          "ipa": "/ɪˈrætɪk/",
+          "coreGloss": "irregular and lacking consistent pattern",
+          "zhGloss": "反复无常的；毫无规律的",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["erratic policy", "erratic behavior"],
+          "avoidWith": "偏重行为或节奏杂乱无章，修饰大宗商品行情不如 volatile 地道",
+          "isTarget": false
+        },
+        {
+          "id": "sc_p2_2_w4",
+          "word": "fleeting",
+          "ipa": "/ˈfliːtɪŋ/",
+          "coreGloss": "lasting for only a very brief moment",
+          "zhGloss": "转瞬即逝的；短暂的",
+          "connotationLevel": "0",
+          "formalityLevel": "4",
+          "register": "Literary / Editorial",
+          "goodCollocations": ["fleeting advantage", "fleeting glimpse"],
+          "avoidWith": "只强调时间短，不含“上下剧烈震荡”之意",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "sc_p2_2_s1",
+          "sentenceWithBlank": "Because lithium prices remain notoriously ______, battery makers hesitate to sign five-year fixed-cost supply deals.",
+          "cuePhrases": ["hesitate to sign five-year fixed-cost"],
+          "correctWordId": "sc_p2_2_w1",
+          "verdicts": [
+            { "wordId": "sc_p2_2_w1", "verdict": "exact", "explanation": "大宗商品价格剧烈震荡导致不敢签长期锁价合同，volatile 最地道。" },
+            { "wordId": "sc_p2_2_w2", "verdict": "contradicts", "explanation": "nimble 是褒义“灵活敏捷”，绝不能用来修饰令人头疼的锂价震荡。" },
+            { "wordId": "sc_p2_2_w3", "verdict": "awkward", "explanation": "erratic 偏重行动无章法，金融语境下形容商品价格远不如 volatile 惯用。" },
+            { "wordId": "sc_p2_2_w4", "verdict": "contradicts", "explanation": "fleeting 只表“转瞬即逝”，无法表达价格大幅波动的风险。" }
+          ]
+        },
+        {
+          "id": "sc_p2_2_s2",
+          "sentenceWithBlank": "Smaller, more ______ suppliers in Vietnam quickly retooled their assembly lines to capture orders shifting out of coastal China.",
+          "cuePhrases": ["quickly retooled their assembly lines"],
+          "correctWordId": "sc_p2_2_w2",
+          "verdicts": [
+            { "wordId": "sc_p2_2_w1", "verdict": "contradicts", "explanation": "volatile 含不稳定、高风险的贬义，与“快速改造产线抢订单”相反。" },
+            { "wordId": "sc_p2_2_w2", "verdict": "exact", "explanation": "nimble 精准褒扬中小供应商船小好调头、应变敏捷。" },
+            { "wordId": "sc_p2_2_w3", "verdict": "contradicts", "explanation": "erratic 指行事反复无常，与高效抢单矛盾。" },
+            { "wordId": "sc_p2_2_w4", "verdict": "contradicts", "explanation": "fleeting 意为“短暂的”，不能形容企业组织能力。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc_p2_3",
+      "kind": "nuance",
+      "anchorWord": "entrench",
+      "pool": [
+        {
+          "id": "sc_p2_3_w1",
+          "word": "entrench",
+          "ipa": "/ɪnˈtrentʃ/",
+          "coreGloss": "lock in a pattern or advantage so reform is hard",
+          "zhGloss": "使根深蒂固；固化",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal / Analytical",
+          "goodCollocations": ["entrench monopoly", "entrench dependency"],
+          "avoidWith": "多带警示或批评色彩，少用于积极共建",
+          "isTarget": true
+        },
+        {
+          "id": "sc_p2_3_w2",
+          "word": "cultivate",
+          "ipa": "/ˈkʌltɪveɪt/",
+          "coreGloss": "deliberately nurture and develop over time",
+          "zhGloss": "培育；悉心发展",
+          "connotationLevel": "2",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["cultivate partnerships", "cultivate talent"],
+          "avoidWith": "褒义词，不搭配垄断、积弊等负面对象",
+          "isTarget": false
+        },
+        {
+          "id": "sc_p2_3_w3",
+          "word": "preserve",
+          "ipa": "/prɪˈzɜːrv/",
+          "coreGloss": "maintain something valuable in its original state",
+          "zhGloss": "保护；维持原状",
+          "connotationLevel": "1",
+          "formalityLevel": "3",
+          "register": "Neutral",
+          "goodCollocations": ["preserve stability", "preserve heritage"],
+          "avoidWith": "中性偏褒，缺乏“让弊端积重难返”的力度",
+          "isTarget": false
+        },
+        {
+          "id": "sc_p2_3_w4",
+          "word": "impose",
+          "ipa": "/ɪmˈpəʊz/",
+          "coreGloss": "force a rule or burden upon others",
+          "zhGloss": "强加；征收（关税/限制）",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["impose tariffs", "impose sanctions"],
+          "avoidWith": "强调自上而下“强加”，而非让既有格局“固化”",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "sc_p2_3_s1",
+          "sentenceWithBlank": "Economists warn that sweeping industrial subsidies may ______ incumbent giants rather than foster genuine competition.",
+          "cuePhrases": ["rather than foster genuine competition"],
+          "correctWordId": "sc_p2_3_w1",
+          "verdicts": [
+            { "wordId": "sc_p2_3_w1", "verdict": "exact", "explanation": "补贴让既得利益巨头地位更加难以撼动，entrench 准确传达这种“固化垄断”的隐忧。" },
+            { "wordId": "sc_p2_3_w2", "verdict": "contradicts", "explanation": "cultivate 是褒义“用心培育”，与“阻碍良性竞争”的批评语气相悖。" },
+            { "wordId": "sc_p2_3_w3", "verdict": "awkward", "explanation": "preserve 语气过于温和中性，表达不出补贴反向加固垄断的警示意味。" },
+            { "wordId": "sc_p2_3_w4", "verdict": "awkward", "explanation": "impose 接规则或税负，不能直接接 incumbent giants（在位巨头）。" }
+          ]
+        },
+        {
+          "id": "sc_p2_3_s2",
+          "sentenceWithBlank": "Over the past decade, European chipmakers have worked patiently to ______ long-term research alliances with universities across Southeast Asia.",
+          "cuePhrases": ["worked patiently", "long-term research alliances"],
+          "correctWordId": "sc_p2_3_w2",
+          "verdicts": [
+            { "wordId": "sc_p2_3_w1", "verdict": "contradicts", "explanation": "entrench 偏负面固化，与“耐心培育长期科研联盟”的积极语境冲突。" },
+            { "wordId": "sc_p2_3_w2", "verdict": "exact", "explanation": "cultivate（悉心培育合作关系）与 worked patiently 高度契合。" },
+            { "wordId": "sc_p2_3_w3", "verdict": "awkward", "explanation": "preserve 指保全已有之物，体现不出从无到有“培育发展”的过程。" },
+            { "wordId": "sc_p2_3_w4", "verdict": "contradicts", "explanation": "impose 表示强加于人，与合作联盟语义相反。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "part3_collocation": [
+    {
+      "id": "sc_p3_1",
+      "kind": "collocation",
+      "anchorWord": "circumvent",
+      "pool": [
+        {
+          "id": "sc_p3_1_w1",
+          "word": "circumvent",
+          "ipa": "/ˌsɜːrkəmˈvent/",
+          "coreGloss": "bypass rules or restrictions indirectly",
+          "zhGloss": "规避；绕过（禁令/关税）",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal / Legal",
+          "goodCollocations": ["circumvent export controls", "circumvent tariffs"],
+          "avoidWith": "不搭配具体物理障碍或日常约定",
+          "isTarget": true
+        },
+        {
+          "id": "sc_p3_1_w2",
+          "word": "abide",
+          "ipa": "/əˈbaɪd/",
+          "coreGloss": "comply strictly with rules (used with by)",
+          "zhGloss": "遵守（需接 by）",
+          "connotationLevel": "1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["abide by trade rules", "abide by the verdict"],
+          "avoidWith": "不及物，遵守规则必须加介词 by",
+          "isTarget": false
+        },
+        {
+          "id": "sc_p3_1_w3",
+          "word": "evade",
+          "ipa": "/ɪˈveɪd/",
+          "coreGloss": "escape or avoid taxes, capture, or questions",
+          "zhGloss": "逃避（税款/追责/问题）",
+          "connotationLevel": "-2",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["evade taxes", "evade scrutiny"],
+          "avoidWith": "逃税/逃避追责用 evade，绕过贸易法规制度多用 circumvent",
+          "isTarget": false
+        },
+        {
+          "id": "sc_p3_1_w4",
+          "word": "waive",
+          "ipa": "/weɪv/",
+          "coreGloss": "officially relinquish or exempt a fee or requirement",
+          "zhGloss": "正式豁免；放弃（费用/要求）",
+          "connotationLevel": "0",
+          "formalityLevel": "4",
+          "register": "Legal / Official",
+          "goodCollocations": ["waive customs duties", "waive inspection requirements"],
+          "avoidWith": "主语须是拥有权限的官方或权利方",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "sc_p3_1_s1",
+          "sentenceWithBlank": "Shell companies in third countries were allegedly used to ______ semiconductor export controls.",
+          "cuePhrases": ["semiconductor export controls"],
+          "correctWordId": "sc_p3_1_w1",
+          "verdicts": [
+            { "wordId": "sc_p3_1_w1", "verdict": "exact", "explanation": "circumvent export controls（规避出口管制）是外刊与法务最高频的固定搭配。" },
+            { "wordId": "sc_p3_1_w2", "verdict": "contradicts", "explanation": "abide 意为遵守且须接 by，语法和语义双重不符。" },
+            { "wordId": "sc_p3_1_w3", "verdict": "awkward", "explanation": "evade 多接 taxes 或 scrutiny，表达借壳转运绕开管制体系时 circumvent 更精准。" },
+            { "wordId": "sc_p3_1_w4", "verdict": "contradicts", "explanation": "waive 是官方主动豁免，空壳公司无权豁免出口管制。" }
+          ]
+        },
+        {
+          "id": "sc_p3_1_s2",
+          "sentenceWithBlank": "To ease medical shortages, the ministry agreed to temporarily ______ customs duties on imported diagnostic kits.",
+          "cuePhrases": ["customs duties"],
+          "correctWordId": "sc_p3_1_w4",
+          "verdicts": [
+            { "wordId": "sc_p3_1_w1", "verdict": "contradicts", "explanation": "政府部门不会“绕过”自己征收的关税，而是官方“豁免”。" },
+            { "wordId": "sc_p3_1_w2", "verdict": "contradicts", "explanation": "abide 既缺介词 by，也与“免除关税”语义无关。" },
+            { "wordId": "sc_p3_1_w3", "verdict": "contradicts", "explanation": "evade duties 是违法逃税，不可能由监管部委主动“同意”执行。" },
+            { "wordId": "sc_p3_1_w4", "verdict": "exact", "explanation": "waive customs duties（临时豁免关税）是标准官方与经贸搭配。" }
+          ]
+        },
+        {
+          "id": "sc_p3_1_s3",
+          "sentenceWithBlank": "Investigators accused the shipping broker of falsifying invoices in order to ______ corporate taxes.",
+          "cuePhrases": ["corporate taxes"],
+          "correctWordId": "sc_p3_1_w3",
+          "verdicts": [
+            { "wordId": "sc_p3_1_w1", "verdict": "awkward", "explanation": "伪造发票直接逃税在英语法律与财经搭配中固定用 evade taxes。" },
+            { "wordId": "sc_p3_1_w2", "verdict": "contradicts", "explanation": "abide 意思相反且不能直接及物接 taxes。" },
+            { "wordId": "sc_p3_1_w3", "verdict": "exact", "explanation": "evade corporate taxes（偷逃企业税）是最地道的法律财经搭配。" },
+            { "wordId": "sc_p3_1_w4", "verdict": "contradicts", "explanation": "经纪商无权“豁免”税款。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sc_p3_2",
+      "kind": "collocation",
+      "anchorWord": "precipitate",
+      "pool": [
+        {
+          "id": "sc_p3_2_w1",
+          "word": "precipitate",
+          "ipa": "/prɪˈsɪpɪteɪt/",
+          "coreGloss": "trigger an acute crisis or collapse abruptly",
+          "zhGloss": "骤然引发（危机/短缺）",
+          "connotationLevel": "-1",
+          "formalityLevel": "5",
+          "register": "Formal / Editorial",
+          "goodCollocations": ["precipitate a crisis", "precipitate a sell-off"],
+          "avoidWith": "一般不搭配积极温和的日常结果",
+          "isTarget": true
+        },
+        {
+          "id": "sc_p3_2_w2",
+          "word": "avert",
+          "ipa": "/əˈvɜːrt/",
+          "coreGloss": "prevent an impending disaster from happening",
+          "zhGloss": "避免；化解（灾难/危机）",
+          "connotationLevel": "2",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["avert a shutdown", "avert a crisis"],
+          "avoidWith": "只能搭配尚未发生的负面灾难",
+          "isTarget": false
+        },
+        {
+          "id": "sc_p3_2_w3",
+          "word": "absorb",
+          "ipa": "/əbˈzɔːrb/",
+          "coreGloss": "take in and cushion financial costs or shocks",
+          "zhGloss": "消化；承担（成本/冲击）",
+          "connotationLevel": "0",
+          "formalityLevel": "3",
+          "register": "Neutral / Business",
+          "goodCollocations": ["absorb rising costs", "absorb a shock"],
+          "avoidWith": "表示缓冲消化，而非引发事件",
+          "isTarget": false
+        },
+        {
+          "id": "sc_p3_2_w4",
+          "word": "pass",
+          "ipa": "/pɑːs/",
+          "coreGloss": "transfer a cost onward (used with on)",
+          "zhGloss": "转嫁（需与 on 连用）",
+          "connotationLevel": "0",
+          "formalityLevel": "2",
+          "register": "General",
+          "goodCollocations": ["pass costs on to consumers"],
+          "avoidWith": "不接危机类宾语表示引发",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "sc_p3_2_s1",
+          "sentenceWithBlank": "Analysts feared that closing the strait for even a week would ______ a severe energy crisis across East Asia.",
+          "cuePhrases": ["a severe energy crisis"],
+          "correctWordId": "sc_p3_2_w1",
+          "verdicts": [
+            { "wordId": "sc_p3_2_w1", "verdict": "exact", "explanation": "precipitate a severe energy crisis（骤然引发严重能源危机）是极地道的高阶外刊搭配。" },
+            { "wordId": "sc_p3_2_w2", "verdict": "contradicts", "explanation": "avert 是“避免化解危机”，封锁海峡只会引发而非化解。" },
+            { "wordId": "sc_p3_2_w3", "verdict": "contradicts", "explanation": "absorb 指缓冲消化冲击，与封锁导致危机语义相反。" },
+            { "wordId": "sc_p3_2_w4", "verdict": "awkward", "explanation": "pass 不能搭配 energy crisis 表示触发。" }
+          ]
+        },
+        {
+          "id": "sc_p3_2_s2",
+          "sentenceWithBlank": "Emergency grain shipments were airlifted overnight to ______ a full-scale food shortage.",
+          "cuePhrases": ["a full-scale food shortage"],
+          "correctWordId": "sc_p3_2_w2",
+          "verdicts": [
+            { "wordId": "sc_p3_2_w1", "verdict": "contradicts", "explanation": "连夜空运紧急粮食是为了避免而非引发短缺。" },
+            { "wordId": "sc_p3_2_w2", "verdict": "exact", "explanation": "avert a food shortage（避免粮食短缺）是新闻报道最精准的搭配。" },
+            { "wordId": "sc_p3_2_w3", "verdict": "awkward", "explanation": "absorb 多接 costs 或 shock，不与 food shortage 搭配。" },
+            { "wordId": "sc_p3_2_w4", "verdict": "contradicts", "explanation": "pass 与此处语义完全不搭。" }
+          ]
+        },
+        {
+          "id": "sc_p3_2_s3",
+          "sentenceWithBlank": "Thin profit margins left independent retailers unable to ______ higher freight costs without raising shelf prices.",
+          "cuePhrases": ["higher freight costs"],
+          "correctWordId": "sc_p3_2_w3",
+          "verdicts": [
+            { "wordId": "sc_p3_2_w1", "verdict": "contradicts", "explanation": "微薄利润导致零售商无法“自行消化”运费，而非引发运费。" },
+            { "wordId": "sc_p3_2_w2", "verdict": "awkward", "explanation": "avert 用于化解灾难，不用于内部消化商业成本。" },
+            { "wordId": "sc_p3_2_w3", "verdict": "exact", "explanation": "absorb higher freight costs（自行消化上涨的运费成本）是标准商业搭配。" },
+            { "wordId": "sc_p3_2_w4", "verdict": "awkward", "explanation": "pass 若表转嫁成本须作 pass ... on to，且与 without raising shelf prices 逻辑重复矛盾。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "part4_cloze": {
+    "title": "Trade Routes That Refuse to Break",
+    "passageWithMarkers": "When Western capitals pledged to decouple from Chinese manufacturing, policymakers promised cleaner, more {{1}} supply chains. Yet customs data tell a messier story. Rather than vanishing, intermediate parts now flow through assembly hubs in Mexico and Southeast Asia, allowing exporters to {{2}} direct tariffs while keeping upstream factories busy. Meanwhile, {{3}} shipping rates have punished firms that tried to relocate overnight, forcing smaller brands to rely on {{4}} regional logistics partners just to stay solvent. Critics add that sprawling subsidy packages risk {{5}} the very conglomerates they claim to challenge, proving that global trade bends far more easily than it breaks.",
+    "wordBank": [
+      { "id": "sc_wb_1", "word": "resilient", "baseLemma": "resilient", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "sc_wb_2", "word": "circumvent", "baseLemma": "circumvent", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "sc_wb_3", "word": "volatile", "baseLemma": "volatile", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "sc_wb_4", "word": "nimble", "baseLemma": "nimble", "role": "pool_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "sc_wb_5", "word": "entrench", "baseLemma": "entrench", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "sc_wb_6", "word": "precipitate", "baseLemma": "precipitate", "role": "rejected_target", "isDistractor": true, "whyNotFit": "文中讨论的是补贴固化巨头与借道规避关税，没有“骤然引发某场急性危机”的语境空位。" },
+      { "id": "sc_wb_7", "word": "fleeting", "baseLemma": "fleeting", "role": "distractor", "isDistractor": true, "whyNotFit": "fleeting 意为“转瞬即逝的”，无法修饰需要长期抗冲击的供应链或灵活物流伙伴。" }
+    ],
+    "blanks": [
+      {
+        "index": 1,
+        "answerLemma": "resilient",
+        "targetWord": "resilient",
+        "wordBankId": "sc_wb_1",
+        "answer": "resilient",
+        "acceptedForms": ["resilient"],
+        "grammarHint": "adj.",
+        "rationale": "政策制定者承诺打造更有韧性的供应链（more resilient supply chains）。"
+      },
+      {
+        "index": 2,
+        "answerLemma": "circumvent",
+        "targetWord": "circumvent",
+        "wordBankId": "sc_wb_2",
+        "answer": "circumvent",
+        "acceptedForms": ["circumvent"],
+        "grammarHint": "v. 原形",
+        "rationale": "借道墨西哥和东南亚转运组装，目的是规避直接关税（circumvent direct tariffs）。"
+      },
+      {
+        "index": 3,
+        "answerLemma": "volatile",
+        "targetWord": "volatile",
+        "wordBankId": "sc_wb_3",
+        "answer": "volatile",
+        "acceptedForms": ["volatile"],
+        "grammarHint": "adj.",
+        "rationale": "剧烈波动的海运费率（volatile shipping rates）惩罚了仓促搬迁的企业。"
+      },
+      {
+        "index": 4,
+        "answerLemma": "nimble",
+        "targetWord": "volatile",
+        "wordBankId": "sc_wb_4",
+        "answer": "nimble",
+        "acceptedForms": ["nimble"],
+        "grammarHint": "adj. (来自 Part 2 辨析池)",
+        "rationale": "小品牌只能依赖反应敏捷的区域物流伙伴（nimble regional logistics partners）勉强维持偿付能力。"
+      },
+      {
+        "index": 5,
+        "answerLemma": "entrench",
+        "targetWord": "entrench",
+        "wordBankId": "sc_wb_5",
+        "answer": "entrenching",
+        "acceptedForms": ["entrenching"],
+        "grammarHint": "v.-ing (risk doing)",
+        "rationale": "risk 后接动名词，entrenching the very conglomerates 表示巨额补贴反而可能固化老牌大财团的地位。"
+      }
+    ]
+  }
+}

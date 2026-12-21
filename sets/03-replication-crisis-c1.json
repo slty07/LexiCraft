@@ -1,0 +1,658 @@
+{
+  "kind": "standard",
+  "meta": {
+    "band": "band3",
+    "topic": "History of Science & Academic Publishing",
+    "title": "When Peer Review Blinks",
+    "subtitle": "发表压力与论文工厂背后，科学界如何直面“可重复性危机”",
+    "estimatedMinutes": 11,
+    "reviewWordsIncluded": []
+  },
+  "targetWords": [
+    {
+      "word": "corroborate",
+      "lemma": "corroborate",
+      "ipa": "/kəˈrɒbəreɪt/",
+      "pos": "v.",
+      "zhGloss": "证实；提供独立证据佐证",
+      "enGloss": "to confirm or give independent support to a statement, finding, or theory",
+      "connotationLevel": "1",
+      "register": "Formal / Academic",
+      "collocations": ["corroborate findings", "corroborate a hypothesis", "independently corroborated"],
+      "example": "Three independent labs failed to corroborate the breakthrough announced in the flagship journal.",
+      "exampleZh": "三家独立实验室均未能复现并佐证那篇顶刊论文所宣称的突破。"
+    },
+    {
+      "word": "spurious",
+      "lemma": "spurious",
+      "ipa": "/ˈspjʊəriəs/",
+      "pos": "adj.",
+      "zhGloss": "虚假的；站不住脚的（相关性或论据）",
+      "enGloss": "not being what it purports to be; false or based on flawed reasoning",
+      "connotationLevel": "-2",
+      "register": "Formal / Scientific",
+      "collocations": ["spurious correlation", "spurious claim", "spurious data"],
+      "example": "Mining massive datasets without pre-registration often yields spurious correlations that vanish in follow-up trials.",
+      "exampleZh": "未经预注册就反复挖掘海量数据，往往会产生在后续试验中消失的虚假相关性。"
+    },
+    {
+      "word": "ostensible",
+      "lemma": "ostensible",
+      "ipa": "/ɒˈstensəbl/",
+      "pos": "adj.",
+      "zhGloss": "表面上的；名义上的（暗含真实动机不同）",
+      "enGloss": "stated or appearing to be true, though not necessarily so in reality",
+      "connotationLevel": "-1",
+      "register": "Formal / Editorial",
+      "collocations": ["ostensible purpose", "ostensible reason", "ostensible goal"],
+      "example": "The ostensible aim of the metric was research quality, yet it rewarded sheer publication volume.",
+      "exampleZh": "这项指标表面上的目标是提升科研质量，实际却奖励单纯的发文数量。"
+    },
+    {
+      "word": "impede",
+      "lemma": "impede",
+      "ipa": "/ɪmˈpiːd/",
+      "pos": "v.",
+      "zhGloss": "阻碍；妨碍（进展或核查）",
+      "enGloss": "to delay or obstruct progress by creating obstacles",
+      "connotationLevel": "-1",
+      "register": "Formal",
+      "collocations": ["impede progress", "impede replication", "impede investigation"],
+      "example": "Refusing to share raw code and datasets can severely impede independent verification.",
+      "exampleZh": "拒绝公开原始代码和数据集会严重阻碍独立核查。"
+    },
+    {
+      "word": "rigorous",
+      "lemma": "rigorous",
+      "ipa": "/ˈrɪɡərəs/",
+      "pos": "adj.",
+      "zhGloss": "严谨缜密的；严格的（方法或审查）",
+      "enGloss": "extremely thorough, careful, and exact in method or standards",
+      "connotationLevel": "2",
+      "register": "Formal / Academic",
+      "collocations": ["rigorous methodology", "rigorous peer review", "rigorous testing"],
+      "example": "Only rigorous pre-registered trials can separate genuine clinical effects from statistical noise.",
+      "exampleZh": "只有严谨的预注册试验，才能把真实的临床疗效与统计噪声区分开来。"
+    }
+  ],
+  "part1_synonym": [
+    {
+      "id": "rc_p1_1",
+      "targetWord": "corroborate",
+      "pos": "v.",
+      "correctOptionId": "rc_p1_1_b",
+      "options": [
+        { "id": "rc_p1_1_a", "label": "work jointly with colleagues on a project", "rationale": "高频形近词陷阱！那是 collaborate（合作），不是 corroborate（佐证）。" },
+        { "id": "rc_p1_1_b", "label": "confirm a claim with independent evidence", "rationale": "准确对应 corroborate（用独立证据加以证实、佐证）。" },
+        { "id": "rc_p1_1_c", "label": "publicly retract an inaccurate paper", "rationale": "反义陷阱，意思是撤稿。" },
+        { "id": "rc_p1_1_d", "label": "gradually weaken through chemical wear", "rationale": "形近词陷阱，这是 corrode（腐蚀）的释义。" }
+      ]
+    },
+    {
+      "id": "rc_p1_2",
+      "targetWord": "spurious",
+      "pos": "adj.",
+      "correctOptionId": "rc_p1_2_d",
+      "options": [
+        { "id": "rc_p1_2_a", "label": "occurring spontaneously without a trigger", "rationale": "被 sp- 拼写带偏，那是 spontaneous。" },
+        { "id": "rc_p1_2_b", "label": "extremely curious about new theories", "rationale": "音近陷阱，与 curious 毫无关系。" },
+        { "id": "rc_p1_2_c", "label": "verified across multiple continents", "rationale": "反义干扰项，spurious 指站不住脚的虚假结论。" },
+        { "id": "rc_p1_2_d", "label": "false or invalid despite appearing plausible", "rationale": "精准对应 spurious（看似像那么回事，实则虚假、伪造或伪相关）。" }
+      ]
+    },
+    {
+      "id": "rc_p1_3",
+      "targetWord": "ostensible",
+      "pos": "adj.",
+      "correctOptionId": "rc_p1_3_a",
+      "options": [
+        { "id": "rc_p1_3_a", "label": "professed on the surface while concealing reality", "rationale": "准确对应 ostensible（表面宣称的、名义上的，暗指实情未必如此）。" },
+        { "id": "rc_p1_3_b", "label": "flashy and intended to impress onlookers", "rationale": "高频形近词陷阱！那是 ostentatious（炫耀铺张的）。" },
+        { "id": "rc_p1_3_c", "label": "capable of withstanding heavy pressure", "rationale": "与词义无关的物理干扰项。" },
+        { "id": "rc_p1_3_d", "label": "impossible to observe with naked eyes", "rationale": "逻辑干扰项，ostensible 恰恰指“摆在明面上的理由”。" }
+      ]
+    },
+    {
+      "id": "rc_p1_4",
+      "targetWord": "impede",
+      "pos": "v.",
+      "correctOptionId": "rc_p1_4_c",
+      "options": [
+        { "id": "rc_p1_4_a", "label": "accelerate the completion of a review", "rationale": "反义陷阱，那是 expedite（加速）。" },
+        { "id": "rc_p1_4_b", "label": "formally accuse an official of misconduct", "rationale": "形近词陷阱，这是 impeach（弹劾）的释义。" },
+        { "id": "rc_p1_4_c", "label": "obstruct or slow down progress", "rationale": "准确对应 impede（阻碍、妨碍进程或复现核查）。" },
+        { "id": "rc_p1_4_d", "label": "insert a hidden watermark into images", "rationale": "语境杜撰干扰项，与词义无关。" }
+      ]
+    },
+    {
+      "id": "rc_p1_5",
+      "targetWord": "rigorous",
+      "pos": "adj.",
+      "correctOptionId": "rc_p1_5_b",
+      "options": [
+        { "id": "rc_p1_5_a", "label": "energetic and full of physical vitality", "rationale": "高频形近词陷阱！那是 vigorous（精力充沛的），不是 rigorous。" },
+        { "id": "rc_p1_5_b", "label": "thorough, exact, and strict in standards", "rationale": "精准对应 rigorous（严谨缜密的、标准严格的）。" },
+        { "id": "rc_p1_5_c", "label": "hostile toward peer collaboration", "rationale": "过度曲解“严格”为敌意。" },
+        { "id": "rc_p1_5_d", "label": "casually sketched without statistical checks", "rationale": "反义干扰项。" }
+      ]
+    }
+  ],
+  "part2_nuance": [
+    {
+      "id": "rc_p2_1",
+      "kind": "nuance",
+      "anchorWord": "spurious",
+      "pool": [
+        {
+          "id": "rc_p2_1_w1",
+          "word": "spurious",
+          "ipa": "/ˈspjʊəriəs/",
+          "coreGloss": "false or invalid despite looking superficially convincing",
+          "zhGloss": "虚假的；伪相关的；站不住脚的",
+          "connotationLevel": "-2",
+          "formalityLevel": "5",
+          "register": "Formal / Academic",
+          "goodCollocations": ["spurious correlation", "spurious argument"],
+          "avoidWith": "多用于批评数据、推理或借口，少用于形容善意推测",
+          "isTarget": true
+        },
+        {
+          "id": "rc_p2_1_w2",
+          "word": "tentative",
+          "ipa": "/ˈtentətɪv/",
+          "coreGloss": "provisional and awaiting further confirmation",
+          "zhGloss": "初步的；试探性的",
+          "connotationLevel": "0",
+          "formalityLevel": "4",
+          "register": "Academic",
+          "goodCollocations": ["tentative conclusion", "tentative evidence"],
+          "avoidWith": "中性科学措辞，不含“虚假/造假”贬义",
+          "isTarget": false
+        },
+        {
+          "id": "rc_p2_1_w3",
+          "word": "conclusive",
+          "ipa": "/kənˈkluːsɪv/",
+          "coreGloss": "decisive enough to settle a question beyond doubt",
+          "zhGloss": "决定性的；确凿无疑的",
+          "connotationLevel": "2",
+          "formalityLevel": "4",
+          "register": "Formal / Scientific",
+          "goodCollocations": ["conclusive proof", "conclusive evidence"],
+          "avoidWith": "与尚未定论或虚假结论正相反",
+          "isTarget": false
+        },
+        {
+          "id": "rc_p2_1_w4",
+          "word": "ambiguous",
+          "ipa": "/æmˈbɪɡjuəs/",
+          "coreGloss": "open to more than one interpretation",
+          "zhGloss": "模棱两可的；含糊不清的",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["ambiguous wording", "ambiguous result"],
+          "avoidWith": "指含义不清而非“统计伪相关或伪造”",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "rc_p2_1_s1",
+          "sentenceWithBlank": "Statisticians showed that the headline-grabbing link between coffee and longevity was a ______ correlation produced by cherry-picking subgroups.",
+          "cuePhrases": ["produced by cherry-picking subgroups"],
+          "correctWordId": "rc_p2_1_w1",
+          "verdicts": [
+            { "wordId": "rc_p2_1_w1", "verdict": "exact", "explanation": "spurious correlation（统计伪相关）与“挑拣子样本凑出结论”完美呼应。" },
+            { "wordId": "rc_p2_1_w2", "verdict": "contradicts", "explanation": "tentative 是诚实的“初步结论”，不含挑拣数据造假的意思。" },
+            { "wordId": "rc_p2_1_w3", "verdict": "contradicts", "explanation": "conclusive 是确凿无疑，与揭穿伪结论相反。" },
+            { "wordId": "rc_p2_1_w4", "verdict": "awkward", "explanation": "ambiguous 指表述含糊有歧义，不是数据“虚假不成立”。" }
+          ]
+        },
+        {
+          "id": "rc_p2_1_s2",
+          "sentenceWithBlank": "Because only forty patients were enrolled, the authors wisely framed their early findings as ______ rather than definitive.",
+          "cuePhrases": ["wisely framed", "rather than definitive"],
+          "correctWordId": "rc_p2_1_w2",
+          "verdicts": [
+            { "wordId": "rc_p2_1_w1", "verdict": "contradicts", "explanation": "作者不会主动把自己的研究标榜为“虚假的（spurious）”。" },
+            { "wordId": "rc_p2_1_w2", "verdict": "exact", "explanation": "tentative（初步试探性的）与 rather than definitive 形成标准学术对照。" },
+            { "wordId": "rc_p2_1_w3", "verdict": "contradicts", "explanation": "conclusive 与 definitive 同义，放进 rather than 前逻辑矛盾。" },
+            { "wordId": "rc_p2_1_w4", "verdict": "awkward", "explanation": "小样本研究应审慎表述为初步（tentative），而非故意写成含糊（ambiguous）。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rc_p2_2",
+      "kind": "nuance",
+      "anchorWord": "ostensible",
+      "pool": [
+        {
+          "id": "rc_p2_2_w1",
+          "word": "ostensible",
+          "ipa": "/ɒˈstensəbl/",
+          "coreGloss": "stated publicly as a reason, though reality differs",
+          "zhGloss": "表面上的；名义上的",
+          "connotationLevel": "-1",
+          "formalityLevel": "5",
+          "register": "Formal / Editorial",
+          "goodCollocations": ["ostensible aim", "ostensible reason"],
+          "avoidWith": "自带怀疑语气，不用于赞同某项公开动机",
+          "isTarget": true
+        },
+        {
+          "id": "rc_p2_2_w2",
+          "word": "avowed",
+          "ipa": "/əˈvaʊd/",
+          "coreGloss": "openly declared and acknowledged without disguise",
+          "zhGloss": "公开宣称的；直言不讳的",
+          "connotationLevel": "0",
+          "formalityLevel": "5",
+          "register": "Formal",
+          "goodCollocations": ["avowed goal", "avowed supporter"],
+          "avoidWith": "侧重“公开明言”，不像 ostensible 强烈暗示“表里不一”",
+          "isTarget": false
+        },
+        {
+          "id": "rc_p2_2_w3",
+          "word": "genuine",
+          "ipa": "/ˈdʒenjuɪn/",
+          "coreGloss": "authentic and sincere in intent",
+          "zhGloss": "真正的；真诚的",
+          "connotationLevel": "2",
+          "formalityLevel": "3",
+          "register": "Neutral",
+          "goodCollocations": ["genuine commitment", "genuine reform"],
+          "avoidWith": "与“挂羊头卖狗肉”的质疑语气正相反",
+          "isTarget": false
+        },
+        {
+          "id": "rc_p2_2_w4",
+          "word": "unintended",
+          "ipa": "/ˌʌnɪnˈtendɪd/",
+          "coreGloss": "occurring by accident rather than design",
+          "zhGloss": "无意造成的；非本意的",
+          "connotationLevel": "0",
+          "formalityLevel": "3",
+          "register": "Neutral",
+          "goodCollocations": ["unintended consequence", "unintended bias"],
+          "avoidWith": "用于事后后果，不用于形容事先宣称的目的",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "rc_p2_2_s1",
+          "sentenceWithBlank": "The ______ purpose of the rapid-review track was to share urgent cures, yet insiders saw it mostly as a shortcut to boost journal revenue.",
+          "cuePhrases": ["yet insiders saw it mostly as a shortcut"],
+          "correctWordId": "rc_p2_2_w1",
+          "verdicts": [
+            { "wordId": "rc_p2_2_w1", "verdict": "exact", "explanation": "表面目的是加速分享疗法、实则为了增收，ostensible 精准表达“名义上”。" },
+            { "wordId": "rc_p2_2_w2", "verdict": "awkward", "explanation": "avowed 仅表“公开声称”，缺少与后文揭穿真相呼应的讽刺怀疑感。" },
+            { "wordId": "rc_p2_2_w3", "verdict": "contradicts", "explanation": "genuine 意为“真正的”，与后文 yet 转折矛盾。" },
+            { "wordId": "rc_p2_2_w4", "verdict": "contradicts", "explanation": "unintended 不修饰“设立通道的目的（purpose）”。" }
+          ]
+        },
+        {
+          "id": "rc_p2_2_s2",
+          "sentenceWithBlank": "Paying cash bonuses per publication created an ______ incentive for junior staff to slice one study into four thin papers.",
+          "cuePhrases": ["slice one study into four thin papers"],
+          "correctWordId": "rc_p2_2_w4",
+          "verdicts": [
+            { "wordId": "rc_p2_2_w1", "verdict": "contradicts", "explanation": "ostensible 指公开宣称的表面理由，而“按篇发奖金诱导灌水”是制度的意外副作用。" },
+            { "wordId": "rc_p2_2_w2", "verdict": "contradicts", "explanation": "校方不可能公开宣称（avowed）鼓励灌水拆论文。" },
+            { "wordId": "rc_p2_2_w3", "verdict": "contradicts", "explanation": "genuine 是褒义真诚，与负面制度副作用冲突。" },
+            { "wordId": "rc_p2_2_w4", "verdict": "exact", "explanation": "unintended incentive（意外产生的扭曲激励）精准描述奖金制度的副作用。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rc_p2_3",
+      "kind": "nuance",
+      "anchorWord": "rigorous",
+      "pool": [
+        {
+          "id": "rc_p2_3_w1",
+          "word": "rigorous",
+          "ipa": "/ˈrɪɡərəs/",
+          "coreGloss": "thorough, exact, and strict in scientific standards",
+          "zhGloss": "严谨缜密的；严格的",
+          "connotationLevel": "2",
+          "formalityLevel": "4",
+          "register": "Formal / Academic",
+          "goodCollocations": ["rigorous peer review", "rigorous methodology"],
+          "avoidWith": "褒义词，不用于讽刺吹毛求疵的官僚作风",
+          "isTarget": true
+        },
+        {
+          "id": "rc_p2_3_w2",
+          "word": "pedantic",
+          "ipa": "/pɪˈdæntɪk/",
+          "coreGloss": "excessively concerned with trivial rules or formatting",
+          "zhGloss": "迂腐卖弄的；吹毛求疵的",
+          "connotationLevel": "-2",
+          "formalityLevel": "5",
+          "register": "Formal / Critical",
+          "goodCollocations": ["pedantic nitpicking", "pedantic reviewer"],
+          "avoidWith": "明显贬义，不能用来赞扬科学实验严格",
+          "isTarget": false
+        },
+        {
+          "id": "rc_p2_3_w3",
+          "word": "lax",
+          "ipa": "/læks/",
+          "coreGloss": "not sufficiently strict or careful",
+          "zhGloss": "松懈的；把关不严的",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["lax oversight", "lax editorial standards"],
+          "avoidWith": "与严谨严格正好相反",
+          "isTarget": false
+        },
+        {
+          "id": "rc_p2_3_w4",
+          "word": "exhaustive",
+          "ipa": "/ɪɡˈzɔːstɪv/",
+          "coreGloss": "covering every single detail completely",
+          "zhGloss": "详尽无遗的；穷举式的",
+          "connotationLevel": "1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["exhaustive bibliography", "exhaustive search"],
+          "avoidWith": "侧重“面面俱到无遗漏”，不如 rigorous 强调“方法严密、标准苛刻”",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "rc_p2_3_s1",
+          "sentenceWithBlank": "Leading journals now require ______ statistical audits before accepting any study that claims a surprise medical cure.",
+          "cuePhrases": ["statistical audits", "claims a surprise medical cure"],
+          "correctWordId": "rc_p2_3_w1",
+          "verdicts": [
+            { "wordId": "rc_p2_3_w1", "verdict": "exact", "explanation": "rigorous statistical audits（严谨的统计学审计）是最标准的科研把关表述。" },
+            { "wordId": "rc_p2_3_w2", "verdict": "contradicts", "explanation": "pedantic 指吹毛求疵、扣无关紧要的细节，与顶刊正面把关矛盾。" },
+            { "wordId": "rc_p2_3_w3", "verdict": "contradicts", "explanation": "lax 是松懈放水，与严格核查医疗突破正相反。" },
+            { "wordId": "rc_p2_3_w4", "verdict": "awkward", "explanation": "exhaustive 强调罗列穷举，修饰统计审校不如 rigorous 突出方法论严密。" }
+          ]
+        },
+        {
+          "id": "rc_p2_3_s2",
+          "sentenceWithBlank": "Paper mills thrived largely because predatory journals maintained ______ editorial screening in exchange for hefty publication fees.",
+          "cuePhrases": ["Paper mills thrived", "hefty publication fees"],
+          "correctWordId": "rc_p2_3_w3",
+          "verdicts": [
+            { "wordId": "rc_p2_3_w1", "verdict": "contradicts", "explanation": "严谨的审稿会拦截论文工厂，不会让其泛滥。" },
+            { "wordId": "rc_p2_3_w2", "verdict": "contradicts", "explanation": "掠夺性期刊收钱就发，问题在于把关松懈而非迂腐挑剔。" },
+            { "wordId": "rc_p2_3_w3", "verdict": "exact", "explanation": "lax editorial screening（松懈的编辑把关）精准解释了论文工厂盛行的根源。" },
+            { "wordId": "rc_p2_3_w4", "verdict": "contradicts", "explanation": "exhaustive 意为详尽无遗，与收钱放水矛盾。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "part3_collocation": [
+    {
+      "id": "rc_p3_1",
+      "kind": "collocation",
+      "anchorWord": "corroborate",
+      "pool": [
+        {
+          "id": "rc_p3_1_w1",
+          "word": "corroborate",
+          "ipa": "/kəˈrɒbəreɪt/",
+          "coreGloss": "confirm a claim or finding with independent evidence",
+          "zhGloss": "佐证；证实（发现/假说）",
+          "connotationLevel": "1",
+          "formalityLevel": "5",
+          "register": "Formal / Academic",
+          "goodCollocations": ["corroborate findings", "corroborate a claim"],
+          "avoidWith": "宾语须为论断、证据或发现，不接具体实验操作",
+          "isTarget": true
+        },
+        {
+          "id": "rc_p3_1_w2",
+          "word": "retract",
+          "ipa": "/rɪˈtrækt/",
+          "coreGloss": "formally withdraw a published paper or statement",
+          "zhGloss": "正式撤回（论文/声明）",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Academic / Legal",
+          "goodCollocations": ["retract a paper", "retract a statement"],
+          "avoidWith": "宾语多为已发表的论文或声明，不接假说佐证",
+          "isTarget": false
+        },
+        {
+          "id": "rc_p3_1_w3",
+          "word": "fabricate",
+          "ipa": "/ˈfæbrɪkeɪt/",
+          "coreGloss": "invent false data or documents deceitfully",
+          "zhGloss": "伪造；编造（数据/记录）",
+          "connotationLevel": "-2",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["fabricate data", "fabricate images"],
+          "avoidWith": "指蓄意造假，与证实或撤稿语义不同",
+          "isTarget": false
+        },
+        {
+          "id": "rc_p3_1_w4",
+          "word": "replicate",
+          "ipa": "/ˈreplɪkeɪt/",
+          "coreGloss": "repeat an experiment to see if the same result holds",
+          "zhGloss": "复现（实验）",
+          "connotationLevel": "0",
+          "formalityLevel": "4",
+          "register": "Scientific",
+          "goodCollocations": ["replicate an experiment", "replicate a trial"],
+          "avoidWith": "宾语多为实验/流程，证实论断用 corroborate",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "rc_p3_1_s1",
+          "sentenceWithBlank": "Independent fossil samples from Morocco helped ______ the geologist's controversial dating claim.",
+          "cuePhrases": ["controversial dating claim"],
+          "correctWordId": "rc_p3_1_w1",
+          "verdicts": [
+            { "wordId": "rc_p3_1_w1", "verdict": "exact", "explanation": "corroborate a claim（用独立样本佐证有争议的论断）是学术英语最精准的搭配。" },
+            { "wordId": "rc_p3_1_w2", "verdict": "contradicts", "explanation": "独立化石样本是支持而非撤回论断。" },
+            { "wordId": "rc_p3_1_w3", "verdict": "contradicts", "explanation": "fabricate 是蓄意编造，与独立化石佐证矛盾。" },
+            { "wordId": "rc_p3_1_w4", "verdict": "awkward", "explanation": "replicate 搭配 experiment 或 trial，不直接接 dating claim。" }
+          ]
+        },
+        {
+          "id": "rc_p3_1_s2",
+          "sentenceWithBlank": "After image-forensics sleuths spotted cloned western blots, the publisher moved to ______ twelve papers.",
+          "cuePhrases": ["twelve papers"],
+          "correctWordId": "rc_p3_1_w2",
+          "verdicts": [
+            { "wordId": "rc_p3_1_w1", "verdict": "contradicts", "explanation": "查出配图造假后出版商要撤稿，而非佐证。" },
+            { "wordId": "rc_p3_1_w2", "verdict": "exact", "explanation": "retract papers（撤回论文）是学术出版界的固定术语。" },
+            { "wordId": "rc_p3_1_w3", "verdict": "contradicts", "explanation": "出版商是在处理造假，不是自己去伪造 12 篇论文。" },
+            { "wordId": "rc_p3_1_w4", "verdict": "contradicts", "explanation": "出版商不会去复现 12 篇已查出造假的论文。" }
+          ]
+        },
+        {
+          "id": "rc_p3_1_s3",
+          "sentenceWithBlank": "An internal inquiry concluded that the graduate student had deliberately chosen to ______ raw laboratory data.",
+          "cuePhrases": ["raw laboratory data"],
+          "correctWordId": "rc_p3_1_w3",
+          "verdicts": [
+            { "wordId": "rc_p3_1_w1", "verdict": "contradicts", "explanation": "deliberately（蓄意）与内部调查语境指向学术不端，而非佐证。" },
+            { "wordId": "rc_p3_1_w2", "verdict": "awkward", "explanation": "retract 接已发表的论文或声明，不搭配“蓄意撤回原始数据”。" },
+            { "wordId": "rc_p3_1_w3", "verdict": "exact", "explanation": "fabricate raw laboratory data（伪造原始实验数据）是学术诚信报道的固定搭配。" },
+            { "wordId": "rc_p3_1_w4", "verdict": "contradicts", "explanation": "replicate raw data 既不地道也不构成蓄意违规。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rc_p3_2",
+      "kind": "collocation",
+      "anchorWord": "impede",
+      "pool": [
+        {
+          "id": "rc_p3_2_w1",
+          "word": "impede",
+          "ipa": "/ɪmˈpiːd/",
+          "coreGloss": "slow down or obstruct progress or verification",
+          "zhGloss": "阻碍；妨碍（进展/核查）",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["impede verification", "impede scientific progress"],
+          "avoidWith": "强调制造障碍拖慢进程，而非主动加速或披露",
+          "isTarget": true
+        },
+        {
+          "id": "rc_p3_2_w2",
+          "word": "expedite",
+          "ipa": "/ˈekspədaɪt/",
+          "coreGloss": "speed up an official review or process",
+          "zhGloss": "加速办理；加快（审批/评审）",
+          "connotationLevel": "1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["expedite peer review", "expedite approval"],
+          "avoidWith": "与阻碍正好相反",
+          "isTarget": false
+        },
+        {
+          "id": "rc_p3_2_w3",
+          "word": "disclose",
+          "ipa": "/dɪsˈkləʊz/",
+          "coreGloss": "make hidden conflicts or source data public",
+          "zhGloss": "披露；公开（利益冲突/代码）",
+          "connotationLevel": "0",
+          "formalityLevel": "4",
+          "register": "Formal / Legal",
+          "goodCollocations": ["disclose conflicts of interest", "disclose funding sources"],
+          "avoidWith": "宾语须是原先隐藏的信息或利益关系",
+          "isTarget": false
+        },
+        {
+          "id": "rc_p3_2_w4",
+          "word": "scrutinize",
+          "ipa": "/ˈskruːtənaɪz/",
+          "coreGloss": "examine data or claims closely and critically",
+          "zhGloss": "仔细审查；细查",
+          "connotationLevel": "0",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["scrutinize raw datasets", "scrutinize methodology"],
+          "avoidWith": "表示严格审视，不表示阻碍",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "rc_p3_2_s1",
+          "sentenceWithBlank": "Restrictive paywalls and missing code repositories continue to ______ independent verification across biomedical fields.",
+          "cuePhrases": ["independent verification"],
+          "correctWordId": "rc_p3_2_w1",
+          "verdicts": [
+            { "wordId": "rc_p3_2_w1", "verdict": "exact", "explanation": "impede independent verification（阻碍独立核查）与付费墙和缺失代码完全呼应。" },
+            { "wordId": "rc_p3_2_w2", "verdict": "contradicts", "explanation": "expedite 意为加速，付费墙和缺代码不会加速核查。" },
+            { "wordId": "rc_p3_2_w3", "verdict": "contradicts", "explanation": "disclose 接信息或利益冲突，不接 verification。" },
+            { "wordId": "rc_p3_2_w4", "verdict": "contradicts", "explanation": "付费墙本身不会去“审查”独立核查。" }
+          ]
+        },
+        {
+          "id": "rc_p3_2_s2",
+          "sentenceWithBlank": "All clinical trial authors must ______ conflicts of interest before their manuscript enters peer review.",
+          "cuePhrases": ["conflicts of interest"],
+          "correctWordId": "rc_p3_2_w3",
+          "verdicts": [
+            { "wordId": "rc_p3_2_w1", "verdict": "awkward", "explanation": "投稿前作者必须“披露”利益冲突，不是阻碍利益冲突。" },
+            { "wordId": "rc_p3_2_w2", "verdict": "contradicts", "explanation": "expedite conflicts of interest 语义荒谬。" },
+            { "wordId": "rc_p3_2_w3", "verdict": "exact", "explanation": "disclose conflicts of interest（披露利益冲突）是学术出版界的标准固定搭配。" },
+            { "wordId": "rc_p3_2_w4", "verdict": "awkward", "explanation": "作者本人负责公开披露（disclose），编辑部才负责审查（scrutinize）。" }
+          ]
+        },
+        {
+          "id": "rc_p3_2_s3",
+          "sentenceWithBlank": "During the outbreak, editors assembled volunteer teams to ______ peer review without lowering data standards.",
+          "cuePhrases": ["peer review without lowering data standards"],
+          "correctWordId": "rc_p3_2_w2",
+          "verdicts": [
+            { "wordId": "rc_p3_2_w1", "verdict": "contradicts", "explanation": "疫情期间组建志愿团队是为了加快而非阻碍同行评议。" },
+            { "wordId": "rc_p3_2_w2", "verdict": "exact", "explanation": "expedite peer review（加速同行评议）与“同时不降低数据标准”完美衔接。" },
+            { "wordId": "rc_p3_2_w3", "verdict": "awkward", "explanation": "disclose 不与 peer review 搭配表达加快流程。" },
+            { "wordId": "rc_p3_2_w4", "verdict": "awkward", "explanation": "scrutinize 搭配稿件或数据，不搭配“加速同行评议流程”。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "part4_cloze": {
+    "title": "Cleaning Up the Scientific Record",
+    "passageWithMarkers": "For decades, academic prestige rested on a simple promise: published results had survived {{1}} peer review and could be trusted. Yet a wave of failed replications has exposed how publish-or-perish quotas can breed {{2}} correlations and even outright fraud. When independent teams try to {{3}} landmark findings, missing code and vague methods frequently {{4}} their work, turning a routine check into a year-long detective hunt. In response, major publishers have been forced to {{5}} hundreds of compromised papers and mandate open datasets—a painful cleanup that science can no longer postpone.",
+    "wordBank": [
+      { "id": "rc_wb_1", "word": "rigorous", "baseLemma": "rigorous", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "rc_wb_2", "word": "spurious", "baseLemma": "spurious", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "rc_wb_3", "word": "corroborate", "baseLemma": "corroborate", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "rc_wb_4", "word": "impede", "baseLemma": "impede", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "rc_wb_5", "word": "retract", "baseLemma": "retract", "role": "pool_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "rc_wb_6", "word": "ostensible", "baseLemma": "ostensible", "role": "rejected_target", "isDistractor": true, "whyNotFit": "文中没有需要表达“表面名义上的目的”的形容词空位，空 (1)(2) 分别强调严谨评议与虚假相关性。" },
+      { "id": "rc_wb_7", "word": "pedantic", "baseLemma": "pedantic", "role": "distractor", "isDistractor": true, "whyNotFit": "pedantic 意为迂腐挑剔，带明显贬义，与空 (1) 学术界宣称的正面严谨把关冲突。" }
+    ],
+    "blanks": [
+      {
+        "index": 1,
+        "answerLemma": "rigorous",
+        "targetWord": "rigorous",
+        "wordBankId": "rc_wb_1",
+        "answer": "rigorous",
+        "acceptedForms": ["rigorous"],
+        "grammarHint": "adj.",
+        "rationale": "学术声誉建立在论文通过严谨同行评议（rigorous peer review）的承诺之上。"
+      },
+      {
+        "index": 2,
+        "answerLemma": "spurious",
+        "targetWord": "spurious",
+        "wordBankId": "rc_wb_2",
+        "answer": "spurious",
+        "acceptedForms": ["spurious"],
+        "grammarHint": "adj.",
+        "rationale": "不发即走（publish-or-perish）的考核指标催生了统计伪相关（spurious correlations）甚至造假。"
+      },
+      {
+        "index": 3,
+        "answerLemma": "corroborate",
+        "targetWord": "corroborate",
+        "wordBankId": "rc_wb_3",
+        "answer": "corroborate",
+        "acceptedForms": ["corroborate"],
+        "grammarHint": "v. 原形 (try to)",
+        "rationale": "独立团队试图用新证据佐证（corroborate）里程碑式发现。"
+      },
+      {
+        "index": 4,
+        "answerLemma": "impede",
+        "targetWord": "impede",
+        "wordBankId": "rc_wb_4",
+        "answer": "impede",
+        "acceptedForms": ["impede"],
+        "grammarHint": "v. 原形 (复数主语)",
+        "rationale": "缺失的代码与含糊的方法频繁阻碍（impede）独立核查工作。"
+      },
+      {
+        "index": 5,
+        "answerLemma": "retract",
+        "targetWord": "corroborate",
+        "wordBankId": "rc_wb_5",
+        "answer": "retract",
+        "acceptedForms": ["retract"],
+        "grammarHint": "v. 原形 (来自 Part 3 辨析池)",
+        "rationale": "主要出版商被迫撤回（retract）数百篇存在问题的论文。"
+      }
+    ]
+  }
+}

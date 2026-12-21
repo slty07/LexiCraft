@@ -1,0 +1,658 @@
+{
+  "kind": "standard",
+  "meta": {
+    "band": "band2",
+    "topic": "Psychology & Attention Economy",
+    "title": "The Fifteen-Second Mind",
+    "subtitle": "算法把阅读切碎成即时刺激后，深度专注正在成为一种稀缺能力",
+    "estimatedMinutes": 10,
+    "reviewWordsIncluded": []
+  },
+  "targetWords": [
+    {
+      "word": "fragment",
+      "lemma": "fragment",
+      "ipa": "/fræɡˈment/",
+      "pos": "v.",
+      "zhGloss": "使支离破碎；切碎（注意力或市场）",
+      "enGloss": "to break or cause to break into small, disconnected pieces",
+      "connotationLevel": "-1",
+      "register": "Formal / Analytical",
+      "collocations": ["fragment attention", "fragment public discourse", "heavily fragmented"],
+      "example": "Constant notifications fragment attention and make sustained reading feel exhausting.",
+      "exampleZh": "接连不断的推送通知把注意力切得支离破碎，让持续阅读变得令人疲惫。"
+    },
+    {
+      "word": "compulsive",
+      "lemma": "compulsive",
+      "ipa": "/kəmˈpʌlsɪv/",
+      "pos": "adj.",
+      "zhGloss": "强迫性的；难以自控的",
+      "enGloss": "resulting from an irresistible urge that is hard to stop",
+      "connotationLevel": "-1",
+      "register": "Neutral / Psychological",
+      "collocations": ["compulsive scrolling", "compulsive checking", "compulsive habit"],
+      "example": "Autoplay feeds are engineered to turn casual browsing into compulsive late-night scrolling.",
+      "exampleZh": "自动播放信息流的设计初衷，就是把随手浏览变成难以自控的深夜刷屏。"
+    },
+    {
+      "word": "diminish",
+      "lemma": "diminish",
+      "ipa": "/dɪˈmɪnɪʃ/",
+      "pos": "v.",
+      "zhGloss": "削弱；逐渐减少",
+      "enGloss": "to make or become smaller, weaker, or less important",
+      "connotationLevel": "-1",
+      "register": "Formal / Neutral",
+      "collocations": ["diminish patience", "diminish returns", "diminish comprehension"],
+      "example": "Skimming summaries may save minutes, yet it gradually diminishes our tolerance for complex arguments.",
+      "exampleZh": "只扫摘要或许能省下几分钟，却会逐渐削弱我们对复杂论证的耐受力。"
+    },
+    {
+      "word": "saturate",
+      "lemma": "saturate",
+      "ipa": "/ˈsætʃəreɪt/",
+      "pos": "v.",
+      "zhGloss": "使饱和；充斥（信息或市场）",
+      "enGloss": "to fill completely so that no more can be absorbed",
+      "connotationLevel": "-1",
+      "register": "Formal",
+      "collocations": ["saturate the feed", "saturate the market", "saturated with ads"],
+      "example": "Short clips now saturate every platform, leaving little room for slower commentary.",
+      "exampleZh": "短视频如今充斥着每一个平台，几乎不给慢节奏评论留下空间。"
+    },
+    {
+      "word": "deliberate",
+      "lemma": "deliberate",
+      "ipa": "/dɪˈlɪbərət/",
+      "pos": "adj.",
+      "zhGloss": "审慎从容的；刻意的、深思熟虑的",
+      "enGloss": "done consciously, carefully, and without haste",
+      "connotationLevel": "1",
+      "register": "Formal / Editorial",
+      "collocations": ["deliberate reading", "deliberate pace", "deliberate choice"],
+      "example": "Deep comprehension demands a deliberate pace that lets ideas collide in memory.",
+      "exampleZh": "深度理解需要一种从容审慎的节奏，让观点在记忆中彼此碰撞。"
+    }
+  ],
+  "part1_synonym": [
+    {
+      "id": "at_p1_1",
+      "targetWord": "fragment",
+      "pos": "v.",
+      "correctOptionId": "at_p1_1_c",
+      "options": [
+        { "id": "at_p1_1_a", "label": "combine separate notes into a unified essay", "rationale": "反义陷阱，fragment 是拆分打碎，而非合并统一。" },
+        { "id": "at_p1_1_b", "label": "emit a pleasant smell into the air", "rationale": "形近词陷阱，把 fragment 和 fragrant（芳香的）混淆。" },
+        { "id": "at_p1_1_c", "label": "splinter into disconnected pieces", "rationale": "准确对应动词 fragment（使注意力、叙事或群体支离破碎）。" },
+        { "id": "at_p1_1_d", "label": "outline the basic frame of a story", "rationale": "被 frame 联想误导，并非 fragment 词义。" }
+      ]
+    },
+    {
+      "id": "at_p1_2",
+      "targetWord": "compulsive",
+      "pos": "adj.",
+      "correctOptionId": "at_p1_2_a",
+      "options": [
+        { "id": "at_p1_2_a", "label": "driven by an urge that is difficult to resist", "rationale": "精准对应 compulsive（强迫性的、停不下来的刷屏行为）。" },
+        { "id": "at_p1_2_b", "label": "legally required by school regulations", "rationale": "高频易混词陷阱！那是 compulsory（强制的、必修的），不是 compulsive。" },
+        { "id": "at_p1_2_c", "label": "carefully planned well in advance", "rationale": "反义陷阱，compulsive 强调冲动失控而非周密计划。" },
+        { "id": "at_p1_2_d", "label": "persuasive enough to win a debate", "rationale": "形近词陷阱，这是 compelling（令人信服的）的释义。" }
+      ]
+    },
+    {
+      "id": "at_p1_3",
+      "targetWord": "diminish",
+      "pos": "v.",
+      "correctOptionId": "at_p1_3_d",
+      "options": [
+        { "id": "at_p1_3_a", "label": "display publicly with pride", "rationale": "无关干扰项，与“削弱减少”毫无关系。" },
+        { "id": "at_p1_3_b", "label": "distinguish clearly between two concepts", "rationale": "形近音近干扰，混淆了 diminish 与 distinguish。" },
+        { "id": "at_p1_3_c", "label": "completely wipe out overnight", "rationale": "程度陷阱，diminish 强调逐步减弱变小，而非一夜彻底消灭（eradicate）。" },
+        { "id": "at_p1_3_d", "label": "gradually lessen in strength or amount", "rationale": "精准对应 diminish（削弱耐心、减少收益或降低理解力）。" }
+      ]
+    },
+    {
+      "id": "at_p1_4",
+      "targetWord": "saturate",
+      "pos": "v.",
+      "correctOptionId": "at_p1_4_b",
+      "options": [
+        { "id": "at_p1_4_a", "label": "leave completely empty and unused", "rationale": "反义干扰项，saturate 是填满至饱和。" },
+        { "id": "at_p1_4_b", "label": "flood to full capacity so little room remains", "rationale": "准确对应 saturate（充斥、使信息流或市场饱和）。" },
+        { "id": "at_p1_4_c", "label": "satisfy every customer's exact preference", "rationale": "形近词陷阱，把 saturate 和 satisfy 混淆。" },
+        { "id": "at_p1_4_d", "label": "filter out low-quality content automatically", "rationale": "与“铺天盖地充斥”相反。" }
+      ]
+    },
+    {
+      "id": "at_p1_5",
+      "targetWord": "deliberate",
+      "pos": "adj.",
+      "correctOptionId": "at_p1_5_c",
+      "options": [
+        { "id": "at_p1_5_a", "label": "rushed and careless under time pressure", "rationale": "反义陷阱，deliberate 强调不慌不忙、深思熟虑。" },
+        { "id": "at_p1_5_b", "label": "easily broken or physically fragile", "rationale": "形近词陷阱，这是 delicate（脆弱精致的）的释义。" },
+        { "id": "at_p1_5_c", "label": "unhurried, intentional, and thoughtful", "rationale": "精准对应形容词 deliberate（从容审慎的、有意识的）。" },
+        { "id": "at_p1_5_d", "label": "freed from outside restrictions", "rationale": "形近词陷阱，混淆了 deliberate 与 liberate（解放）。" }
+      ]
+    }
+  ],
+  "part2_nuance": [
+    {
+      "id": "at_p2_1",
+      "kind": "nuance",
+      "anchorWord": "compulsive",
+      "pool": [
+        {
+          "id": "at_p2_1_w1",
+          "word": "compulsive",
+          "ipa": "/kəmˈpʌlsɪv/",
+          "coreGloss": "driven by an uncontrollable internal urge",
+          "zhGloss": "强迫性的；难以自控的",
+          "connotationLevel": "-1",
+          "formalityLevel": "3",
+          "register": "General / Psychological",
+          "goodCollocations": ["compulsive scrolling", "compulsive habit"],
+          "avoidWith": "不能用于形容外部规章强制要求（应用 compulsory）",
+          "isTarget": true
+        },
+        {
+          "id": "at_p2_1_w2",
+          "word": "compulsory",
+          "ipa": "/kəmˈpʌlsəri/",
+          "coreGloss": "mandated by law or institutional rule",
+          "zhGloss": "强制性的；必修的",
+          "connotationLevel": "0",
+          "formalityLevel": "4",
+          "register": "Formal / Institutional",
+          "goodCollocations": ["compulsory reading", "compulsory attendance"],
+          "avoidWith": "不用于形容人的心理上瘾行为",
+          "isTarget": false
+        },
+        {
+          "id": "at_p2_1_w3",
+          "word": "devoted",
+          "ipa": "/dɪˈvəʊtɪd/",
+          "coreGloss": "deeply loyal and enthusiastically committed",
+          "zhGloss": "忠实的；投入热爱的",
+          "connotationLevel": "2",
+          "formalityLevel": "3",
+          "register": "Neutral",
+          "goodCollocations": ["devoted reader", "devoted fan"],
+          "avoidWith": "褒义词，不形容病态或失控的刷屏",
+          "isTarget": false
+        },
+        {
+          "id": "at_p2_1_w4",
+          "word": "occasional",
+          "ipa": "/əˈkeɪʒənəl/",
+          "coreGloss": "happening only from time to time",
+          "zhGloss": "偶尔的；间或的",
+          "connotationLevel": "0",
+          "formalityLevel": "3",
+          "register": "Neutral",
+          "goodCollocations": ["occasional break", "occasional glance"],
+          "avoidWith": "频率低，无法表现停不下来的习惯",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "at_p2_1_s1",
+          "sentenceWithBlank": "Many university students admit that checking their phones every three minutes has become a ______ habit they struggle to break.",
+          "cuePhrases": ["struggle to break"],
+          "correctWordId": "at_p2_1_w1",
+          "verdicts": [
+            { "wordId": "at_p2_1_w1", "verdict": "exact", "explanation": "“每三分钟看一次手机且戒不掉”属于内在冲动，compulsive 最精准。" },
+            { "wordId": "at_p2_1_w2", "verdict": "contradicts", "explanation": "compulsory 指规章强制规定，没人强迫学生每三分钟看手机。" },
+            { "wordId": "at_p2_1_w3", "verdict": "contradicts", "explanation": "devoted 是褒义“热爱投入”，与“想戒却戒不掉”冲突。" },
+            { "wordId": "at_p2_1_w4", "verdict": "contradicts", "explanation": "occasional 意为偶尔，与“每三分钟一次”矛盾。" }
+          ]
+        },
+        {
+          "id": "at_p2_1_s2",
+          "sentenceWithBlank": "To rebuild reading stamina, the department made a weekly paper-only seminar ______ for all first-year undergraduates.",
+          "cuePhrases": ["for all first-year undergraduates"],
+          "correctWordId": "at_p2_1_w2",
+          "verdicts": [
+            { "wordId": "at_p2_1_w1", "verdict": "contradicts", "explanation": "compulsive 是心理强迫症，不能作院系制度规定的“必修”。" },
+            { "wordId": "at_p2_1_w2", "verdict": "exact", "explanation": "院系把纸质阅读研讨课设为大一新生必修，compulsory 完全契合。" },
+            { "wordId": "at_p2_1_w3", "verdict": "awkward", "explanation": "devoted 修饰人或感情，不能作 make a seminar devoted。" },
+            { "wordId": "at_p2_1_w4", "verdict": "awkward", "explanation": "occasional 与“每周一次（weekly）”自相矛盾。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at_p2_2",
+      "kind": "nuance",
+      "anchorWord": "deliberate",
+      "pool": [
+        {
+          "id": "at_p2_2_w1",
+          "word": "deliberate",
+          "ipa": "/dɪˈlɪbərət/",
+          "coreGloss": "careful, measured, and unhurried",
+          "zhGloss": "从容审慎的；深思熟虑的",
+          "connotationLevel": "1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["deliberate pace", "deliberate reading"],
+          "avoidWith": "不用于批评人行动磨蹭拖拉",
+          "isTarget": true
+        },
+        {
+          "id": "at_p2_2_w2",
+          "word": "sluggish",
+          "ipa": "/ˈslʌɡɪʃ/",
+          "coreGloss": "slow-moving and lacking energy",
+          "zhGloss": "迟缓的；萎靡乏力的",
+          "connotationLevel": "-1",
+          "formalityLevel": "3",
+          "register": "General / Editorial",
+          "goodCollocations": ["sluggish recall", "sluggish economy"],
+          "avoidWith": "带负面呆滞色彩，不用于称赞慢读沉思",
+          "isTarget": false
+        },
+        {
+          "id": "at_p2_2_w3",
+          "word": "frantic",
+          "ipa": "/ˈfræntɪk/",
+          "coreGloss": "hurried and anxious in a chaotic way",
+          "zhGloss": "狂乱急促的；手忙脚乱的",
+          "connotationLevel": "-1",
+          "formalityLevel": "3",
+          "register": "General",
+          "goodCollocations": ["frantic pace", "frantic swiping"],
+          "avoidWith": "表示慌乱仓促，与从容正好相反",
+          "isTarget": false
+        },
+        {
+          "id": "at_p2_2_w4",
+          "word": "passive",
+          "ipa": "/ˈpæsɪv/",
+          "coreGloss": "accepting without active mental effort",
+          "zhGloss": "被动的；消极接受的",
+          "connotationLevel": "-1",
+          "formalityLevel": "3",
+          "register": "Neutral",
+          "goodCollocations": ["passive consumption", "passive viewer"],
+          "avoidWith": "强调不动脑筋，与主动深思相反",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "at_p2_2_s1",
+          "sentenceWithBlank": "Reading a dense history book requires a slow, ______ rhythm that lets the mind question each claim.",
+          "cuePhrases": ["lets the mind question each claim"],
+          "correctWordId": "at_p2_2_w1",
+          "verdicts": [
+            { "wordId": "at_p2_2_w1", "verdict": "exact", "explanation": "从容审慎的节奏让大脑逐条审视论点，deliberate 精准到位。" },
+            { "wordId": "at_p2_2_w2", "verdict": "contradicts", "explanation": "sluggish 指迟钝乏力，与积极思考质询论点矛盾。" },
+            { "wordId": "at_p2_2_w3", "verdict": "contradicts", "explanation": "frantic 意为焦躁急促，与 slow 语义冲突。" },
+            { "wordId": "at_p2_2_w4", "verdict": "contradicts", "explanation": "passive 是被动接受，与“主动质疑每个论断”正相反。" }
+          ]
+        },
+        {
+          "id": "at_p2_2_s2",
+          "sentenceWithBlank": "After an hour of ______ video consumption, students felt drained yet remembered almost nothing they had watched.",
+          "cuePhrases": ["remembered almost nothing"],
+          "correctWordId": "at_p2_2_w4",
+          "verdicts": [
+            { "wordId": "at_p2_2_w1", "verdict": "contradicts", "explanation": "deliberate 表示主动深思，不会让人看完后什么都记不住。" },
+            { "wordId": "at_p2_2_w2", "verdict": "awkward", "explanation": "sluggish 很少用来修饰 video consumption（内容消费方式）。" },
+            { "wordId": "at_p2_2_w3", "verdict": "awkward", "explanation": "frantic 强调慌忙焦虑，不如 passive consumption（被动投喂式消费）贴切。" },
+            { "wordId": "at_p2_2_w4", "verdict": "exact", "explanation": "passive video consumption（被动刷视频）精准解释为何既累又记不住内容。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at_p2_3",
+      "kind": "nuance",
+      "anchorWord": "saturate",
+      "pool": [
+        {
+          "id": "at_p2_3_w1",
+          "word": "saturate",
+          "ipa": "/ˈsætʃəreɪt/",
+          "coreGloss": "fill every corner until capacity is exceeded",
+          "zhGloss": "充斥；使完全饱和",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["saturate social feeds", "saturate the market"],
+          "avoidWith": "强调过度充斥，不用于形容恰到好处的丰富",
+          "isTarget": true
+        },
+        {
+          "id": "at_p2_3_w2",
+          "word": "enrich",
+          "ipa": "/ɪnˈrɪtʃ/",
+          "coreGloss": "improve the quality or depth of something",
+          "zhGloss": "丰富；提升品质",
+          "connotationLevel": "2",
+          "formalityLevel": "3",
+          "register": "Neutral / Formal",
+          "goodCollocations": ["enrich vocabulary", "enrich discussion"],
+          "avoidWith": "明显褒义，不用于描述劣质内容泛滥",
+          "isTarget": false
+        },
+        {
+          "id": "at_p2_3_w3",
+          "word": "monopolize",
+          "ipa": "/məˈnɒpəlaɪz/",
+          "coreGloss": "take exclusive control of time or a market",
+          "zhGloss": "独占；垄断",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["monopolize attention", "monopolize conversation"],
+          "avoidWith": "侧重“排他性独占”，而非“铺天盖地塞满空间”",
+          "isTarget": false
+        },
+        {
+          "id": "at_p2_3_w4",
+          "word": "starve",
+          "ipa": "/stɑːrv/",
+          "coreGloss": "deprive of something essential",
+          "zhGloss": "使极度匮乏",
+          "connotationLevel": "-1",
+          "formalityLevel": "3",
+          "register": "Editorial",
+          "goodCollocations": ["starve of funding", "starve of attention"],
+          "avoidWith": "意为匮乏，与充斥饱和正好相反",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "at_p2_3_s1",
+          "sentenceWithBlank": "Fifteen-second reaction clips now ______ recommendation feeds so thoroughly that long-form essays barely surface.",
+          "cuePhrases": ["so thoroughly that long-form essays barely surface"],
+          "correctWordId": "at_p2_3_w1",
+          "verdicts": [
+            { "wordId": "at_p2_3_w1", "verdict": "exact", "explanation": "saturate recommendation feeds（把推荐流塞到饱和）精准呼应长文几乎浮不出水面。" },
+            { "wordId": "at_p2_3_w2", "verdict": "contradicts", "explanation": "enrich 是褒义“丰富提升”，与挤占长文空间的批评语气冲突。" },
+            { "wordId": "at_p2_3_w3", "verdict": "awkward", "explanation": "monopolize 多接 attention 或 market，接 recommendation feeds 不如 saturate 贴合“塞满”的画面。" },
+            { "wordId": "at_p2_3_w4", "verdict": "contradicts", "explanation": "starve 表示使匮乏，与短视频泛滥相反。" }
+          ]
+        },
+        {
+          "id": "at_p2_3_s2",
+          "sentenceWithBlank": "Thoughtful reader comments can genuinely ______ an article by pointing out historical context the author overlooked.",
+          "cuePhrases": ["pointing out historical context"],
+          "correctWordId": "at_p2_3_w2",
+          "verdicts": [
+            { "wordId": "at_p2_3_w1", "verdict": "contradicts", "explanation": "saturate 偏负面过载，与高质量评论补充背景冲突。" },
+            { "wordId": "at_p2_3_w2", "verdict": "exact", "explanation": "enrich an article（丰富文章内涵）与补充历史背景高度契合。" },
+            { "wordId": "at_p2_3_w3", "verdict": "contradicts", "explanation": "monopolize 带霸占意味，与正面评价矛盾。" },
+            { "wordId": "at_p2_3_w4", "verdict": "contradicts", "explanation": "starve 表示使匮乏，语义相反。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "part3_collocation": [
+    {
+      "id": "at_p3_1",
+      "kind": "collocation",
+      "anchorWord": "fragment",
+      "pool": [
+        {
+          "id": "at_p3_1_w1",
+          "word": "fragment",
+          "ipa": "/fræɡˈment/",
+          "coreGloss": "break attention or discourse into disconnected shards",
+          "zhGloss": "切碎；使支离破碎",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["fragment attention", "fragment the audience"],
+          "avoidWith": "不用于表示暂时打断一次发言",
+          "isTarget": true
+        },
+        {
+          "id": "at_p3_1_w2",
+          "word": "capture",
+          "ipa": "/ˈkæptʃər/",
+          "coreGloss": "attract and hold someone's interest",
+          "zhGloss": "抓住；吸引（注意力）",
+          "connotationLevel": "1",
+          "formalityLevel": "3",
+          "register": "Neutral",
+          "goodCollocations": ["capture attention", "capture market share"],
+          "avoidWith": "强调吸引住，不是打碎",
+          "isTarget": false
+        },
+        {
+          "id": "at_p3_1_w3",
+          "word": "restore",
+          "ipa": "/rɪˈstɔːr/",
+          "coreGloss": "bring back a lost ability or calm state",
+          "zhGloss": "恢复（专注力/平静）",
+          "connotationLevel": "2",
+          "formalityLevel": "3",
+          "register": "Neutral",
+          "goodCollocations": ["restore focus", "restore balance"],
+          "avoidWith": "用于恢复正向能力，不能接负面破碎",
+          "isTarget": false
+        },
+        {
+          "id": "at_p3_1_w4",
+          "word": "divert",
+          "ipa": "/daɪˈvɜːrt/",
+          "coreGloss": "turn attention away toward something else",
+          "zhGloss": "转移（注意力/资源）",
+          "connotationLevel": "0",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["divert attention from", "divert resources"],
+          "avoidWith": "常与 from 连用表转移方向，不强调“切碎成片”",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "at_p3_1_s1",
+          "sentenceWithBlank": "Switching between six open tabs every minute tends to ______ sustained attention into unusable slivers.",
+          "cuePhrases": ["sustained attention into unusable slivers"],
+          "correctWordId": "at_p3_1_w1",
+          "verdicts": [
+            { "wordId": "at_p3_1_w1", "verdict": "exact", "explanation": "fragment ... into slivers（把持续注意力切碎成无用的碎片）是最精准的搭配。" },
+            { "wordId": "at_p3_1_w2", "verdict": "contradicts", "explanation": "capture 是抓住吸引，无法与 into slivers 搭配。" },
+            { "wordId": "at_p3_1_w3", "verdict": "contradicts", "explanation": "restore 意为恢复，与切碎正好相反。" },
+            { "wordId": "at_p3_1_w4", "verdict": "awkward", "explanation": "divert 是转移方向，不能接 into unusable slivers。" }
+          ]
+        },
+        {
+          "id": "at_p3_1_s2",
+          "sentenceWithBlank": "A thirty-minute walk without a phone can noticeably ______ focus after a hectic morning.",
+          "cuePhrases": ["focus after a hectic morning"],
+          "correctWordId": "at_p3_1_w3",
+          "verdicts": [
+            { "wordId": "at_p3_1_w1", "verdict": "contradicts", "explanation": "不带手机散步是恢复而非切碎专注力。" },
+            { "wordId": "at_p3_1_w2", "verdict": "awkward", "explanation": "capture focus 搭配生硬，恢复自身专注力应用 restore focus。" },
+            { "wordId": "at_p3_1_w3", "verdict": "exact", "explanation": "restore focus（恢复专注力）是最自然地道的搭配。" },
+            { "wordId": "at_p3_1_w4", "verdict": "contradicts", "explanation": "divert focus 指分散注意力，语义相反。" }
+          ]
+        },
+        {
+          "id": "at_p3_1_s3",
+          "sentenceWithBlank": "Flashy thumbnails are designed to ______ attention within the first half-second of scrolling.",
+          "cuePhrases": ["attention within the first half-second"],
+          "correctWordId": "at_p3_1_w2",
+          "verdicts": [
+            { "wordId": "at_p3_1_w1", "verdict": "contradicts", "explanation": "封面图的设计目标是抓眼球，不是切碎注意力。" },
+            { "wordId": "at_p3_1_w2", "verdict": "exact", "explanation": "capture attention（在半秒内抓住注意力）是媒体语境的固定搭配。" },
+            { "wordId": "at_p3_1_w3", "verdict": "contradicts", "explanation": "花哨封面不会“恢复”注意力。" },
+            { "wordId": "at_p3_1_w4", "verdict": "awkward", "explanation": "divert attention 通常需交代“从何处转移（from ...）”，此处表达抓眼球应用 capture。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at_p3_2",
+      "kind": "collocation",
+      "anchorWord": "diminish",
+      "pool": [
+        {
+          "id": "at_p3_2_w1",
+          "word": "diminish",
+          "ipa": "/dɪˈmɪnɪʃ/",
+          "coreGloss": "gradually reduce capacity, value, or patience",
+          "zhGloss": "削弱；逐渐降低",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["diminish patience", "diminish comprehension"],
+          "avoidWith": "不用于表示手动把音量或数字调低",
+          "isTarget": true
+        },
+        {
+          "id": "at_p3_2_w2",
+          "word": "sharpen",
+          "ipa": "/ˈʃɑːrpən/",
+          "coreGloss": "make a mental skill keener and more precise",
+          "zhGloss": "磨砺；提升敏锐度",
+          "connotationLevel": "2",
+          "formalityLevel": "3",
+          "register": "Neutral / Editorial",
+          "goodCollocations": ["sharpen critical thinking", "sharpen memory"],
+          "avoidWith": "褒义词，只接正面技能或洞察力",
+          "isTarget": false
+        },
+        {
+          "id": "at_p3_2_w3",
+          "word": "sustain",
+          "ipa": "/səˈsteɪn/",
+          "coreGloss": "keep an effort or concentration going steadily",
+          "zhGloss": "维持；保持（专注/努力）",
+          "connotationLevel": "1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["sustain concentration", "sustain interest"],
+          "avoidWith": "强调持续维系，不表示削弱",
+          "isTarget": false
+        },
+        {
+          "id": "at_p3_2_w4",
+          "word": "shrink",
+          "ipa": "/ʃrɪŋk/",
+          "coreGloss": "become smaller in physical size or budget",
+          "zhGloss": "缩小（体积/预算）",
+          "connotationLevel": "0",
+          "formalityLevel": "2",
+          "register": "General",
+          "goodCollocations": ["shrink the budget", "shrink in size"],
+          "avoidWith": "抽象的耐心、理解力多用 diminish 而非及物 shrink",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "at_p3_2_s1",
+          "sentenceWithBlank": "Educators worry that constant micro-videos ______ students' patience for multi-page essays.",
+          "cuePhrases": ["students' patience"],
+          "correctWordId": "at_p3_2_w1",
+          "verdicts": [
+            { "wordId": "at_p3_2_w1", "verdict": "exact", "explanation": "diminish patience（削弱耐心）是书面语中最自然的搭配。" },
+            { "wordId": "at_p3_2_w2", "verdict": "contradicts", "explanation": "sharpen 是提升磨砺，与教育者的担忧相反。" },
+            { "wordId": "at_p3_2_w3", "verdict": "contradicts", "explanation": "sustain 是维持，语义相反。" },
+            { "wordId": "at_p3_2_w4", "verdict": "awkward", "explanation": "shrink 偏具象尺寸或预算，搭配抽象的 patience 不如 diminish 地道。" }
+          ]
+        },
+        {
+          "id": "at_p3_2_s2",
+          "sentenceWithBlank": "Summarizing a chapter in your own words helps ______ critical thinking far more than highlighting text.",
+          "cuePhrases": ["critical thinking"],
+          "correctWordId": "at_p3_2_w2",
+          "verdicts": [
+            { "wordId": "at_p3_2_w1", "verdict": "contradicts", "explanation": "diminish 是削弱，与用自己的话复述的好处相反。" },
+            { "wordId": "at_p3_2_w2", "verdict": "exact", "explanation": "sharpen critical thinking（磨砺批判性思维）是高频地道搭配。" },
+            { "wordId": "at_p3_2_w3", "verdict": "awkward", "explanation": "sustain critical thinking 搭配生硬，sustain 多配 concentration 或 momentum。" },
+            { "wordId": "at_p3_2_w4", "verdict": "contradicts", "explanation": "shrink 意为缩小，语义相反。" }
+          ]
+        },
+        {
+          "id": "at_p3_2_s3",
+          "sentenceWithBlank": "Without quiet blocks of time, even experienced researchers struggle to ______ concentration on a complex proof.",
+          "cuePhrases": ["concentration on a complex proof"],
+          "correctWordId": "at_p3_2_w3",
+          "verdicts": [
+            { "wordId": "at_p3_2_w1", "verdict": "contradicts", "explanation": "研究者努力做的是“维持”而非“削弱”专注。" },
+            { "wordId": "at_p3_2_w2", "verdict": "awkward", "explanation": "长时间保持专注的固定搭配是 sustain concentration，而非 sharpen。" },
+            { "wordId": "at_p3_2_w3", "verdict": "exact", "explanation": "sustain concentration（持续保持专注）是最标准的书面搭配。" },
+            { "wordId": "at_p3_2_w4", "verdict": "contradicts", "explanation": "shrink 既不合搭配也与语义相反。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "part4_cloze": {
+    "title": "Reclaiming the Long Read",
+    "passageWithMarkers": "Modern media platforms rarely ask for an hour of your afternoon; instead, they {{1}} our waking hours with an endless stream of fifteen-second clips. Over months, this {{2}} scrolling does more than steal spare minutes—it begins to {{3}} our cognitive endurance, turning a ten-page essay into an uphill climb. Psychologists note that rapid tab-switching {{4}} working memory before complex ideas can connect. Yet the remedy is surprisingly simple: carving out quiet evenings to {{5}} focus through paper books slowly trains the brain to stay with an argument from first sentence to last.",
+    "wordBank": [
+      { "id": "at_wb_1", "word": "saturate", "baseLemma": "saturate", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "at_wb_2", "word": "compulsive", "baseLemma": "compulsive", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "at_wb_3", "word": "diminish", "baseLemma": "diminish", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "at_wb_4", "word": "fragment", "baseLemma": "fragment", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "at_wb_5", "word": "restore", "baseLemma": "restore", "role": "pool_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "at_wb_6", "word": "deliberate", "baseLemma": "deliberate", "role": "rejected_target", "isDistractor": true, "whyNotFit": "空 (5) 需要动词原形与 to 构成不定式搭配 focus，而形容词 deliberate 既无法修饰带贬义的 scrolling，也不能充当动词。" },
+      { "id": "at_wb_7", "word": "sluggish", "baseLemma": "sluggish", "role": "distractor", "isDistractor": true, "whyNotFit": "sluggish 意为迟缓乏力，与停不下来的刷屏（compulsive scrolling）及动词空位均不契合。" }
+    ],
+    "blanks": [
+      {
+        "index": 1,
+        "answerLemma": "saturate",
+        "targetWord": "saturate",
+        "wordBankId": "at_wb_1",
+        "answer": "saturate",
+        "acceptedForms": ["saturate"],
+        "grammarHint": "v. 原形",
+        "rationale": "短视频平台用无休止的 15 秒片段充斥（saturate）我们的清醒时间。"
+      },
+      {
+        "index": 2,
+        "answerLemma": "compulsive",
+        "targetWord": "compulsive",
+        "wordBankId": "at_wb_2",
+        "answer": "compulsive",
+        "acceptedForms": ["compulsive"],
+        "grammarHint": "adj.",
+        "rationale": "compulsive scrolling（难以自控的强迫性刷屏）准确呼应长时间消耗注意力。"
+      },
+      {
+        "index": 3,
+        "answerLemma": "diminish",
+        "targetWord": "diminish",
+        "wordBankId": "at_wb_3",
+        "answer": "diminish",
+        "acceptedForms": ["diminish"],
+        "grammarHint": "v. 原形 (begin to)",
+        "rationale": "begin to diminish our cognitive endurance（开始削弱我们的认知耐力）。"
+      },
+      {
+        "index": 4,
+        "answerLemma": "fragment",
+        "targetWord": "fragment",
+        "wordBankId": "at_wb_4",
+        "answer": "fragments",
+        "acceptedForms": ["fragments"],
+        "grammarHint": "v. 三单 (switching 为单数主语)",
+        "rationale": "动名词 rapid tab-switching 作主语，谓语需用第三人称单数 fragments（切碎工作记忆）。"
+      },
+      {
+        "index": 5,
+        "answerLemma": "restore",
+        "targetWord": "fragment",
+        "wordBankId": "at_wb_5",
+        "answer": "restore",
+        "acceptedForms": ["restore"],
+        "grammarHint": "v. 原形 (来自 Part 3 辨析池)",
+        "rationale": "通过纸质书恢复专注力（restore focus），注意 deliberate 是形容词不能填入 to + 动词空位。"
+      }
+    ]
+  }
+}

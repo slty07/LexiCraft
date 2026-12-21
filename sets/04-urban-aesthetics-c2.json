@@ -1,0 +1,658 @@
+{
+  "kind": "standard",
+  "meta": {
+    "band": "band4",
+    "topic": "Architecture & Cultural Criticism",
+    "title": "The Global Beige Aesthetic",
+    "subtitle": "从东京到柏林，网红极简主义如何把鲜活街区抹平成千篇一律的打卡布景",
+    "estimatedMinutes": 12,
+    "reviewWordsIncluded": []
+  },
+  "targetWords": [
+    {
+      "word": "banal",
+      "lemma": "banal",
+      "ipa": "/bəˈnɑːl/",
+      "pos": "adj.",
+      "zhGloss": "陈腐平庸的；毫无新意的",
+      "enGloss": "so lacking in originality as to be obvious and boring",
+      "connotationLevel": "-2",
+      "register": "Formal / Literary",
+      "collocations": ["banal interior", "banal cliché", "painfully banal"],
+      "example": "Stripped of local stonework, the renovated arcade felt painfully banal despite its steep rents.",
+      "exampleZh": "去掉本地石雕后，这座翻新拱廊尽管租金高昂，却显得平庸乏味。"
+    },
+    {
+      "word": "ephemeral",
+      "lemma": "ephemeral",
+      "ipa": "/ɪˈfemərəl/",
+      "pos": "adj.",
+      "zhGloss": "转瞬即逝的；昙花一现的",
+      "enGloss": "lasting for a very short time",
+      "connotationLevel": "-1",
+      "register": "Formal / Literary",
+      "collocations": ["ephemeral trend", "ephemeral pop-up", "ephemeral fame"],
+      "example": "Developers now design storefronts for ephemeral photo trends rather than decades of neighborhood life.",
+      "exampleZh": "开发商如今为昙花一现的打卡潮流设计门面，而非为几十年的社区生活。"
+    },
+    {
+      "word": "affectation",
+      "lemma": "affectation",
+      "ipa": "/ˌæfekˈteɪʃən/",
+      "pos": "n.",
+      "zhGloss": "矫揉造作；装腔作势的姿态",
+      "enGloss": "behavior, speech, or style that is artificial and designed to impress",
+      "connotationLevel": "-2",
+      "register": "Formal / Critical",
+      "collocations": ["minimalist affectation", "mere affectation", "free of affectation"],
+      "example": "Serving tap water in lab beakers struck local regulars as pure affectation.",
+      "exampleZh": "用实验室烧杯装自来水，在本地老主顾看来纯粹是装腔作势。"
+    },
+    {
+      "word": "venerable",
+      "lemma": "venerable",
+      "ipa": "/ˈvenərəbl/",
+      "pos": "adj.",
+      "zhGloss": "历史悠久而受敬重的；古雅庄重的",
+      "enGloss": "accorded deep respect, especially because of age, wisdom, or character",
+      "connotationLevel": "2",
+      "register": "Formal / Literary",
+      "collocations": ["venerable bookshop", "venerable institution", "venerable tradition"],
+      "example": "Neighbors rallied to save the venerable timber teahouse from being replaced by a chain bakery.",
+      "exampleZh": "街坊们纷纷声援，力图保住那家历史悠久的木构茶馆，免遭连锁面包店取代。"
+    },
+    {
+      "word": "disparate",
+      "lemma": "disparate",
+      "ipa": "/ˈdɪspərət/",
+      "pos": "adj.",
+      "zhGloss": "迥然不同的；毫无共同点的",
+      "enGloss": "essentially different in kind; not allowing comparison",
+      "connotationLevel": "0",
+      "register": "Formal / Academic",
+      "collocations": ["disparate architectural styles", "disparate neighborhoods", "disparate traditions"],
+      "example": "Algorithmic mood boards have homogenized once disparate cities into a single visual template.",
+      "exampleZh": "算法灵感板把曾经风格迥异的城市同质化成了一套单一的视觉模板。"
+    }
+  ],
+  "part1_synonym": [
+    {
+      "id": "ua_p1_1",
+      "targetWord": "banal",
+      "pos": "adj.",
+      "correctOptionId": "ua_p1_1_c",
+      "options": [
+        { "id": "ua_p1_1_a", "label": "officially prohibited by municipal zoning", "rationale": "形近词陷阱，把 banal 误联想到 ban（禁止）。" },
+        { "id": "ua_p1_1_b", "label": "daringly original and avant-garde", "rationale": "反义陷阱，banal 恰恰指毫无新意、陈词滥调。" },
+        { "id": "ua_p1_1_c", "label": "unoriginal, predictable, and tedious", "rationale": "准确对应 banal（平庸陈腐、千篇一律）。" },
+        { "id": "ua_p1_1_d", "label": "generous and kindly in spirit", "rationale": "形近词陷阱，混淆了 banal 与 benign / benevolent。" }
+      ]
+    },
+    {
+      "id": "ua_p1_2",
+      "targetWord": "ephemeral",
+      "pos": "adj.",
+      "correctOptionId": "ua_p1_2_a",
+      "options": [
+        { "id": "ua_p1_2_a", "label": "short-lived and quickly fading", "rationale": "精准对应 ephemeral（转瞬即逝的、昙花一现的）。" },
+        { "id": "ua_p1_2_b", "label": "delicately heavenly and otherworldly", "rationale": "高频形近词陷阱！那是 ethereal（空灵飘渺的），不是 ephemeral。" },
+        { "id": "ua_p1_2_c", "label": "built to endure for centuries", "rationale": "反义陷阱，ephemeral 强调极其短暂。" },
+        { "id": "ua_p1_2_d", "label": "spreading rapidly across a population", "rationale": "被 ep- 拼写干扰，那是 epidemic。" }
+      ]
+    },
+    {
+      "id": "ua_p1_3",
+      "targetWord": "affectation",
+      "pos": "n.",
+      "correctOptionId": "ua_p1_3_d",
+      "options": [
+        { "id": "ua_p1_3_a", "label": "warm fondness for an old neighborhood", "rationale": "高频易混词陷阱！那是 affection（喜爱之情），不是 affectation。" },
+        { "id": "ua_p1_3_b", "label": "measurable economic impact of tourism", "rationale": "把 affectation 误当作 effect（影响）。" },
+        { "id": "ua_p1_3_c", "label": "unplanned structural decay over time", "rationale": "与词义无关的建筑语境干扰项。" },
+        { "id": "ua_p1_3_d", "label": "pretentious mannerism adopted to impress", "rationale": "准确命中 affectation（矫揉造作、刻意端着的腔调）。" }
+      ]
+    },
+    {
+      "id": "ua_p1_4",
+      "targetWord": "venerable",
+      "pos": "adj.",
+      "correctOptionId": "ua_p1_4_b",
+      "options": [
+        { "id": "ua_p1_4_a", "label": "easily damaged or exposed to harm", "rationale": "高频形近词陷阱！那是 vulnerable（脆弱的），不是 venerable。" },
+        { "id": "ua_p1_4_b", "label": "commanding respect through age and heritage", "rationale": "精准对应 venerable（历史悠久而令人敬重的）。" },
+        { "id": "ua_p1_4_c", "label": "corrupt and easily bribed", "rationale": "形近词陷阱，这是 venal（贪财受贿的）的释义。" },
+        { "id": "ua_p1_4_d", "label": "newly built in a sleek industrial style", "rationale": "反义干扰项。" }
+      ]
+    },
+    {
+      "id": "ua_p1_5",
+      "targetWord": "disparate",
+      "pos": "adj.",
+      "correctOptionId": "ua_p1_5_c",
+      "options": [
+        { "id": "ua_p1_5_a", "label": "feeling hopeless and frantic in crisis", "rationale": "高频形近词陷阱！那是 desperate（绝望拼命的），不是 disparate。" },
+        { "id": "ua_p1_5_b", "label": "belittling a rival's artistic achievement", "rationale": "形近词陷阱，这是 disparaging（贬低的）的释义。" },
+        { "id": "ua_p1_5_c", "label": "fundamentally distinct and unlike in kind", "rationale": "准确对应 disparate（迥然不同的、分属异类的）。" },
+        { "id": "ua_p1_5_d", "label": "tightly unified under one design code", "rationale": "反义干扰项。" }
+      ]
+    }
+  ],
+  "part2_nuance": [
+    {
+      "id": "ua_p2_1",
+      "kind": "nuance",
+      "anchorWord": "banal",
+      "pool": [
+        {
+          "id": "ua_p2_1_w1",
+          "word": "banal",
+          "ipa": "/bəˈnɑːl/",
+          "coreGloss": "dull, unoriginal, and worn out by repetition",
+          "zhGloss": "陈腐平庸的；俗套乏味的",
+          "connotationLevel": "-2",
+          "formalityLevel": "5",
+          "register": "Formal / Literary",
+          "goodCollocations": ["banal decor", "banal slogan"],
+          "avoidWith": "强贬义，绝不能用于夸赞极简克制之美",
+          "isTarget": true
+        },
+        {
+          "id": "ua_p2_1_w2",
+          "word": "austere",
+          "ipa": "/ɔːˈstɪər/",
+          "coreGloss": "severely plain and unadorned, often with quiet dignity",
+          "zhGloss": "简朴肃穆的；克制无华的",
+          "connotationLevel": "0",
+          "formalityLevel": "5",
+          "register": "Formal / Architectural",
+          "goodCollocations": ["austere beauty", "austere concrete facade"],
+          "avoidWith": "强调庄重克制的素净，而非缺乏创意的平庸",
+          "isTarget": false
+        },
+        {
+          "id": "ua_p2_1_w3",
+          "word": "garish",
+          "ipa": "/ˈɡeərɪʃ/",
+          "coreGloss": "obtrusively bright, flashy, and tasteless",
+          "zhGloss": "俗艳刺眼的；花里胡哨的",
+          "connotationLevel": "-2",
+          "formalityLevel": "4",
+          "register": "Literary / Critical",
+          "goodCollocations": ["garish neon signage", "garish colors"],
+          "avoidWith": "指色彩过度扎眼浮夸，与单调平庸的米白极简相反",
+          "isTarget": false
+        },
+        {
+          "id": "ua_p2_1_w4",
+          "word": "timeless",
+          "ipa": "/ˈtaɪmləs/",
+          "coreGloss": "unaffected by passing fashion and enduringly graceful",
+          "zhGloss": "历久弥新的；超越时代的",
+          "connotationLevel": "2",
+          "formalityLevel": "3",
+          "register": "Editorial",
+          "goodCollocations": ["timeless craftsmanship", "timeless proportion"],
+          "avoidWith": "强褒义，与陈腐平庸相反",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "ua_p2_1_s1",
+          "sentenceWithBlank": "Copied verbatim from a thousand identical lifestyle feeds, the cafe's beige walls and neon quote felt unbearably ______.",
+          "cuePhrases": ["Copied verbatim from a thousand identical lifestyle feeds"],
+          "correctWordId": "ua_p2_1_w1",
+          "verdicts": [
+            { "wordId": "ua_p2_1_w1", "verdict": "exact", "explanation": "原样照搬上千个同款账号的装潢，banal（陈腐俗套）一针见血。" },
+            { "wordId": "ua_p2_1_w2", "verdict": "contradicts", "explanation": "austere 指庄重素净的克制美学，不带“照抄网红款”的俗套讽刺。" },
+            { "wordId": "ua_p2_1_w3", "verdict": "awkward", "explanation": "garish 形容花哨刺眼，而米白墙面（beige walls）的问题是单调乏味而非俗艳。" },
+            { "wordId": "ua_p2_1_w4", "verdict": "contradicts", "explanation": "timeless 是褒义“经典永恒”，与 unbearably 冲突。" }
+          ]
+        },
+        {
+          "id": "ua_p2_1_s2",
+          "sentenceWithBlank": "In contrast to the commercial strip outside, the Zen monastery's ______ timber hall achieved calm dignity without a single ornament.",
+          "cuePhrases": ["calm dignity without a single ornament"],
+          "correctWordId": "ua_p2_1_w2",
+          "verdicts": [
+            { "wordId": "ua_p2_1_w1", "verdict": "contradicts", "explanation": "banal 是贬义平庸，与“庄重宁静”矛盾。" },
+            { "wordId": "ua_p2_1_w2", "verdict": "exact", "explanation": "austere（素净庄重、不施雕饰）是建筑评论形容禅寺极简木构的绝配。" },
+            { "wordId": "ua_p2_1_w3", "verdict": "contradicts", "explanation": "garish 是刺眼浮夸，与“毫无装饰”正相反。" },
+            { "wordId": "ua_p2_1_w4", "verdict": "awkward", "explanation": "timeless 虽为褒义，但不如 austere 精准呼应 without a single ornament（不加任何雕饰）。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ua_p2_2",
+      "kind": "nuance",
+      "anchorWord": "ephemeral",
+      "pool": [
+        {
+          "id": "ua_p2_2_w1",
+          "word": "ephemeral",
+          "ipa": "/ɪˈfemərəl/",
+          "coreGloss": "lasting for only a brief season before vanishing",
+          "zhGloss": "昙花一现的；转瞬即逝的",
+          "connotationLevel": "-1",
+          "formalityLevel": "5",
+          "register": "Formal / Literary",
+          "goodCollocations": ["ephemeral craze", "ephemeral pop-up"],
+          "avoidWith": "强调短命易逝，不用于描述百年建筑",
+          "isTarget": true
+        },
+        {
+          "id": "ua_p2_2_w2",
+          "word": "perennial",
+          "ipa": "/pəˈreniəl/",
+          "coreGloss": "enduring or recurring year after year",
+          "zhGloss": "经久不衰的；常年持续的",
+          "connotationLevel": "1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["perennial favorite", "perennial debate"],
+          "avoidWith": "与转瞬即逝正好相反",
+          "isTarget": false
+        },
+        {
+          "id": "ua_p2_2_w3",
+          "word": "improvised",
+          "ipa": "/ˈɪmprəvaɪzd/",
+          "coreGloss": "assembled hastily with whatever was on hand",
+          "zhGloss": "临时拼凑的；即兴搭建的",
+          "connotationLevel": "0",
+          "formalityLevel": "3",
+          "register": "Neutral",
+          "goodCollocations": ["improvised seating", "improvised stage"],
+          "avoidWith": "侧重“仓促即兴”，而非“注定迅速过气”",
+          "isTarget": false
+        },
+        {
+          "id": "ua_p2_2_w4",
+          "word": "obsolete",
+          "ipa": "/ˌɒbsəˈliːt/",
+          "coreGloss": "outdated and no longer used",
+          "zhGloss": "过时淘汰的",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["obsolete infrastructure", "render obsolete"],
+          "avoidWith": "指已经被新技术淘汰，不是形容刚红起来却很短命的潮流",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "ua_p2_2_s1",
+          "sentenceWithBlank": "Neighborhood grocers are pushed out by ______ dessert pop-ups that draw queues for six weeks and shutter before winter.",
+          "cuePhrases": ["draw queues for six weeks and shutter before winter"],
+          "correctWordId": "ua_p2_2_w1",
+          "verdicts": [
+            { "wordId": "ua_p2_2_w1", "verdict": "exact", "explanation": "排队六周、入冬就关门的网红甜品快闪店正是 ephemeral（昙花一现）。" },
+            { "wordId": "ua_p2_2_w2", "verdict": "contradicts", "explanation": "perennial 指常青不衰，与六周倒闭正相反。" },
+            { "wordId": "ua_p2_2_w3", "verdict": "awkward", "explanation": "快闪店往往斥资精致装修，并非“就地取材临时拼凑（improvised）”，而是寿命极短。" },
+            { "wordId": "ua_p2_2_w4", "verdict": "contradicts", "explanation": "obsolete 指老旧淘汰，不能修饰当下排队打卡的新快闪店。" }
+          ]
+        },
+        {
+          "id": "ua_p2_2_s2",
+          "sentenceWithBlank": "Despite waves of flashy newcomers, the family-run noodle shop remains a ______ favorite for three generations of commuters.",
+          "cuePhrases": ["three generations of commuters"],
+          "correctWordId": "ua_p2_2_w2",
+          "verdicts": [
+            { "wordId": "ua_p2_2_w1", "verdict": "contradicts", "explanation": "服务三代人的老面馆绝非“转瞬即逝”。" },
+            { "wordId": "ua_p2_2_w2", "verdict": "exact", "explanation": "perennial favorite（经久不衰的心头好）与“三代通勤者”天作之合。" },
+            { "wordId": "ua_p2_2_w3", "verdict": "contradicts", "explanation": "improvised 与三代传承的老店冲突。" },
+            { "wordId": "ua_p2_2_w4", "verdict": "contradicts", "explanation": "obsolete 意为过时淘汰，与依然备受欢迎相反。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ua_p2_3",
+      "kind": "nuance",
+      "anchorWord": "venerable",
+      "pool": [
+        {
+          "id": "ua_p2_3_w1",
+          "word": "venerable",
+          "ipa": "/ˈvenərəbl/",
+          "coreGloss": "honored and respected because of long heritage",
+          "zhGloss": "历史悠久而受敬重的",
+          "connotationLevel": "2",
+          "formalityLevel": "5",
+          "register": "Formal / Literary",
+          "goodCollocations": ["venerable bookshop", "venerable theater"],
+          "avoidWith": "强褒义，不用于形容破败失修、令人嫌弃的危房",
+          "isTarget": true
+        },
+        {
+          "id": "ua_p2_3_w2",
+          "word": "dilapidated",
+          "ipa": "/dɪˈlæpɪdeɪtɪd/",
+          "coreGloss": "falling apart through age and neglect",
+          "zhGloss": "年久失修的；破败不堪的",
+          "connotationLevel": "-2",
+          "formalityLevel": "4",
+          "register": "Formal / Descriptive",
+          "goodCollocations": ["dilapidated warehouse", "dilapidated facade"],
+          "avoidWith": "强调残破衰败，不用于表达敬仰之情",
+          "isTarget": false
+        },
+        {
+          "id": "ua_p2_3_w3",
+          "word": "antiquated",
+          "ipa": "/ˈæntɪkweɪtɪd/",
+          "coreGloss": "old-fashioned and unsuited to modern needs",
+          "zhGloss": "陈旧落伍的；不合时宜的",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["antiquated zoning laws", "antiquated system"],
+          "avoidWith": "偏贬义“守旧过时”，多用于制度或设备",
+          "isTarget": false
+        },
+        {
+          "id": "ua_p2_3_w4",
+          "word": "ornate",
+          "ipa": "/ɔːrˈneɪt/",
+          "coreGloss": "elaborately and intricately decorated",
+          "zhGloss": "华丽繁复的；精雕细琢的",
+          "connotationLevel": "1",
+          "formalityLevel": "4",
+          "register": "Descriptive",
+          "goodCollocations": ["ornate ceiling", "ornate ironwork"],
+          "avoidWith": "只描述装饰繁复，不直接表示“历史久远而受人敬重”",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "ua_p2_3_s1",
+          "sentenceWithBlank": "Civic historians protested when a luxury developer bought the city's most ______ independent cinema, a cultural anchor since 1928.",
+          "cuePhrases": ["a cultural anchor since 1928"],
+          "correctWordId": "ua_p2_3_w1",
+          "verdicts": [
+            { "wordId": "ua_p2_3_w1", "verdict": "exact", "explanation": "自 1928 年起成为城市文化支柱的老影院，venerable（受人敬重的百年老字号）最贴切。" },
+            { "wordId": "ua_p2_3_w2", "verdict": "contradicts", "explanation": "dilapidated 指破败不堪，与历史学者敬重保护的语气不符。" },
+            { "wordId": "ua_p2_3_w3", "verdict": "contradicts", "explanation": "antiquated 带“落伍过时”贬义，与 cultural anchor 冲突。" },
+            { "wordId": "ua_p2_3_w4", "verdict": "awkward", "explanation": "ornate 只说装饰华丽，没有呼应“1928 年至今的历史威望”。" }
+          ]
+        },
+        {
+          "id": "ua_p2_3_s2",
+          "sentenceWithBlank": "With sagging roofs and shattered skylights, the ______ brick mill had sat empty for twenty years before artists moved in.",
+          "cuePhrases": ["sagging roofs and shattered skylights"],
+          "correctWordId": "ua_p2_3_w2",
+          "verdicts": [
+            { "wordId": "ua_p2_3_w1", "verdict": "contradicts", "explanation": "屋顶塌陷、天窗碎裂的废弃工厂不是令人敬仰的 venerable。" },
+            { "wordId": "ua_p2_3_w2", "verdict": "exact", "explanation": "dilapidated brick mill（年久失修、破败不堪的砖厂）精准呼应塌顶碎窗。" },
+            { "wordId": "ua_p2_3_w3", "verdict": "awkward", "explanation": "antiquated 形容制度或观念过时，形容实体建筑破损不如 dilapidated。" },
+            { "wordId": "ua_p2_3_w4", "verdict": "contradicts", "explanation": "ornate 是精雕细琢，与破败废厂冲突。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "part3_collocation": [
+    {
+      "id": "ua_p3_1",
+      "kind": "collocation",
+      "anchorWord": "affectation",
+      "pool": [
+        {
+          "id": "ua_p3_1_w1",
+          "word": "affectation",
+          "ipa": "/ˌæfekˈteɪʃən/",
+          "coreGloss": "artificial stylistic pose meant to seem refined",
+          "zhGloss": "矫揉造作；装腔作势",
+          "connotationLevel": "-2",
+          "formalityLevel": "5",
+          "register": "Formal / Critical",
+          "goodCollocations": ["mere affectation", "free of affectation"],
+          "avoidWith": "负面评价，不能用来称赞真挚感情",
+          "isTarget": true
+        },
+        {
+          "id": "ua_p3_1_w2",
+          "word": "authenticity",
+          "ipa": "/ˌɔːθenˈtɪsəti/",
+          "coreGloss": "genuine, rooted local character",
+          "zhGloss": "原真性；地道本色",
+          "connotationLevel": "2",
+          "formalityLevel": "4",
+          "register": "Formal / Cultural",
+          "goodCollocations": ["local authenticity", "sense of authenticity"],
+          "avoidWith": "与装腔作势正好相反",
+          "isTarget": false
+        },
+        {
+          "id": "ua_p3_1_w3",
+          "word": "uniformity",
+          "ipa": "/ˌjuːnɪˈfɔːrməti/",
+          "coreGloss": "sameness across every street or storefront",
+          "zhGloss": "千篇一律；高度趋同",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["visual uniformity", "dreary uniformity"],
+          "avoidWith": "强调各地长得一模一样，而非个人或店铺刻意装逼",
+          "isTarget": false
+        },
+        {
+          "id": "ua_p3_1_w4",
+          "word": "nostalgia",
+          "ipa": "/nɒˈstældʒə/",
+          "coreGloss": "sentimental longing for the past",
+          "zhGloss": "怀旧情结；乡愁",
+          "connotationLevel": "0",
+          "formalityLevel": "3",
+          "register": "Neutral",
+          "goodCollocations": ["packaged nostalgia", "wave of nostalgia"],
+          "avoidWith": "指对过去的眷恋，不是指装腔作势",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "ua_p3_1_s1",
+          "sentenceWithBlank": "Printing menus solely in lowercase French without prices struck critics as pure ______.",
+          "cuePhrases": ["pure"],
+          "correctWordId": "ua_p3_1_w1",
+          "verdicts": [
+            { "wordId": "ua_p3_1_w1", "verdict": "exact", "explanation": "pure affectation（纯粹装腔作势）是评论界抨击刻意做作的高频搭配。" },
+            { "wordId": "ua_p3_1_w2", "verdict": "contradicts", "explanation": "不标价格全小写洋文菜单恰恰是被批缺乏原真性。" },
+            { "wordId": "ua_p3_1_w3", "verdict": "awkward", "explanation": "此处批评的是单个餐厅的矫情姿态，而非整条街的趋同。" },
+            { "wordId": "ua_p3_1_w4", "verdict": "contradicts", "explanation": "与怀旧情结毫无关系。" }
+          ]
+        },
+        {
+          "id": "ua_p3_1_s2",
+          "sentenceWithBlank": "Travelers increasingly complain that chain boutiques have imposed a dreary ______ on historic districts from Lisbon to Kyoto.",
+          "cuePhrases": ["a dreary", "from Lisbon to Kyoto"],
+          "correctWordId": "ua_p3_1_w3",
+          "verdicts": [
+            { "wordId": "ua_p3_1_w1", "verdict": "awkward", "explanation": "跨国历史街区变得千篇一律应用 uniformity，不与 dreary 搭配 affectation。" },
+            { "wordId": "ua_p3_1_w2", "verdict": "contradicts", "explanation": "authenticity 是褒义原真性，与 dreary（沉闷乏味）冲突。" },
+            { "wordId": "ua_p3_1_w3", "verdict": "exact", "explanation": "dreary uniformity（沉闷的千篇一律）是城市建筑评论的经典搭配。" },
+            { "wordId": "ua_p3_1_w4", "verdict": "contradicts", "explanation": "连锁精品店带来的是趋同，不是怀旧。" }
+          ]
+        },
+        {
+          "id": "ua_p3_1_s3",
+          "sentenceWithBlank": "What drew architects back to the old market was its unpolished sense of ______, shaped by decades of daily bargaining.",
+          "cuePhrases": ["unpolished sense of"],
+          "correctWordId": "ua_p3_1_w2",
+          "verdicts": [
+            { "wordId": "ua_p3_1_w1", "verdict": "contradicts", "explanation": "未加粉饰的市井气息与矫揉造作（affectation）正相反。" },
+            { "wordId": "ua_p3_1_w2", "verdict": "exact", "explanation": "sense of authenticity（地道原真感）与“数十年日常讨价还价塑造的未经雕琢感”完美呼应。" },
+            { "wordId": "ua_p3_1_w3", "verdict": "contradicts", "explanation": "老市场吸引建筑师的是独特性，而非趋同。" },
+            { "wordId": "ua_p3_1_w4", "verdict": "awkward", "explanation": "unpolished sense of nostalgia 搭配生硬，nostalgia 是观者的主观怀旧情绪，不是市场自身的属性。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ua_p3_2",
+      "kind": "collocation",
+      "anchorWord": "disparate",
+      "pool": [
+        {
+          "id": "ua_p3_2_w1",
+          "word": "disparate",
+          "ipa": "/ˈdɪspərət/",
+          "coreGloss": "radically distinct in origin or style",
+          "zhGloss": "迥然不同的；分属异类的",
+          "connotationLevel": "0",
+          "formalityLevel": "5",
+          "register": "Formal / Academic",
+          "goodCollocations": ["disparate traditions", "disparate neighborhoods"],
+          "avoidWith": "总是修饰复数名词或集合概念",
+          "isTarget": true
+        },
+        {
+          "id": "ua_p3_2_w2",
+          "word": "cohesive",
+          "ipa": "/kəʊˈhiːsɪv/",
+          "coreGloss": "forming a harmonious, well-integrated whole",
+          "zhGloss": "和谐统一的；有凝聚力的",
+          "connotationLevel": "2",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["cohesive streetscape", "cohesive community"],
+          "avoidWith": "强调有机融为一体，与“迥异”相反",
+          "isTarget": false
+        },
+        {
+          "id": "ua_p3_2_w3",
+          "word": "generic",
+          "ipa": "/dʒəˈnerɪk/",
+          "coreGloss": "lacking distinctive brand or local identity",
+          "zhGloss": "千篇一律的；毫无特色的",
+          "connotationLevel": "-1",
+          "formalityLevel": "3",
+          "register": "Editorial",
+          "goodCollocations": ["generic coffee shop", "generic facade"],
+          "avoidWith": "表示抹平个性的通版，与各自迥异相反",
+          "isTarget": false
+        },
+        {
+          "id": "ua_p3_2_w4",
+          "word": "vibrant",
+          "ipa": "/ˈvaɪbrənt/",
+          "coreGloss": "full of energy, life, and local color",
+          "zhGloss": "生机勃勃的；充满活力的",
+          "connotationLevel": "2",
+          "formalityLevel": "3",
+          "register": "Editorial",
+          "goodCollocations": ["vibrant street life", "vibrant arts scene"],
+          "avoidWith": "强调活力生机，不表示“本质迥异”",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "ua_p3_2_s1",
+          "sentenceWithBlank": "Social media algorithms have flattened ______ architectural traditions—from Kyoto machiya to Berlin courtyards—into the same pale plaster look.",
+          "cuePhrases": ["architectural traditions—from Kyoto machiya to Berlin courtyards"],
+          "correctWordId": "ua_p3_2_w1",
+          "verdicts": [
+            { "wordId": "ua_p3_2_w1", "verdict": "exact", "explanation": "京都町屋与柏林庭院原本是迥然不同的建筑传统（disparate architectural traditions）。" },
+            { "wordId": "ua_p3_2_w2", "verdict": "contradicts", "explanation": "横跨东西方的不同建筑传统并非原本统一的 cohesive。" },
+            { "wordId": "ua_p3_2_w3", "verdict": "contradicts", "explanation": "被抹平之前它们各有特色，并非原本就 generic。" },
+            { "wordId": "ua_p3_2_w4", "verdict": "awkward", "explanation": "vibrant 强调热闹生机，不能突出“从京都到柏林的巨大差异被抹平”。" }
+          ]
+        },
+        {
+          "id": "ua_p3_2_s2",
+          "sentenceWithBlank": "Once small workshops were priced out, the alley lost its ______ street life and turned quiet after sunset.",
+          "cuePhrases": ["street life"],
+          "correctWordId": "ua_p3_2_w4",
+          "verdicts": [
+            { "wordId": "ua_p3_2_w1", "verdict": "awkward", "explanation": "disparate 需修饰复数事物，不能修饰不可数的 street life。" },
+            { "wordId": "ua_p3_2_w2", "verdict": "awkward", "explanation": "cohesive 多配 community 或 design，与“日落后冷清”形成对比的是活力（vibrant）。" },
+            { "wordId": "ua_p3_2_w3", "verdict": "contradicts", "explanation": "没人会惋惜街区失去了“毫无特色（generic）”的街头生活。" },
+            { "wordId": "ua_p3_2_w4", "verdict": "exact", "explanation": "vibrant street life（生机勃勃的街头生活）是最地道的城市评论搭配。" }
+          ]
+        },
+        {
+          "id": "ua_p3_2_s3",
+          "sentenceWithBlank": "Renting the corner lot to yet another ______ coffee chain erased the last trace of the square's local identity.",
+          "cuePhrases": ["coffee chain"],
+          "correctWordId": "ua_p3_2_w3",
+          "verdicts": [
+            { "wordId": "ua_p3_2_w1", "verdict": "contradicts", "explanation": "disparate 只能修饰复数，且意为迥异。" },
+            { "wordId": "ua_p3_2_w2", "verdict": "contradicts", "explanation": "cohesive 为褒义“融洽统一”，与抹去本土特色矛盾。" },
+            { "wordId": "ua_p3_2_w3", "verdict": "exact", "explanation": "generic coffee chain（千篇一律、毫无个性的连锁咖啡）与 yet another 高度契合。" },
+            { "wordId": "ua_p3_2_w4", "verdict": "contradicts", "explanation": "vibrant 是褒义，与批评抹杀本土特色冲突。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "part4_cloze": {
+    "title": "Cities Built for the Camera",
+    "passageWithMarkers": "Walk into a newly gentrified quarter in Seoul, Shanghai, or Milan, and you may struggle to tell which continent you are on. Once {{1}} neighborhoods—each shaped by distinct climates and crafts—are steadily yielding to a pale, minimalist {{2}} engineered for smartphone screens. Local residents watch {{3}} hardware shops and timber teahouses give way to {{4}} pop-up bakeries that vanish as soon as online hype cools. What worries urban critics is not simplicity itself, which can carry quiet grace, but the {{5}} copy-paste formulas that replace lived history with an interchangeable stage set.",
+    "wordBank": [
+      { "id": "ua_wb_1", "word": "disparate", "baseLemma": "disparate", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "ua_wb_2", "word": "uniformity", "baseLemma": "uniformity", "role": "pool_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "ua_wb_3", "word": "venerable", "baseLemma": "venerable", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "ua_wb_4", "word": "ephemeral", "baseLemma": "ephemeral", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "ua_wb_5", "word": "banal", "baseLemma": "banal", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "ua_wb_6", "word": "affectation", "baseLemma": "affectation", "role": "rejected_target", "isDistractor": true, "whyNotFit": "空 (2) 紧承“曾经迥异的街区屈服于……”，语义核心是跨城趋同（uniformity），而非单一店铺的装腔作势（affectation）。" },
+      { "id": "ua_wb_7", "word": "garish", "baseLemma": "garish", "role": "distractor", "isDistractor": true, "whyNotFit": "garish 指色彩刺眼浮夸，与前文 pale, minimalist（苍白极简）的视觉特征直接矛盾。" }
+    ],
+    "blanks": [
+      {
+        "index": 1,
+        "answerLemma": "disparate",
+        "targetWord": "disparate",
+        "wordBankId": "ua_wb_1",
+        "answer": "disparate",
+        "acceptedForms": ["disparate"],
+        "grammarHint": "adj.",
+        "rationale": "曾经由不同气候与工艺塑造的迥异街区（once disparate neighborhoods）。"
+      },
+      {
+        "index": 2,
+        "answerLemma": "uniformity",
+        "targetWord": "affectation",
+        "wordBankId": "ua_wb_2",
+        "answer": "uniformity",
+        "acceptedForms": ["uniformity"],
+        "grammarHint": "n. (来自 Part 3 辨析池)",
+        "rationale": "屈服于为手机屏幕设计的苍白极简趋同化（minimalist uniformity）。"
+      },
+      {
+        "index": 3,
+        "answerLemma": "venerable",
+        "targetWord": "venerable",
+        "wordBankId": "ua_wb_3",
+        "answer": "venerable",
+        "acceptedForms": ["venerable"],
+        "grammarHint": "adj.",
+        "rationale": "本地居民眼看着历史悠久的五金店和木构茶馆（venerable hardware shops）被取代。"
+      },
+      {
+        "index": 4,
+        "answerLemma": "ephemeral",
+        "targetWord": "ephemeral",
+        "wordBankId": "ua_wb_4",
+        "answer": "ephemeral",
+        "acceptedForms": ["ephemeral"],
+        "grammarHint": "adj.",
+        "rationale": "热度一退就消失的快闪店正是昙花一现的（ephemeral pop-up bakeries）。"
+      },
+      {
+        "index": 5,
+        "answerLemma": "banal",
+        "targetWord": "banal",
+        "wordBankId": "ua_wb_5",
+        "answer": "banal",
+        "acceptedForms": ["banal"],
+        "grammarHint": "adj.",
+        "rationale": "评论家担心的不是克制极简本身，而是平庸俗套的复制粘贴公式（banal copy-paste formulas）。"
+      }
+    ]
+  }
+}

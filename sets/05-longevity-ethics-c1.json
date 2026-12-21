@@ -1,0 +1,658 @@
+{
+  "kind": "standard",
+  "meta": {
+    "band": "band3",
+    "topic": "Bioethics & Longevity Tech",
+    "title": "Buying Another Century",
+    "subtitle": "硅谷资本重金押注抗衰老疗法，当“长寿”变成付费特权，社会契约将何去何从",
+    "estimatedMinutes": 11,
+    "reviewWordsIncluded": []
+  },
+  "targetWords": [
+    {
+      "word": "panacea",
+      "lemma": "panacea",
+      "ipa": "/ˌpænəˈsiːə/",
+      "pos": "n.",
+      "zhGloss": "万能灵药；包治百病的神方（常用于否定或质疑）",
+      "enGloss": "a solution or remedy for all difficulties or diseases",
+      "connotationLevel": "-1",
+      "register": "Formal / Editorial",
+      "collocations": ["no panacea for", "hailed as a panacea", "universal panacea"],
+      "example": "Gerontologists stress that cellular reprogramming is no panacea for age-related decline.",
+      "exampleZh": "老年病学家强调，细胞重编程绝非对抗衰老退化的万能灵药。"
+    },
+    {
+      "word": "prohibitive",
+      "lemma": "prohibitive",
+      "ipa": "/prəˈhɪbɪtɪv/",
+      "pos": "adj.",
+      "zhGloss": "贵得令人望而却步的；高得让人负担不起的",
+      "enGloss": "so high in price or cost as to prevent people from buying or using something",
+      "connotationLevel": "-1",
+      "register": "Formal / Economic",
+      "collocations": ["prohibitive cost", "prohibitive price tag", "financially prohibitive"],
+      "example": "Even if gene therapies extend healthspan, their prohibitive cost could restrict access to billionaires.",
+      "exampleZh": "即便基因疗法真能延长健康寿命，其高得令人望而却步的费用也可能把受众局限于亿万富豪。"
+    },
+    {
+      "word": "unprecedented",
+      "lemma": "unprecedented",
+      "ipa": "/ʌnˈpresɪdentɪd/",
+      "pos": "adj.",
+      "zhGloss": "史无前例的；空前的",
+      "enGloss": "never done, experienced, or known before",
+      "connotationLevel": "0",
+      "register": "Formal / Journalistic",
+      "collocations": ["unprecedented scale", "unprecedented longevity", "unprecedented ethical dilemma"],
+      "example": "Extending human lifespan by thirty years would pose an unprecedented strain on public pension systems.",
+      "exampleZh": "把人类寿命延长三十年，将给公共养老金体系带来史无前例的压力。"
+    },
+    {
+      "word": "alleviate",
+      "lemma": "alleviate",
+      "ipa": "/əˈliːvieɪt/",
+      "pos": "v.",
+      "zhGloss": "缓解；减轻（病痛、负担或困境）",
+      "enGloss": "to make suffering, pain, or a severe problem less intense",
+      "connotationLevel": "2",
+      "register": "Formal / Medical",
+      "collocations": ["alleviate chronic pain", "alleviate suffering", "alleviate frailty"],
+      "example": "Most clinicians prefer funding drugs that alleviate late-life frailty rather than chasing immortality.",
+      "exampleZh": "大多数临床医生更愿意资助能缓解晚年衰弱的药物，而非追逐长生不老。"
+    },
+    {
+      "word": "hubris",
+      "lemma": "hubris",
+      "ipa": "/ˈhjuːbrɪs/",
+      "pos": "n.",
+      "zhGloss": "狂妄自大；目中无人的傲慢",
+      "enGloss": "excessive pride or self-confidence that often leads to downfall",
+      "connotationLevel": "-2",
+      "register": "Formal / Literary",
+      "collocations": ["technological hubris", "sheer hubris", "act of hubris"],
+      "example": "Treating human aging as a mere software bug strikes bioethicists as dangerous technological hubris.",
+      "exampleZh": "把人类衰老视作区区软件漏洞，在生命伦理学家看来是一种危险的技术狂妄。"
+    }
+  ],
+  "part1_synonym": [
+    {
+      "id": "le_p1_1",
+      "targetWord": "panacea",
+      "pos": "n.",
+      "correctOptionId": "le_p1_1_b",
+      "options": [
+        { "id": "le_p1_1_a", "label": "a contagious disease spreading worldwide", "rationale": "形近词陷阱，把 panacea 与 pandemic（大流行病）混淆。" },
+        { "id": "le_p1_1_b", "label": "a cure-all claimed to solve every problem", "rationale": "准确对应 panacea（万能灵药、包治百病的神方）。" },
+        { "id": "le_p1_1_c", "label": "a sweeping panoramic view from a peak", "rationale": "前缀 pan- 误导，那是 panorama（全景）。" },
+        { "id": "le_p1_1_d", "label": "an inactive pill given as a control", "rationale": "医学语境近场陷阱，那是 placebo（安慰剂）。" }
+      ]
+    },
+    {
+      "id": "le_p1_2",
+      "targetWord": "prohibitive",
+      "pos": "adj.",
+      "correctOptionId": "le_p1_2_c",
+      "options": [
+        { "id": "le_p1_2_a", "label": "generously subsidized for low-income clinics", "rationale": "反义陷阱，prohibitive 强调高到让人用不起。" },
+        { "id": "le_p1_2_b", "label": "enthusiastic about taking bold medical risks", "rationale": "无关语境干扰项。" },
+        { "id": "le_p1_2_c", "label": "so expensive that it blocks ordinary access", "rationale": "精准对应金融与医疗评论中的 prohibitive（高得令人望而却步的）。" },
+        { "id": "le_p1_2_d", "label": "officially approved after phase-three trials", "rationale": "与词义无关。" }
+      ]
+    },
+    {
+      "id": "le_p1_3",
+      "targetWord": "unprecedented",
+      "pos": "adj.",
+      "correctOptionId": "le_p1_3_a",
+      "options": [
+        { "id": "le_p1_3_a", "label": "without any earlier historical parallel", "rationale": "准确对应 unprecedented（史无前例的、前所未有的）。" },
+        { "id": "le_p1_3_b", "label": "occurring repeatedly in predictable cycles", "rationale": "反义陷阱。" },
+        { "id": "le_p1_3_c", "label": "unfairly biased against younger generations", "rationale": "形近词陷阱，把 unprecedented 与 prejudiced（有偏见的）混淆。" },
+        { "id": "le_p1_3_d", "label": "scientifically impossible to measure", "rationale": "语境干扰项，与词义无关。" }
+      ]
+    },
+    {
+      "id": "le_p1_4",
+      "targetWord": "alleviate",
+      "pos": "v.",
+      "correctOptionId": "le_p1_4_d",
+      "options": [
+        { "id": "le_p1_4_a", "label": "make a chronic illness noticeably worse", "rationale": "反义陷阱，那是 aggravate / exacerbate。" },
+        { "id": "le_p1_4_b", "label": "lift a patient physically onto a higher level", "rationale": "形近词陷阱，混淆了 alleviate 与 elevate（抬高）。" },
+        { "id": "le_p1_4_c", "label": "assign limited funds across hospitals", "rationale": "形近词陷阱，这是 allocate（分配）的释义。" },
+        { "id": "le_p1_4_d", "label": "ease the intensity of pain or hardship", "rationale": "精准对应 alleviate（缓解病痛、减轻苦难或负担）。" }
+      ]
+    },
+    {
+      "id": "le_p1_5",
+      "targetWord": "hubris",
+      "pos": "n.",
+      "correctOptionId": "le_p1_5_b",
+      "options": [
+        { "id": "le_p1_5_a", "label": "modest awareness of human limits", "rationale": "反义陷阱，那是 humility（谦逊）。" },
+        { "id": "le_p1_5_b", "label": "overweening arrogance inviting downfall", "rationale": "准确命中 hubris（狂妄傲慢、不知敬畏）。" },
+        { "id": "le_p1_5_c", "label": "a crossbreed combining two biological traits", "rationale": "形近词陷阱，这是 hybrid（杂交体）的释义。" },
+        { "id": "le_p1_5_d", "label": "a temporary pause in clinical funding", "rationale": "形近词陷阱，混淆了 hubris 与 hiatus（暂停）。" }
+      ]
+    }
+  ],
+  "part2_nuance": [
+    {
+      "id": "le_p2_1",
+      "kind": "nuance",
+      "anchorWord": "prohibitive",
+      "pool": [
+        {
+          "id": "le_p2_1_w1",
+          "word": "prohibitive",
+          "ipa": "/prəˈhɪbɪtɪv/",
+          "coreGloss": "so costly that ordinary people are priced out",
+          "zhGloss": "贵得令人望而却步的",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal / Economic",
+          "goodCollocations": ["prohibitive cost", "prohibitive price"],
+          "avoidWith": "侧重“价格高到把人挡在门外”，不泛指普通小贵",
+          "isTarget": true
+        },
+        {
+          "id": "le_p2_1_w2",
+          "word": "lucrative",
+          "ipa": "/ˈluːkrətɪv/",
+          "coreGloss": "producing a great deal of profit for sellers",
+          "zhGloss": "利润丰厚的；赚钱的",
+          "connotationLevel": "1",
+          "formalityLevel": "4",
+          "register": "Business",
+          "goodCollocations": ["lucrative market", "lucrative patent"],
+          "avoidWith": "站在卖方/投资方角度说赚钱，而非买方负担不起",
+          "isTarget": false
+        },
+        {
+          "id": "le_p2_1_w3",
+          "word": "modest",
+          "ipa": "/ˈmɒdɪst/",
+          "coreGloss": "relatively moderate and affordable",
+          "zhGloss": "适度的；不昂贵的",
+          "connotationLevel": "1",
+          "formalityLevel": "3",
+          "register": "Neutral",
+          "goodCollocations": ["modest fee", "modest gain"],
+          "avoidWith": "表示费用适中，与天价相反",
+          "isTarget": false
+        },
+        {
+          "id": "le_p2_1_w4",
+          "word": "lavish",
+          "ipa": "/ˈlævɪʃ/",
+          "coreGloss": "extravagantly generous or luxurious in spending",
+          "zhGloss": "挥霍阔绰的；奢华的",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Editorial",
+          "goodCollocations": ["lavish funding", "lavish retreat"],
+          "avoidWith": "修饰出手阔绰的花费或排场，而非“标价把普通人挡在门外”",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "le_p2_1_s1",
+          "sentenceWithBlank": "At two million dollars per infusion, the experimental therapy carries a ______ price tag that shuts out public health insurers.",
+          "cuePhrases": ["shuts out public health insurers"],
+          "correctWordId": "le_p2_1_w1",
+          "verdicts": [
+            { "wordId": "le_p2_1_w1", "verdict": "exact", "explanation": "单次输注两百万美元把医保直接挡在门外，prohibitive price tag 最精准。" },
+            { "wordId": "le_p2_1_w2", "verdict": "awkward", "explanation": "lucrative 形容市场或生意赚钱，不修饰把医保拒之门外的 price tag。" },
+            { "wordId": "le_p2_1_w3", "verdict": "contradicts", "explanation": "modest 意为适中实惠，与两百万美元矛盾。" },
+            { "wordId": "le_p2_1_w4", "verdict": "awkward", "explanation": "lavish 形容奢华排场或大手笔砸钱，不修饰标价 price tag。" }
+          ]
+        },
+        {
+          "id": "le_p2_1_s2",
+          "sentenceWithBlank": "Venture funds poured billions into anti-aging clinics, betting that affluent retirees would create a hugely ______ wellness market.",
+          "cuePhrases": ["Venture funds poured billions", "wellness market"],
+          "correctWordId": "le_p2_1_w2",
+          "verdicts": [
+            { "wordId": "le_p2_1_w1", "verdict": "contradicts", "explanation": "风投砸钱押注的是“利润丰厚的市场”，不是押注市场高得没人买。" },
+            { "wordId": "le_p2_1_w2", "verdict": "exact", "explanation": "lucrative wellness market（利润丰厚的康养市场）完美契合风投视角。" },
+            { "wordId": "le_p2_1_w3", "verdict": "contradicts", "explanation": "风投不会砸数十亿美元只图一个“微薄适中（modest）”的市场。" },
+            { "wordId": "le_p2_1_w4", "verdict": "awkward", "explanation": "lavish 修饰排场或开销，不修饰盈利前景的 market。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "le_p2_2",
+      "kind": "nuance",
+      "anchorWord": "hubris",
+      "pool": [
+        {
+          "id": "le_p2_2_w1",
+          "word": "hubris",
+          "ipa": "/ˈhjuːbrɪs/",
+          "coreGloss": "dangerous arrogance defying natural limits",
+          "zhGloss": "狂妄自大；目中无人的傲慢",
+          "connotationLevel": "-2",
+          "formalityLevel": "5",
+          "register": "Formal / Literary",
+          "goodCollocations": ["technological hubris", "sheer hubris"],
+          "avoidWith": "强贬义，绝不能用于正面鼓励雄心壮志",
+          "isTarget": true
+        },
+        {
+          "id": "le_p2_2_w2",
+          "word": "audacity",
+          "ipa": "/ɔːˈdæsəti/",
+          "coreGloss": "bold willingness to take daring risks",
+          "zhGloss": "胆识；大胆魄力（可褒可贬）",
+          "connotationLevel": "1",
+          "formalityLevel": "4",
+          "register": "Editorial",
+          "goodCollocations": ["scientific audacity", "admirable audacity"],
+          "avoidWith": "偏重敢想敢干的胆魄，不像 hubris 强烈指向自负招祸",
+          "isTarget": false
+        },
+        {
+          "id": "le_p2_2_w3",
+          "word": "humility",
+          "ipa": "/hjuːˈmɪləti/",
+          "coreGloss": "modest recognition of one's limits",
+          "zhGloss": "谦逊；敬畏之心",
+          "connotationLevel": "2",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["epistemic humility", "scientific humility"],
+          "avoidWith": "与狂妄自大正相反",
+          "isTarget": false
+        },
+        {
+          "id": "le_p2_2_w4",
+          "word": "apathy",
+          "ipa": "/ˈæpəθi/",
+          "coreGloss": "lack of interest or concern",
+          "zhGloss": "冷漠；漠不关心",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["public apathy", "voter apathy"],
+          "avoidWith": "指消极冷淡，而非野心膨胀",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "le_p2_2_s1",
+          "sentenceWithBlank": "Promising to 'defeat death by 2040' without a single human trial struck biologists as breathtaking ______.",
+          "cuePhrases": ["'defeat death by 2040' without a single human trial"],
+          "correctWordId": "le_p2_2_w1",
+          "verdicts": [
+            { "wordId": "le_p2_2_w1", "verdict": "exact", "explanation": "连人体试验都没做就夸口 2040 年战胜死亡，hubris（狂妄自大）精准定性。" },
+            { "wordId": "le_p2_2_w2", "verdict": "awkward", "explanation": "audacity 带有一定敢想敢闯的胆识感，不如 hubris 表达生物学家对违背常识狂言的严厉批评。" },
+            { "wordId": "le_p2_2_w3", "verdict": "contradicts", "explanation": "humility 是谦逊，语义正相反。" },
+            { "wordId": "le_p2_2_w4", "verdict": "contradicts", "explanation": "apathy 是冷漠不关心，与狂言战胜死亡无关。" }
+          ]
+        },
+        {
+          "id": "le_p2_2_s2",
+          "sentenceWithBlank": "Decades of failed Alzheimer's trials have taught researchers a healthy dose of ______ when extrapolating from mice to humans.",
+          "cuePhrases": ["failed Alzheimer's trials", "extrapolating from mice to humans"],
+          "correctWordId": "le_p2_2_w3",
+          "verdicts": [
+            { "wordId": "le_p2_2_w1", "verdict": "contradicts", "explanation": "数十年试验失败教会科学家的是谦逊敬畏，而非狂妄。" },
+            { "wordId": "le_p2_2_w2", "verdict": "contradicts", "explanation": "失败教训让人保持克制，而非更冒进（audacity）。" },
+            { "wordId": "le_p2_2_w3", "verdict": "exact", "explanation": "a healthy dose of humility（一份宝贵的科学谦逊）与小鼠到人体的谨慎外推高度契合。" },
+            { "wordId": "le_p2_2_w4", "verdict": "contradicts", "explanation": "科学家并非变得冷漠（apathy），而是更审慎。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "le_p2_3",
+      "kind": "nuance",
+      "anchorWord": "unprecedented",
+      "pool": [
+        {
+          "id": "le_p2_3_w1",
+          "word": "unprecedented",
+          "ipa": "/ʌnˈpresɪdentɪd/",
+          "coreGloss": "never experienced before in human history",
+          "zhGloss": "史无前例的；空前的",
+          "connotationLevel": "0",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["unprecedented dilemma", "unprecedented scale"],
+          "avoidWith": "客观强调“前所未有”，本身不直接表褒贬",
+          "isTarget": true
+        },
+        {
+          "id": "le_p2_3_w2",
+          "word": "routine",
+          "ipa": "/ruːˈtiːn/",
+          "coreGloss": "ordinary, regular, and done as standard procedure",
+          "zhGloss": "常规的；例行的",
+          "connotationLevel": "0",
+          "formalityLevel": "3",
+          "register": "Neutral",
+          "goodCollocations": ["routine checkup", "routine screening"],
+          "avoidWith": "与史无前例正好相反",
+          "isTarget": false
+        },
+        {
+          "id": "le_p2_3_w3",
+          "word": "dubious",
+          "ipa": "/ˈdjuːbiəs/",
+          "coreGloss": "hesitant or questionable in reliability",
+          "zhGloss": "可疑的；靠不住的",
+          "connotationLevel": "-1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["dubious supplement", "dubious claim"],
+          "avoidWith": "强调真实性存疑，而非“历史上首次出现”",
+          "isTarget": false
+        },
+        {
+          "id": "le_p2_3_w4",
+          "word": "incremental",
+          "ipa": "/ˌɪŋkrəˈmentəl/",
+          "coreGloss": "advancing in small, gradual steps",
+          "zhGloss": "渐进的；小步微调的",
+          "connotationLevel": "0",
+          "formalityLevel": "4",
+          "register": "Academic / Technical",
+          "goodCollocations": ["incremental progress", "incremental improvement"],
+          "avoidWith": "指小幅逐步推进，与空前剧变相对",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "le_p2_3_s1",
+          "sentenceWithBlank": "If a wealthy minority began living to 130, democracies would face an ______ generational divide over wealth and inheritance.",
+          "cuePhrases": ["living to 130", "generational divide"],
+          "correctWordId": "le_p2_3_w1",
+          "verdicts": [
+            { "wordId": "le_p2_3_w1", "verdict": "exact", "explanation": "富人活到 130 岁带来的代际鸿沟在人类史上从未出现过，unprecedented 最准确。" },
+            { "wordId": "le_p2_3_w2", "verdict": "contradicts", "explanation": "routine 指日常例行，与活到 130 岁的新困局矛盾。" },
+            { "wordId": "le_p2_3_w3", "verdict": "contradicts", "explanation": "dubious 形容论断可疑，不用于形容结构性的代际鸿沟。" },
+            { "wordId": "le_p2_3_w4", "verdict": "contradicts", "explanation": "incremental 指小步渐进，无法体现寿命暴增的颠覆性。" }
+          ]
+        },
+        {
+          "id": "le_p2_3_s2",
+          "sentenceWithBlank": "Regulators cracked down on online longevity stores hawking ______ peptide injections backed by zero peer-reviewed data.",
+          "cuePhrases": ["zero peer-reviewed data"],
+          "correctWordId": "le_p2_3_w3",
+          "verdicts": [
+            { "wordId": "le_p2_3_w1", "verdict": "awkward", "explanation": "监管打击的是“缺乏数据、靠不住的针剂”，而不是夸它“史无前例”。" },
+            { "wordId": "le_p2_3_w2", "verdict": "contradicts", "explanation": "routine 表示常规合规，与被监管打击矛盾。" },
+            { "wordId": "le_p2_3_w3", "verdict": "exact", "explanation": "dubious peptide injections（来路可疑、缺乏证据的多肽注射剂）精准呼应零同行评议数据。" },
+            { "wordId": "le_p2_3_w4", "verdict": "contradicts", "explanation": "incremental 与“可疑保健针剂”语义无关。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "part3_collocation": [
+    {
+      "id": "le_p3_1",
+      "kind": "collocation",
+      "anchorWord": "panacea",
+      "pool": [
+        {
+          "id": "le_p3_1_w1",
+          "word": "panacea",
+          "ipa": "/ˌpænəˈsiːə/",
+          "coreGloss": "a mythical universal cure for every ailment",
+          "zhGloss": "万能灵药（常作 no panacea for）",
+          "connotationLevel": "-1",
+          "formalityLevel": "5",
+          "register": "Formal / Editorial",
+          "goodCollocations": ["no panacea for", "hailed as a panacea"],
+          "avoidWith": "多用于否定或谨慎提醒，不作具体临床处方词",
+          "isTarget": true
+        },
+        {
+          "id": "le_p3_1_w2",
+          "word": "placebo",
+          "ipa": "/pləˈsiːbəʊ/",
+          "coreGloss": "a harmless inert pill used in clinical controls",
+          "zhGloss": "安慰剂",
+          "connotationLevel": "0",
+          "formalityLevel": "4",
+          "register": "Medical",
+          "goodCollocations": ["placebo effect", "compared against a placebo"],
+          "avoidWith": "临床对照专用词，不表示万能药",
+          "isTarget": false
+        },
+        {
+          "id": "le_p3_1_w3",
+          "word": "benchmark",
+          "ipa": "/ˈbentʃmɑːrk/",
+          "coreGloss": "a standard metric used to evaluate performance",
+          "zhGloss": "基准；衡量标尺",
+          "connotationLevel": "0",
+          "formalityLevel": "4",
+          "register": "Technical / Analytical",
+          "goodCollocations": ["clinical benchmark", "set a benchmark"],
+          "avoidWith": "指评测标准，不指疗法或药物",
+          "isTarget": false
+        },
+        {
+          "id": "le_p3_1_w4",
+          "word": "catalyst",
+          "ipa": "/ˈkætəlɪst/",
+          "coreGloss": "an agent that sparks rapid social or policy change",
+          "zhGloss": "催化剂；推动变革的因素",
+          "connotationLevel": "1",
+          "formalityLevel": "4",
+          "register": "Editorial",
+          "goodCollocations": ["catalyst for reform", "act as a catalyst"],
+          "avoidWith": "指引发变革的动因，不指包治百病的神药",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "le_p3_1_s1",
+          "sentenceWithBlank": "Even promising metabolic drugs are no ______ for decades of poor sleep, chronic stress, and sedentary habits.",
+          "cuePhrases": ["are no", "for decades of poor sleep"],
+          "correctWordId": "le_p3_1_w1",
+          "verdicts": [
+            { "wordId": "le_p3_1_w1", "verdict": "exact", "explanation": "be no panacea for...（绝非解决……的万能灵药）是外刊极高频固定句式。" },
+            { "wordId": "le_p3_1_w2", "verdict": "contradicts", "explanation": "placebo（安慰剂）不接 for poor sleep。" },
+            { "wordId": "le_p3_1_w3", "verdict": "contradicts", "explanation": "benchmark 是评测基准，不能用来“治”睡眠不足。" },
+            { "wordId": "le_p3_1_w4", "verdict": "contradicts", "explanation": "catalyst for 多接积极变革（reform/growth），不接长期坏习惯。" }
+          ]
+        },
+        {
+          "id": "le_p3_1_s2",
+          "sentenceWithBlank": "To prove the supplement truly works, volunteers must be tested in a double-blind trial against a ______.",
+          "cuePhrases": ["double-blind trial against a"],
+          "correctWordId": "le_p3_1_w2",
+          "verdicts": [
+            { "wordId": "le_p3_1_w1", "verdict": "contradicts", "explanation": "双盲临床试验的对照组是安慰剂，不是万能药。" },
+            { "wordId": "le_p3_1_w2", "verdict": "exact", "explanation": "double-blind trial against a placebo（双盲安慰剂对照试验）是医学标准搭配。" },
+            { "wordId": "le_p3_1_w3", "verdict": "awkward", "explanation": "临床双盲试验对照组固定说 against a placebo。" },
+            { "wordId": "le_p3_1_w4", "verdict": "contradicts", "explanation": "catalyst 与双盲对照组无关。" }
+          ]
+        },
+        {
+          "id": "le_p3_1_s3",
+          "sentenceWithBlank": "Rising geriatric care bills could serve as a ______ for long-overdue pension reform across Europe.",
+          "cuePhrases": ["for long-overdue pension reform"],
+          "correctWordId": "le_p3_1_w4",
+          "verdicts": [
+            { "wordId": "le_p3_1_w1", "verdict": "contradicts", "explanation": "高昂的老年护理账单是“推动改革的催化剂”，不是“万能药”。" },
+            { "wordId": "le_p3_1_w2", "verdict": "contradicts", "explanation": "placebo 与推动养老金改革无关。" },
+            { "wordId": "le_p3_1_w3", "verdict": "awkward", "explanation": "账单飙升是触发改革的导火索，不是衡量标尺（benchmark）。" },
+            { "wordId": "le_p3_1_w4", "verdict": "exact", "explanation": "serve as a catalyst for reform（充当改革的催化剂）是外刊经典搭配。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "le_p3_2",
+      "kind": "collocation",
+      "anchorWord": "alleviate",
+      "pool": [
+        {
+          "id": "le_p3_2_w1",
+          "word": "alleviate",
+          "ipa": "/əˈliːvieɪt/",
+          "coreGloss": "make pain, frailty, or hardship less severe",
+          "zhGloss": "缓解；减轻（病痛/衰弱）",
+          "connotationLevel": "2",
+          "formalityLevel": "4",
+          "register": "Formal / Medical",
+          "goodCollocations": ["alleviate chronic pain", "alleviate late-life frailty"],
+          "avoidWith": "表示减轻痛苦而非彻底根除病因",
+          "isTarget": true
+        },
+        {
+          "id": "le_p3_2_w2",
+          "word": "prolong",
+          "ipa": "/prəˈlɒŋ/",
+          "coreGloss": "extend the duration of life or a process",
+          "zhGloss": "延长（寿命/病程）",
+          "connotationLevel": "0",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["prolong healthy lifespan", "prolong suffering"],
+          "avoidWith": "宾语须是具有时间长度的过程或寿命",
+          "isTarget": false
+        },
+        {
+          "id": "le_p3_2_w3",
+          "word": "reverse",
+          "ipa": "/rɪˈvɜːrs/",
+          "coreGloss": "turn a biological trend or decline backward",
+          "zhGloss": "逆转（细胞衰老/趋势）",
+          "connotationLevel": "1",
+          "formalityLevel": "3",
+          "register": "Neutral / Scientific",
+          "goodCollocations": ["reverse cellular aging", "reverse cognitive decline"],
+          "avoidWith": "表示掉头逆转，力度强于缓解",
+          "isTarget": false
+        },
+        {
+          "id": "le_p3_2_w4",
+          "word": "widen",
+          "ipa": "/ˈwaɪdən/",
+          "coreGloss": "make a gap or inequality broader",
+          "zhGloss": "扩大（鸿沟/不平等）",
+          "connotationLevel": "-1",
+          "formalityLevel": "3",
+          "register": "Editorial",
+          "goodCollocations": ["widen health inequality", "widen the wealth gap"],
+          "avoidWith": "多接 gap / divide / inequality",
+          "isTarget": false
+        }
+      ],
+      "slots": [
+        {
+          "id": "le_p3_2_s1",
+          "sentenceWithBlank": "Public grants prioritize practical therapies that ______ late-life frailty rather than speculative anti-aging cocktails.",
+          "cuePhrases": ["late-life frailty"],
+          "correctWordId": "le_p3_2_w1",
+          "verdicts": [
+            { "wordId": "le_p3_2_w1", "verdict": "exact", "explanation": "alleviate late-life frailty（缓解晚年衰弱）是医学伦理与公共卫生领域的地道搭配。" },
+            { "wordId": "le_p3_2_w2", "verdict": "contradicts", "explanation": "prolong frailty 是“延长衰弱”，与公共资助的目标完全相反。" },
+            { "wordId": "le_p3_2_w3", "verdict": "awkward", "explanation": "语境强调务实疗法（practical therapies）减轻痛苦，与后文激进的逆龄鸡尾酒形成对比，alleviate 更稳妥。" },
+            { "wordId": "le_p3_2_w4", "verdict": "contradicts", "explanation": "widen 不与 frailty 搭配，且语义相反。" }
+          ]
+        },
+        {
+          "id": "le_p3_2_s2",
+          "sentenceWithBlank": "Critics warn that cash-only longevity clinics could dramatically ______ health inequality between the ultra-rich and everyone else.",
+          "cuePhrases": ["health inequality"],
+          "correctWordId": "le_p3_2_w4",
+          "verdicts": [
+            { "wordId": "le_p3_2_w1", "verdict": "contradicts", "explanation": "只收现金的富豪诊所只会扩大而非缓解健康不平等。" },
+            { "wordId": "le_p3_2_w2", "verdict": "awkward", "explanation": "表示拉大差距/不平等的固定搭配是 widen inequality。" },
+            { "wordId": "le_p3_2_w3", "verdict": "contradicts", "explanation": "reverse inequality 意为扭转不平等，与批评者担忧相反。" },
+            { "wordId": "le_p3_2_w4", "verdict": "exact", "explanation": "widen health inequality（扩大健康不平等）是外刊最高频搭配。" }
+          ]
+        },
+        {
+          "id": "le_p3_2_s3",
+          "sentenceWithBlank": "Geriatricians argue that medicine should aim to ______ healthy years rather than merely add frail months in intensive care.",
+          "cuePhrases": ["healthy years"],
+          "correctWordId": "le_p3_2_w2",
+          "verdicts": [
+            { "wordId": "le_p3_2_w1", "verdict": "contradicts", "explanation": "alleviate 接痛苦或负担，不能接“健康岁月”。" },
+            { "wordId": "le_p3_2_w2", "verdict": "exact", "explanation": "prolong healthy years（延长健康年限）与“而非在重症监护室多拖几个月”精准对仗。" },
+            { "wordId": "le_p3_2_w3", "verdict": "contradicts", "explanation": "reverse healthy years 语义不通。" },
+            { "wordId": "le_p3_2_w4", "verdict": "contradicts", "explanation": "widen 不与 years 搭配。" }
+          ]
+        }
+      ]
+    }
+  ],
+  "part4_cloze": {
+    "title": "The Price of Living to 120",
+    "passageWithMarkers": "In Silicon Valley, aging is increasingly framed as an engineering glitch waiting for a bold patch—an attitude many bioethicists view as sheer {{1}}. While experimental cellular therapies have drawn billions, serious gerontologists warn they offer no {{2}} for complex chronic disease. Even if next-generation drugs successfully {{3}} late-life frailty, their {{4}} price tags could leave public insurers unable to cover them. Left unchecked, cash-only longevity clinics risk {{5}} health inequality into a biological class divide, forcing societies to decide whether extra decades belong to everyone or only to the highest bidder.",
+    "wordBank": [
+      { "id": "le_wb_1", "word": "hubris", "baseLemma": "hubris", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "le_wb_2", "word": "panacea", "baseLemma": "panacea", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "le_wb_3", "word": "alleviate", "baseLemma": "alleviate", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "le_wb_4", "word": "prohibitive", "baseLemma": "prohibitive", "role": "target_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "le_wb_5", "word": "widen", "baseLemma": "widen", "role": "pool_answer", "isDistractor": false, "whyNotFit": "" },
+      { "id": "le_wb_6", "word": "unprecedented", "baseLemma": "unprecedented", "role": "rejected_target", "isDistractor": true, "whyNotFit": "空 (4) 明确指向让医保负担不起的“天价标价”（prohibitive），空 (5) 需要动词动名词（widening），unprecedented 在全文无合适空位。" },
+      { "id": "le_wb_7", "word": "humility", "baseLemma": "humility", "role": "distractor", "isDistractor": true, "whyNotFit": "humility 意为谦逊，与空 (1) 伦理学家对“把衰老当软件漏洞”的严厉批评（sheer hubris）语气正相反。" }
+    ],
+    "blanks": [
+      {
+        "index": 1,
+        "answerLemma": "hubris",
+        "targetWord": "hubris",
+        "wordBankId": "le_wb_1",
+        "answer": "hubris",
+        "acceptedForms": ["hubris"],
+        "grammarHint": "n.",
+        "rationale": "把衰老视作区区工程漏洞，被伦理学家看作纯粹的狂妄自大（sheer hubris）。"
+      },
+      {
+        "index": 2,
+        "answerLemma": "panacea",
+        "targetWord": "panacea",
+        "wordBankId": "le_wb_2",
+        "answer": "panacea",
+        "acceptedForms": ["panacea"],
+        "grammarHint": "n.",
+        "rationale": "offer no panacea for complex chronic disease（绝非复杂慢性病的万能灵药）。"
+      },
+      {
+        "index": 3,
+        "answerLemma": "alleviate",
+        "targetWord": "alleviate",
+        "wordBankId": "le_wb_3",
+        "answer": "alleviate",
+        "acceptedForms": ["alleviate"],
+        "grammarHint": "v. 原形",
+        "rationale": "即便下一代药物成功缓解了晚年衰弱（alleviate late-life frailty）。"
+      },
+      {
+        "index": 4,
+        "answerLemma": "prohibitive",
+        "targetWord": "prohibitive",
+        "wordBankId": "le_wb_4",
+        "answer": "prohibitive",
+        "acceptedForms": ["prohibitive"],
+        "grammarHint": "adj.",
+        "rationale": "高得令人望而却步的标价（prohibitive price tags）让公共医保无力承担。"
+      },
+      {
+        "index": 5,
+        "answerLemma": "widen",
+        "targetWord": "alleviate",
+        "wordBankId": "le_wb_5",
+        "answer": "widening",
+        "acceptedForms": ["widening"],
+        "grammarHint": "v.-ing (来自 Part 3 辨析池，risk doing)",
+        "rationale": "risk 后接动名词，widening health inequality（扩大健康不平等）使其演变为生物学阶级鸿沟。"
+      }
+    ]
+  }
+}
