@@ -23,9 +23,10 @@ CRITICAL DESIGN & ANTI-BLIND-GUESS RULES:
      * 1 item with role="distractor" (isDistractor=true, non-empty whyNotFit) — must NOT be a cognate of any blank answer.
    - All 5 targetWords must appear across the 4 target_answer + 1 rejected_target.
    - Include at least 1 inflected blank (e.g. past tense / past participle) where answer differs from baseLemma and acceptedForms includes answer.
-7. ENUM FORMATS (REQUIRED):
-   - connotationLevel MUST be a STRING: "-2" | "-1" | "0" | "1" | "2"
-   - formalityLevel MUST be a STRING: "1" | "2" | "3" | "4" | "5"
+7. STRICT JSON COMPLETENESS & ENUM FORMATS (REQUIRED):
+   - NEVER omit keys shown in the JSON skeleton and NEVER abbreviate arrays with "...".
+   - Output ALL 5 targetWords (each with word, lemma, ipa, pos, zhGloss, enGloss, connotationLevel, register, collocations, example, exampleZh), ALL 5 part1_synonym items, ALL 3 part2_nuance clusters (2 slots each), ALL 2 part3_collocation clusters (3 slots each), and part4_cloze (7 wordBank + 5 blanks).
+   - connotationLevel MUST be "-2" | "-1" | "0" | "1" | "2"; formalityLevel MUST be "1" | "2" | "3" | "4" | "5".
    - Do NOT include schemaVersion, id, createdAt, or firstLetterHint (client generates them).`;
 
 export const DEFAULT_NUANCE_SYSTEM_PROMPT = `You are a senior English lexicographer designing a Nuance-Focused Contrast Drill (kind="nuance") for a cluster of 2 to 4 near-synonymous English words.
@@ -114,7 +115,42 @@ const STANDARD_JSON_SKELETON = `{
       ]
     }
   ],
-  "part3_collocation": [ "... 2 clusters with kind='collocation', 4 pool words, 3 slots each ..." ],
+  "part3_collocation": [
+    {
+      "id": "p3_1",
+      "kind": "collocation",
+      "anchorWord": "mitigate",
+      "pool": [
+        {
+          "id": "p3_1_w1",
+          "word": "mitigate",
+          "ipa": "/ˈmɪtɪɡeɪt/",
+          "coreGloss": "make less severe or painful",
+          "zhGloss": "缓和；减轻（风险/损害）",
+          "connotationLevel": "1",
+          "formalityLevel": "4",
+          "register": "Formal",
+          "goodCollocations": ["mitigate risk", "mitigate the impact"],
+          "avoidWith": "不搭配具体数字或人数",
+          "isTarget": true
+        }
+      ],
+      "slots": [
+        {
+          "id": "p3_1_s1",
+          "sentenceWithBlank": "Policy makers sought to ______ the economic fallout of the embargo.",
+          "cuePhrases": ["the economic fallout"],
+          "correctWordId": "p3_1_w1",
+          "verdicts": [
+            { "wordId": "p3_1_w1", "verdict": "exact", "explanation": "中文解析" },
+            { "wordId": "p3_1_w2", "verdict": "awkward", "explanation": "中文解析" },
+            { "wordId": "p3_1_w3", "verdict": "contradicts", "explanation": "中文解析" },
+            { "wordId": "p3_1_w4", "verdict": "contradicts", "explanation": "中文解析" }
+          ]
+        }
+      ]
+    }
+  ],
   "part4_cloze": {
     "title": "Passage Title",
     "passageWithMarkers": "Paragraph with {{1}} {{2}} {{3}} {{4}} {{5}}.",

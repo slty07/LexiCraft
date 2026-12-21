@@ -210,4 +210,50 @@ describe('v2 validator & built-in demo sets', () => {
       expect(failRes.errors.some((e) => e.includes('concise'))).toBe(true);
     }
   });
+
+  it('tolerates flash-model numeric enums and omitted cosmetic fields during LLM hydration', () => {
+    const raw = JSON.parse(JSON.stringify(BAND3_FLAGSHIP_SET)) as Record<string, unknown>;
+    delete raw.schemaVersion;
+    delete raw.id;
+    delete raw.createdAt;
+    delete raw.source;
+
+    // Simulate flash model omitting example/exampleZh/ipa/lemma/avoidWith/acceptedForms and using numeric enums
+    const targets = raw.targetWords as Record<string, unknown>[];
+    for (const tw of targets) {
+      delete tw.example;
+      delete tw.exampleZh;
+      delete tw.ipa;
+      delete tw.lemma;
+      tw.connotationLevel = -1; // number instead of "-1"
+    }
+    const p2 = raw.part2_nuance as { pool: Record<string, unknown>[] }[];
+    for (const grp of p2) {
+      for (const w of grp.pool) {
+        delete w.avoidWith;
+        delete w.ipa;
+        w.connotationLevel = 1;
+        w.formalityLevel = 4;
+      }
+    }
+    const p4 = raw.part4_cloze as {
+      wordBank: Record<string, unknown>[];
+      blanks: Record<string, unknown>[];
+    };
+    for (const wb of p4.wordBank) {
+      delete wb.baseLemma;
+    }
+    for (const blk of p4.blanks) {
+      delete blk.firstLetterHint;
+      delete blk.acceptedForms;
+    }
+
+    const res = parseAndValidateAnyVocabSet(raw, { source: 'imported' });
+    expect(res.ok, !res.ok ? res.errors.join('; ') : '').toBe(true);
+    if (res.ok && res.data.kind === 'standard') {
+      expect(res.data.targetWords[0].lemma).toBe(res.data.targetWords[0].word.toLowerCase());
+      expect(res.data.targetWords[0].connotationLevel).toBe(-1);
+      expect(res.data.part4_cloze.blanks[0].acceptedForms.length).toBeGreaterThanOrEqual(1);
+    }
+  });
 });

@@ -127,6 +127,7 @@ export function ApiPromptModal({
   const [manualJson, setManualJson] = useState('');
   const [importError, setImportError] = useState<string[] | null>(null);
   const [importSuccess, setImportSuccess] = useState<string | null>(null);
+  const [copiedRepair, setCopiedRepair] = useState(false);
 
   // Backup state
   const [backupStatus, setBackupStatus] = useState<{ ok: boolean; msg: string } | null>(null);
@@ -246,6 +247,24 @@ export function ApiPromptModal({
 
   const handleCancelGenerate = () => {
     abortRef.current?.abort();
+  };
+
+  const handleCopyRepairPrompt = async () => {
+    if (!importError || importError.length === 0) return;
+    const summaryErrors = importError
+      .slice(0, 20)
+      .map((e, i) => `${i + 1}. ${e}`)
+      .join('\n');
+    const msg = `你刚才输出的 JSON 有 ${importError.length} 处校验未通过，请严格修复以下问题并重新输出完整、纯净的 JSON（不要省略任何数组元素或字段，不要输出解释）：\n${summaryErrors}${
+      importError.length > 20 ? `\n...（其余 ${importError.length - 20} 处同类字段问题请一并补齐）` : ''
+    }`;
+    try {
+      await navigator.clipboard.writeText(msg);
+      setCopiedRepair(true);
+      setTimeout(() => setCopiedRepair(false), 1800);
+    } catch {
+      // Clipboard blocked
+    }
   };
 
   const handleManualImport = async () => {
@@ -1011,15 +1030,34 @@ export function ApiPromptModal({
 
               {importError && (
                 <div
-                  className="rounded-lg border p-3.5 text-xs space-y-1"
+                  className="rounded-lg border p-3.5 text-xs space-y-2"
                   style={{
                     borderColor: 'var(--grade-wrong-border)',
                     backgroundColor: 'var(--grade-wrong-bg)',
                   }}
                 >
-                  <div className="flex items-center gap-1.5 font-semibold" style={{ color: 'var(--grade-wrong)' }}>
-                    <AlertTriangle className="h-3.5 w-3.5" />
-                    <span>校验未通过（{importError.length} 处）</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 font-semibold" style={{ color: 'var(--grade-wrong)' }}>
+                      <AlertTriangle className="h-3.5 w-3.5" />
+                      <span>校验未通过（{importError.length} 处）</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCopyRepairPrompt}
+                      className="inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium cursor-pointer"
+                      style={{
+                        borderColor: 'var(--grade-wrong-border)',
+                        backgroundColor: 'var(--bg-surface)',
+                        color: 'var(--ink-primary)',
+                      }}
+                    >
+                      {copiedRepair ? (
+                        <Check className="h-3 w-3" style={{ color: 'var(--grade-correct)' }} />
+                      ) : (
+                        <Copy className="h-3 w-3" />
+                      )}
+                      <span>{copiedRepair ? '已复制修复指令' : '复制修复指令发回 AI'}</span>
+                    </button>
                   </div>
                   <ul className="list-disc pl-5 space-y-0.5" style={{ color: 'var(--ink-primary)' }}>
                     {importError.slice(0, 6).map((err, i) => (
