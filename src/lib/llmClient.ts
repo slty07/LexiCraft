@@ -1,5 +1,5 @@
 import { jsonrepair } from 'jsonrepair';
-import type { AnyVocabSetV2 } from '@/schemas/vocabSet';
+import type { AnyVocabSetV2, ConnotationLevel } from '@/schemas/vocabSet';
 import {
   LLM_PROVIDER_PRESETS,
   type LlmConfigSnapshot,
@@ -8,8 +8,11 @@ import { parseAndValidateAnyVocabSet } from '@/lib/validator';
 import {
   buildContextualGlossPrompt,
   buildRelationJudgePrompt,
+  buildStructuredWordCardPrompt,
 } from '@/lib/prompts';
+import { normalizeWordToken } from '@/lib/lemmatizer';
 import type { WordRelationEdge } from '@/lib/practicePlanner';
+import type { CachedAiWordCard } from '@/storage/db';
 
 export interface LlmCallOptions {
   config: LlmConfigSnapshot;
@@ -539,4 +542,76 @@ export async function explainWordWithLlm(
     maxTokensOverride: 512,
     fetchImpl,
   });
+}
+
+function clampConnotation(raw: unknown): ConnotationLevel {
+  const num = Number(raw);
+  if (num <= -2) return -2;
+  if (num === -1) return -1;
+  if (num === 1) return 1;
+  if (num >= 2) return 2;
+  return 0;
+}
+
+function formatIpaStrict(raw: unknown): string {
+  const clean = String(raw ?? '').trim().replace(/^\/+|\/+$/g, '');
+  return clean ? `/${clean}/` : '';
+}
+
+/**
+ * On-demand structured standard word card generation (~500 tokens total),
+ * validated & normalized for permanent IndexedDB caching and Wordbook saving.
+ */
+export async function generateStructuredWordCardWithLlm(
+  config: LlmConfigSnapshot,
+  word: string,
+  contextSentence?: string,
+  fetchImpl?: typeof fetch,
+): Promise<CachedAiWordCard> {
+  const { system, user } = buildStructuredWordCardPrompt(word, contextSentence);
+  const raw = await callLlmChat({
+    config,
+    systemPrompt: system,
+    userPrompt: user,
+    expectJson: true,
+    maxTokensOverride: 700,
+    fetchImpl,
+  });
+
+  const cleaned = raw.replace(/^```(?:json)?|```$/gim, '').trim();
+  const repaired = jsonrepair(cleaned);
+  const parsed = JSON.parse(repaired) as Record<string, unknown>;
+
+  const headword = String(parsed.word ?? word).trim() || word;
+  const lemma = normalizeWordToken(headword) || normalizeWordToken(word) || word.toLowerCase();
+  const zhGloss = String(parsed.zhGloss ?? '').trim();
+  const enGloss = String(parsed.enGloss ?? '').trim();
+
+  if (!zhGloss && !enGloss) {
+    throw new Error('模型返回的词卡缺少释义字段，请重试。');
+  }
+
+  const collocations = Array.isArray(parsed.collocations)
+    ? parsed.collocations
+        .map((c) => String(c ?? '').trim())
+        .filter((c) => c.length > 0)
+        .slice(0, 4)
+    : [];
+
+  return {
+    word: headword,
+    lemma,
+    ipa: formatIpaStrict(parsed.ipa),
+    pos: String(parsed.pos ?? 'word').trim() || 'word',
+    zhGloss,
+    enGloss,
+    connotationLevel: clampConnotation(parsed.connotationLevel),
+    register: String(parsed.register ?? 'neutral').trim() || 'neutral',
+    collocations,
+    example: String(parsed.example ?? '').trim() || undefined,
+    exampleZh: String(parsed.exampleZh ?? '').trim() || undefined,
+    nuanceNote: String(parsed.nuanceNote ?? '').trim() || undefined,
+    model: config.model || undefined,
+    fetchedAt: new Date().toISOString(),
+  };
 }

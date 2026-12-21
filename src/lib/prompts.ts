@@ -241,3 +241,30 @@ export function buildContextualGlossPrompt(word: string, contextSentence?: strin
       : `请精讲阅读词汇 "${word}" 的核心义项、感情色彩与地道搭配。`,
   };
 }
+
+export function buildStructuredWordCardPrompt(word: string, contextSentence?: string): {
+  system: string;
+  user: string;
+} {
+  return {
+    system: `You are an editorial English-Chinese lexicographer for advanced Chinese readers.
+Return PURE JSON only (no markdown fences, no commentary) matching this exact compact schema:
+{
+  "word": "base headword in lowercase",
+  "ipa": "/IPA/",
+  "pos": "concise POS e.g. v. / n. / adj. / adv.",
+  "zhGloss": "concise Simplified Chinese meaning tailored to the context (<= 36 chars)",
+  "enGloss": "concise authentic English definition (<= 16 words)",
+  "connotationLevel": "-2" | "-1" | "0" | "1" | "2",
+  "register": "formal" | "neutral" | "academic" | "literary" | "colloquial",
+  "collocations": ["2-3 high-frequency idiomatic collocations"],
+  "example": "1 crisp editorial English example sentence",
+  "exampleZh": "natural Simplified Chinese translation of example",
+  "nuanceNote": "1 concise Simplified Chinese sentence highlighting connotation or near-synonym boundary (<= 55 chars)"
+}
+Keep total output concise (~220 tokens).`,
+    user: contextSentence
+      ? `Generate a structured standard word card for "${word}" in this context:\n"${contextSentence}"\nReturn pure JSON only.`
+      : `Generate a structured standard reading word card for "${word}". Return pure JSON only.`,
+  };
+}

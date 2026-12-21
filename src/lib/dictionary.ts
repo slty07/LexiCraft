@@ -2,6 +2,7 @@ import type { AnyVocabSetV2, ConnotationLevel } from '@/schemas/vocabSet';
 import { getLookupCandidates, lemmatizeWord, normalizeWordToken } from '@/lib/lemmatizer';
 import { lookupOfflineDict } from '@/lib/offlineDict';
 import {
+  getCachedAiWordCard,
   getCachedDictEntry,
   getDefaultStores,
   putCachedDictEntry,
@@ -27,6 +28,24 @@ export interface LocalWordLookupResult {
   fromOtherSet?: boolean;
   /** Other lemmas from the same contrast pool (local near-synonym evidence for Wordbook planner). */
   poolPeers: string[];
+}
+
+export interface AiCachedWordLookupResult {
+  tier: 'L1_AI_CACHED';
+  queriedWord: string;
+  word: string;
+  lemma: string;
+  ipa: string;
+  pos: string;
+  zhGloss: string;
+  enGloss: string;
+  connotationLevel: ConnotationLevel;
+  register: string;
+  collocations: string[];
+  example?: string;
+  exampleZh?: string;
+  nuanceNote?: string;
+  model?: string;
 }
 
 export interface OfflineDictLookupResult {
@@ -60,6 +79,7 @@ export interface FallbackWordLookupResult {
 
 export type WordLookupResult =
   | LocalWordLookupResult
+  | AiCachedWordLookupResult
   | OfflineDictLookupResult
   | RemoteWordLookupResult
   | FallbackWordLookupResult;
@@ -233,6 +253,36 @@ export async function lookupWord(
     };
   }
 
+  const stores = options?.stores ?? getDefaultStores();
+
+  // L1.2: Permanently cached BYOK structured word cards in IndexedDB (0ms, 0 token on repeat clicks)
+  for (const cand of candidates) {
+    try {
+      const aiCard = await getCachedAiWordCard(cand, stores);
+      if (aiCard) {
+        return {
+          tier: 'L1_AI_CACHED',
+          queriedWord: rawWord,
+          word: aiCard.word,
+          lemma: aiCard.lemma,
+          ipa: aiCard.ipa,
+          pos: aiCard.pos,
+          zhGloss: aiCard.zhGloss,
+          enGloss: aiCard.enGloss,
+          connotationLevel: aiCard.connotationLevel,
+          register: aiCard.register,
+          collocations: aiCard.collocations,
+          example: aiCard.example,
+          exampleZh: aiCard.exampleZh,
+          nuanceNote: aiCard.nuanceNote,
+          model: aiCard.model,
+        };
+      }
+    } catch {
+      // Ignore AI cache read error
+    }
+  }
+
   // L1.5: Lazy-loaded built-in offline EN-ZH reading dictionary (100% offline, Mainland-ready)
   if (!options?.skipOfflineDict) {
     const offlineHit = await lookupOfflineDict(candidates);
@@ -247,8 +297,6 @@ export async function lookupWord(
       };
     }
   }
-
-  const stores = options?.stores ?? getDefaultStores();
 
   // L2 Cache: IndexedDB
   for (const cand of candidates) {

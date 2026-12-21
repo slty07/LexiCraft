@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import * as Popover from '@radix-ui/react-popover';
-import { Bookmark, BookmarkCheck, ExternalLink, Loader2, Sparkles, Volume2, X } from 'lucide-react';
+import { Bookmark, BookmarkCheck, ExternalLink, Loader2, RefreshCw, Sparkles, Volume2, X } from 'lucide-react';
 import type { AnyVocabSetV2 } from '@/schemas/vocabSet';
 import { lookupWord, type WordLookupResult } from '@/lib/dictionary';
 import {
@@ -10,7 +10,8 @@ import {
   type SpeechCapabilities,
 } from '@/lib/speech';
 import { normalizeWordToken } from '@/lib/lemmatizer';
-import { explainWordWithLlm } from '@/lib/llmClient';
+import { generateStructuredWordCardWithLlm } from '@/lib/llmClient';
+import { putCachedAiWordCard } from '@/storage/db';
 import { useSecretStore } from '@/store/useSecretStore';
 import { useAppStore } from '@/store/useAppStore';
 import { ConnotationBadge } from '@/components/ConnotationBadge';
@@ -49,9 +50,8 @@ export function WordLookupProvider({
   const [anchor, setAnchor] = useState<ActiveLookupAnchor | null>(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<WordLookupResult | null>(null);
-  const [llmGlossLoading, setLlmGlossLoading] = useState(false);
-  const [llmGloss, setLlmGloss] = useState<string | null>(null);
-  const [llmGlossError, setLlmGlossError] = useState<string | null>(null);
+  const [aiCardLoading, setAiCardLoading] = useState(false);
+  const [aiCardError, setAiCardError] = useState<string | null>(null);
   const [speechCaps, setSpeechCaps] = useState<SpeechCapabilities>(() =>
     detectSpeechCapabilities(),
   );
@@ -84,9 +84,8 @@ export function WordLookupProvider({
       setAnchor({ word, contextSentence, rect });
       setLoading(true);
       setResult(null);
-      setLlmGloss(null);
-      setLlmGlossError(null);
-      setLlmGlossLoading(false);
+      setAiCardError(null);
+      setAiCardLoading(false);
 
       lookupWord(word, { vocabSet: activeSet, allSets }).then((res) => {
         setResult(res);
@@ -96,21 +95,47 @@ export function WordLookupProvider({
     [activeSet, allSets],
   );
 
-  const handleRequestLlmGloss = async () => {
-    if (!anchor || llmGlossLoading) return;
-    setLlmGlossLoading(true);
-    setLlmGlossError(null);
+  const handleGenerateAiCard = async () => {
+    if (!anchor || aiCardLoading) return;
+    setAiCardLoading(true);
+    setAiCardError(null);
     try {
-      const text = await explainWordWithLlm(
+      const targetWord = result && result.tier !== 'FALLBACK' ? result.word : anchor.word;
+      const card = await generateStructuredWordCardWithLlm(
         getSecretSnapshot(),
-        result && result.tier !== 'FALLBACK' ? result.word : anchor.word,
+        targetWord,
         anchor.contextSentence,
       );
-      setLlmGloss(text);
+      try {
+        await putCachedAiWordCard(card.lemma, card);
+        const queriedNorm = normalizeWordToken(anchor.word);
+        if (queriedNorm && queriedNorm !== card.lemma) {
+          await putCachedAiWordCard(queriedNorm, card);
+        }
+      } catch {
+        // Best-effort cache write
+      }
+      setResult({
+        tier: 'L1_AI_CACHED',
+        queriedWord: anchor.word,
+        word: card.word,
+        lemma: card.lemma,
+        ipa: card.ipa,
+        pos: card.pos,
+        zhGloss: card.zhGloss,
+        enGloss: card.enGloss,
+        connotationLevel: card.connotationLevel,
+        register: card.register,
+        collocations: card.collocations,
+        example: card.example,
+        exampleZh: card.exampleZh,
+        nuanceNote: card.nuanceNote,
+        model: card.model,
+      });
     } catch (err) {
-      setLlmGlossError(err instanceof Error ? err.message : String(err));
+      setAiCardError(err instanceof Error ? err.message : String(err));
     } finally {
-      setLlmGlossLoading(false);
+      setAiCardLoading(false);
     }
   };
 
@@ -136,6 +161,17 @@ export function WordLookupProvider({
         connotationLevel: result.connotationLevel,
         collocations: result.collocations,
         poolPeers: result.poolPeers,
+        contextSentence: anchor?.contextSentence ?? result.example,
+      });
+    } else if (result.tier === 'L1_AI_CACHED') {
+      toggleWordbookItem({
+        word: result.word,
+        ipa: result.ipa,
+        pos: result.pos,
+        zhGloss: result.zhGloss,
+        enGloss: result.enGloss,
+        connotationLevel: result.connotationLevel,
+        collocations: result.collocations,
         contextSentence: anchor?.contextSentence ?? result.example,
       });
     } else if (result.tier === 'L1_OFFLINE_DICT') {
@@ -256,7 +292,7 @@ export function WordLookupProvider({
                     </div>
 
                     <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                      {result.tier === 'L1_LOCAL' && (
+                      {(result.tier === 'L1_LOCAL' || result.tier === 'L1_AI_CACHED') && (
                         <>
                           <span
                             className="font-mono-code rounded px-1.5 py-0.5 text-[11px]"
@@ -269,14 +305,26 @@ export function WordLookupProvider({
                           </span>
                           <ConnotationBadge level={result.connotationLevel} compact />
                           <span
-                            className="text-[11px]"
-                            style={{ color: 'var(--ink-muted)' }}
+                            className="inline-flex items-center gap-1 text-[11px]"
+                            style={{
+                              color:
+                                result.tier === 'L1_AI_CACHED'
+                                  ? 'var(--cue-text)'
+                                  : 'var(--ink-muted)',
+                            }}
                           >
-                            {result.fromOtherSet
-                              ? '题组库词条'
-                              : result.isTargetWord
-                                ? '本组目标词'
-                                : '本组对照池'}
+                            {result.tier === 'L1_AI_CACHED' ? (
+                              <>
+                                <Sparkles className="h-3 w-3" />
+                                <span>AI 词卡·已缓存</span>
+                              </>
+                            ) : result.fromOtherSet ? (
+                              '题组库词条'
+                            ) : result.isTargetWord ? (
+                              '本组目标词'
+                            ) : (
+                              '本组对照池'
+                            )}
                           </span>
                         </>
                       )}
@@ -381,16 +429,18 @@ export function WordLookupProvider({
                 )}
 
                 {/* Body content by tier */}
-                {result.tier === 'L1_LOCAL' && (
+                {(result.tier === 'L1_LOCAL' || result.tier === 'L1_AI_CACHED') && (
                   <div className="space-y-2.5 border-t pt-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
                     <div>
                       <p className="text-sm font-medium zh-rationale">{result.zhGloss}</p>
-                      <p
-                        className="font-editorial mt-0.5 text-[15px] italic"
-                        style={{ color: 'var(--ink-secondary)' }}
-                      >
-                        {result.enGloss}
-                      </p>
+                      {result.enGloss && (
+                        <p
+                          className="font-editorial mt-0.5 text-[15px] italic"
+                          style={{ color: 'var(--ink-secondary)' }}
+                        >
+                          {result.enGloss}
+                        </p>
+                      )}
                     </div>
 
                     {result.collocations.length > 0 && (
@@ -436,6 +486,22 @@ export function WordLookupProvider({
                           </p>
                         )}
                       </div>
+                    )}
+
+                    {result.tier === 'L1_AI_CACHED' && result.nuanceNote && (
+                      <p
+                        className="rounded-lg border px-2.5 py-2 text-xs zh-rationale"
+                        style={{
+                          borderColor: 'var(--border-hairline)',
+                          backgroundColor: 'var(--bg-paper)',
+                          color: 'var(--ink-secondary)',
+                        }}
+                      >
+                        <span className="font-medium" style={{ color: 'var(--cue-text)' }}>
+                          语感区分：
+                        </span>
+                        {result.nuanceNote}
+                      </p>
                     )}
                   </div>
                 )}
@@ -508,80 +574,93 @@ export function WordLookupProvider({
                 {/* Mainland-friendly external dictionary links for non-L1 lookups */}
                 {result.tier !== 'L1_LOCAL' && resolvedLemma && (
                   <div
-                    className="flex items-center gap-3 border-t pt-2 text-[11px]"
+                    className="flex flex-wrap items-center justify-between gap-2 border-t pt-2 text-[11px]"
                     style={{ borderColor: 'var(--border-hairline)', color: 'var(--ink-muted)' }}
                   >
-                    <a
-                      href={`https://dict.youdao.com/result?word=${encodeURIComponent(resolvedLemma)}&lang=en`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 hover:underline"
-                      style={{ color: 'var(--ink-secondary)' }}
-                    >
-                      <span>有道词典</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                    <a
-                      href={`https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/${encodeURIComponent(resolvedLemma)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 hover:underline"
-                      style={{ color: 'var(--ink-secondary)' }}
-                    >
-                      <span>剑桥词典</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
+                    <div className="flex items-center gap-3">
+                      <a
+                        href={`https://dict.youdao.com/result?word=${encodeURIComponent(resolvedLemma)}&lang=en`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:underline"
+                        style={{ color: 'var(--ink-secondary)' }}
+                      >
+                        <span>有道词典</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                      <a
+                        href={`https://dictionary.cambridge.org/zhs/%E8%AF%8D%E5%85%B8/%E8%8B%B1%E8%AF%AD-%E6%B1%89%E8%AF%AD-%E7%AE%80%E4%BD%93/${encodeURIComponent(resolvedLemma)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:underline"
+                        style={{ color: 'var(--ink-secondary)' }}
+                      >
+                        <span>剑桥词典</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
+
+                    {hasByokReady && result.tier === 'L1_AI_CACHED' && (
+                      <button
+                        type="button"
+                        disabled={aiCardLoading}
+                        onClick={handleGenerateAiCard}
+                        className="inline-flex items-center gap-1 hover:underline cursor-pointer disabled:opacity-50"
+                        style={{ color: 'var(--cue-text)' }}
+                        title="结合当前例句重新生成并覆盖缓存"
+                      >
+                        {aiCardLoading ? (
+                          <Loader2 className="h-3 w-3 animate-spin" />
+                        ) : (
+                          <RefreshCw className="h-3 w-3" />
+                        )}
+                        <span>{aiCardLoading ? '生成中…' : '按当前句重生成'}</span>
+                      </button>
+                    )}
                   </div>
                 )}
 
-                {/* L3 Optional BYOK Contextual Deep-Dive */}
-                {hasByokReady && (
+                {/* On-demand BYOK Structured Standard Word Card (only for non-L1, non-cached words) */}
+                {hasByokReady && result.tier !== 'L1_LOCAL' && result.tier !== 'L1_AI_CACHED' && (
                   <div
                     className="border-t pt-2.5 space-y-2"
                     style={{ borderColor: 'var(--border-hairline)' }}
                   >
-                    {!llmGloss && (
-                      <button
-                        type="button"
-                        disabled={llmGlossLoading}
-                        onClick={handleRequestLlmGloss}
-                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
-                        style={{
-                          borderColor: 'var(--border-strong)',
-                          backgroundColor: 'var(--bg-paper)',
-                          color: 'var(--ink-primary)',
-                        }}
-                      >
-                        {llmGlossLoading ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        ) : (
-                          <Sparkles className="h-3.5 w-3.5" style={{ color: 'var(--cue-text)' }} />
-                        )}
-                        <span>{llmGlossLoading ? '正在结合语境精讲…' : '用 BYOK 结合当前句精讲'}</span>
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      disabled={aiCardLoading}
+                      onClick={handleGenerateAiCard}
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer disabled:opacity-50"
+                      style={{
+                        borderColor: 'var(--border-strong)',
+                        backgroundColor: 'var(--bg-paper)',
+                        color: 'var(--ink-primary)',
+                      }}
+                    >
+                      {aiCardLoading ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Sparkles className="h-3.5 w-3.5" style={{ color: 'var(--cue-text)' }} />
+                      )}
+                      <span>
+                        {aiCardLoading
+                          ? '正在生成标准词卡…'
+                          : 'AI 生成标准词卡（自动缓存）'}
+                      </span>
+                    </button>
 
-                    {llmGlossError && (
+                    {aiCardError && (
                       <p className="text-[11px]" style={{ color: 'var(--grade-wrong)' }}>
-                        {llmGlossError}
+                        {aiCardError}
                       </p>
                     )}
-
-                    {llmGloss && (
-                      <div
-                        className="rounded-lg border p-2.5 text-xs zh-rationale space-y-1"
-                        style={{
-                          borderColor: 'var(--border-hairline)',
-                          backgroundColor: 'var(--bg-paper)',
-                        }}
-                      >
-                        <div className="font-mono-code text-[10px]" style={{ color: 'var(--cue-text)' }}>
-                          BYOK 语境精讲
-                        </div>
-                        <p className="whitespace-pre-line">{llmGloss}</p>
-                      </div>
-                    )}
                   </div>
+                )}
+
+                {hasByokReady && result.tier === 'L1_AI_CACHED' && aiCardError && (
+                  <p className="text-[11px]" style={{ color: 'var(--grade-wrong)' }}>
+                    {aiCardError}
+                  </p>
                 )}
               </div>
             )}

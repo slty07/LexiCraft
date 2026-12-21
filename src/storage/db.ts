@@ -1,5 +1,5 @@
 import { clear, createStore, del, entries, get, set, type UseStore } from 'idb-keyval';
-import type { AnyVocabSetV2 } from '@/schemas/vocabSet';
+import type { AnyVocabSetV2, ConnotationLevel } from '@/schemas/vocabSet';
 
 export type AttemptOutcome = 'correct' | 'typo_near' | 'wrong';
 
@@ -25,10 +25,28 @@ export interface CachedDictEntry {
   fetchedAt: string;
 }
 
+export interface CachedAiWordCard {
+  word: string;
+  lemma: string;
+  ipa: string;
+  pos: string;
+  zhGloss: string;
+  enGloss: string;
+  connotationLevel: ConnotationLevel;
+  register: string;
+  collocations: string[];
+  example?: string;
+  exampleZh?: string;
+  nuanceNote?: string;
+  model?: string;
+  fetchedAt: string;
+}
+
 export interface LexiDbStores {
   sets: UseStore;
   attempts: UseStore;
   dictCache: UseStore;
+  aiDictCache: UseStore;
 }
 
 let defaultStores: LexiDbStores | null = null;
@@ -39,6 +57,7 @@ export function getDefaultStores(): LexiDbStores {
       sets: createStore('lexicraft-sets-db-v2', 'sets'),
       attempts: createStore('lexicraft-attempts-db', 'attempts'),
       dictCache: createStore('lexicraft-dict-db', 'dict-cache'),
+      aiDictCache: createStore('lexicraft-ai-dict-db', 'ai-dict-cache'),
     };
   }
   return defaultStores;
@@ -49,6 +68,7 @@ export function createIsolatedStores(prefix: string): LexiDbStores {
     sets: createStore(`${prefix}-sets-db`, 'sets'),
     attempts: createStore(`${prefix}-attempts-db`, 'attempts'),
     dictCache: createStore(`${prefix}-dict-db`, 'dict-cache'),
+    aiDictCache: createStore(`${prefix}-ai-dict-db`, 'ai-dict-cache'),
   };
 }
 
@@ -114,6 +134,21 @@ export async function putCachedDictEntry(
   await set(lemma.toLowerCase(), entry, stores.dictCache);
 }
 
+export async function getCachedAiWordCard(
+  lemma: string,
+  stores: LexiDbStores = getDefaultStores(),
+): Promise<CachedAiWordCard | undefined> {
+  return get<CachedAiWordCard>(lemma.toLowerCase(), stores.aiDictCache);
+}
+
+export async function putCachedAiWordCard(
+  lemma: string,
+  card: CachedAiWordCard,
+  stores: LexiDbStores = getDefaultStores(),
+): Promise<void> {
+  await set(lemma.toLowerCase(), card, stores.aiDictCache);
+}
+
 export async function clearAllLocalStores(
   stores: LexiDbStores = getDefaultStores(),
 ): Promise<void> {
@@ -121,5 +156,6 @@ export async function clearAllLocalStores(
     clear(stores.sets),
     clear(stores.attempts),
     clear(stores.dictCache),
+    clear(stores.aiDictCache),
   ]);
 }

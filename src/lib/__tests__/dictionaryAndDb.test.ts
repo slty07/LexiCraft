@@ -3,13 +3,16 @@ import { describe, expect, it, vi } from 'vitest';
 import { BAND1_URBAN_SET, BAND3_FLAGSHIP_SET, BUILTIN_DEMO_SETS } from '@/data/demoSets';
 import { areCognatesOrSameWord, lemmatizeWord } from '@/lib/lemmatizer';
 import { lookupWord } from '@/lib/dictionary';
+import { generateStructuredWordCardWithLlm } from '@/lib/llmClient';
 import {
   appendAttemptEvent,
   clearAllLocalStores,
   createIsolatedStores,
   getAllAttemptEvents,
   getAllStoredSets,
+  getCachedAiWordCard,
   getCachedDictEntry,
+  putCachedAiWordCard,
   putCachedDictEntry,
   putStoredSet,
 } from '@/storage/db';
@@ -195,6 +198,78 @@ describe('3-tier dictionary lookup (v2 pools + poolPeers) & IndexedDB stores', (
     const attempts = await getAllAttemptEvents(stores);
     expect(attempts).toHaveLength(1);
     expect(attempts[0].submittedValue).toBe('laconic');
+  });
+
+  it('serves permanently cached BYOK structured AI word cards before offline dict with 0 network calls', async () => {
+    const stores = createIsolatedStores(`test_ai_card_${Date.now()}`);
+    const mockFetch = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          choices: [
+            {
+              message: {
+                content: JSON.stringify({
+                  word: 'scrutinize',
+                  ipa: 'ˈskruːtənaɪz',
+                  pos: 'v.',
+                  zhGloss: '仔细审查；细查',
+                  enGloss: 'to examine closely and critically',
+                  connotationLevel: '0',
+                  register: 'formal',
+                  collocations: ['closely scrutinize', 'scrutinize a proposal'],
+                  example: 'Auditors closely scrutinized the report.',
+                  exampleZh: '审计员仔细审查了这份报告。',
+                  nuanceNote: '比 examine 更强调审视与问责意味。',
+                }),
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      ),
+    );
+
+    const card = await generateStructuredWordCardWithLlm(
+      {
+        providerId: 'openai',
+        protocol: 'openai_compat',
+        baseUrl: 'https://api.openai.com/v1',
+        model: 'gpt-4.1-mini',
+        apiKey: 'sk-test',
+        isReasoningModel: false,
+        maxOutputTokens: 4096,
+        timeoutSeconds: 30,
+        useLocalProxy: false,
+        jsonMode: 'auto',
+      },
+      'scrutinizing',
+      'Auditors closely scrutinized the report.',
+      mockFetch,
+    );
+
+    expect(card.word).toBe('scrutinize');
+    expect(card.ipa).toBe('/ˈskruːtənaɪz/');
+    expect(card.connotationLevel).toBe(0);
+    expect(card.collocations).toEqual(['closely scrutinize', 'scrutinize a proposal']);
+
+    await putCachedAiWordCard(card.lemma, card, stores);
+    mockFetch.mockClear();
+
+    const hit = await lookupWord('scrutinizing', {
+      vocabSet: BAND3_FLAGSHIP_SET,
+      stores,
+      fetchImpl: mockFetch,
+    });
+    expect(hit.tier).toBe('L1_AI_CACHED');
+    if (hit.tier === 'L1_AI_CACHED') {
+      expect(hit.word).toBe('scrutinize');
+      expect(hit.nuanceNote).toContain('examine');
+      expect(hit.collocations).toContain('closely scrutinize');
+    }
+    expect(mockFetch).not.toHaveBeenCalled();
+
+    await clearAllLocalStores(stores);
+    expect(await getCachedAiWordCard('scrutinize', stores)).toBeUndefined();
   });
 
   it('clears sets, attempts, and dictionary cache via clearAllLocalStores', async () => {
