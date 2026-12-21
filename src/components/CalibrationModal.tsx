@@ -478,7 +478,7 @@ export function CalibrationModal({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px]" />
         <Dialog.Content
-          className="fixed top-1/2 left-1/2 z-40 w-[94vw] max-w-2xl max-h-[90vh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border p-6 sm:p-7 outline-none"
+          className="fixed top-1/2 left-1/2 z-40 w-[94vw] max-w-2xl max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border p-4 sm:p-7 outline-none safe-pb"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-strong)',

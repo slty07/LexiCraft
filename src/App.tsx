@@ -15,6 +15,7 @@ import {
   Loader2,
   Lock,
   Moon,
+  MoreHorizontal,
   RotateCcw,
   Sparkles,
   Sun,
@@ -97,6 +98,8 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
   // Strictly enforce single-modal policy (z-40)
   const [activeModal, setActiveModal] = useState<ActiveModalOverlay>('none');
   const [restartConfirmOpen, setRestartConfirmOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileRestartConfirm, setMobileRestartConfirm] = useState(false);
   const [apiDraft, setApiDraft] = useState<ApiPromptInitialDraft | null>(null);
   const [selectedForPlan, setSelectedForPlan] = useState<SavedWordItem[]>([]);
 
@@ -117,6 +120,10 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
     } else {
       root.classList.remove('dark');
     }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#121417' : '#FAF8F4');
+    }
   }, [theme]);
 
   useEffect(() => {
@@ -136,6 +143,8 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
   const handleRestartToGate = useCallback(() => {
     if (activeSet.kind !== 'standard') return;
     setRestartConfirmOpen(false);
+    setMobileMenuOpen(false);
+    setMobileRestartConfirm(false);
     setWorkbench(null);
     setFocusedRegion('drill');
     closeWordLookup();
@@ -285,7 +294,7 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
   const anyModalOpen = activeModal !== 'none';
 
   useScopedHotkeys({
-    enabled: !anyModalOpen && !restartConfirmOpen,
+    enabled: !anyModalOpen && !restartConfirmOpen && !mobileMenuOpen,
     onEscape: isLookupOpen
       ? closeWordLookup
       : workbench
@@ -458,18 +467,18 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
     <div className="min-h-screen flex flex-col">
       {/* Minimalist Editorial Masthead (z-30 so top navigation stays usable even while PreStartModeGate blurs workspace) */}
       <header
-        className="sticky top-0 z-30 border-b backdrop-blur-md"
+        className="sticky top-0 z-30 border-b backdrop-blur-md safe-pt"
         style={{
           backgroundColor: 'color-mix(in srgb, var(--bg-paper) 88%, transparent)',
           borderColor: 'var(--border-hairline)',
         }}
       >
-        <div className="mx-auto flex h-[52px] max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+        <div className="mx-auto flex h-[52px] max-w-6xl items-center justify-between gap-1.5 sm:gap-2 px-3 sm:px-6">
           {/* Brand + Calibration Trigger */}
-          <div className="flex items-center gap-2.5 min-w-0 shrink-0">
-            <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
-              <BookOpen className="h-5 w-5 shrink-0" />
-              <span className="font-editorial text-xl font-semibold tracking-tight">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 whitespace-nowrap">
+              <BookOpen className="h-[18px] w-[18px] sm:h-5 sm:w-5 shrink-0" />
+              <span className="font-editorial text-[18px] sm:text-xl font-semibold tracking-tight">
                 LexiCraft
               </span>
             </div>
@@ -480,7 +489,7 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
             <button
               type="button"
               onClick={() => setActiveModal('calibration')}
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-md border px-2 py-1 font-mono-code text-[11px] font-medium transition-colors hover:opacity-85 cursor-pointer"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 sm:gap-1.5 rounded-md border px-1.5 sm:px-2 py-1 font-mono-code text-[11px] font-medium transition-colors hover:opacity-85 cursor-pointer"
               style={{
                 borderColor: 'var(--border-hairline)',
                 backgroundColor: 'var(--bg-subtle)',
@@ -489,13 +498,14 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
               title={`当前推荐档位：${userBandMeta.label}，点击进行 Meara 词汇表自检测`}
             >
               <BarChart3 className="h-3 w-3 shrink-0" />
-              <span>{activeBandMeta.shortLabel}</span>
+              <span className="sm:hidden">{activeBandMeta.shortLabel.split(' · ')[1] ?? activeBandMeta.shortLabel}</span>
+              <span className="hidden sm:inline">{activeBandMeta.shortLabel}</span>
               <span className="hidden md:inline opacity-70">· 自检定级</span>
             </button>
           </div>
 
           {/* Utility controls */}
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             {/* Read-only locked mode pill (standard active drill only) */}
             {activeSet.kind === 'standard' && drillState.sessionStarted && (
               <div
@@ -524,7 +534,7 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
               </div>
             )}
 
-            {/* Restart / Switch Mode trigger */}
+            {/* Restart / Switch Mode trigger (desktop bar; moved into mobile overflow menu on < sm) */}
             {activeSet.kind === 'standard' &&
               drillState.sessionStarted &&
               (summary.overallAnswered > 0 ? (
@@ -532,7 +542,7 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
                   <Popover.Trigger asChild>
                     <button
                       type="button"
-                      className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2 py-1.5 text-xs font-medium cursor-pointer"
+                      className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2 py-1.5 text-xs font-medium cursor-pointer"
                       style={{
                         borderColor: 'var(--border-hairline)',
                         backgroundColor: 'var(--bg-surface)',
@@ -541,7 +551,7 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
                       title="重开本轮并重新选择训练模式"
                     >
                       <RotateCcw className="h-3.5 w-3.5 shrink-0" />
-                      <span className="hidden sm:inline">重开</span>
+                      <span>重开</span>
                     </button>
                   </Popover.Trigger>
                   <Popover.Portal>
@@ -584,7 +594,7 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
                 <button
                   type="button"
                   onClick={handleRestartToGate}
-                  className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2 py-1.5 text-xs font-medium cursor-pointer"
+                  className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2 py-1.5 text-xs font-medium cursor-pointer"
                   style={{
                     borderColor: 'var(--border-hairline)',
                     backgroundColor: 'var(--bg-surface)',
@@ -593,7 +603,7 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
                   title="返回模式锁定遮罩"
                 >
                   <RotateCcw className="h-3.5 w-3.5 shrink-0" />
-                  <span className="hidden sm:inline">重选模式</span>
+                  <span>重选模式</span>
                 </button>
               ))}
 
@@ -601,13 +611,14 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
             <button
               type="button"
               onClick={() => setActiveModal('quickReview')}
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium cursor-pointer"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2 sm:px-2.5 py-1.5 text-xs font-medium cursor-pointer"
               style={{
                 borderColor: dueCount > 0 ? 'var(--grade-near-border)' : 'var(--border-hairline)',
                 backgroundColor: dueCount > 0 ? 'var(--grade-near-bg)' : 'var(--bg-surface)',
                 color: 'var(--ink-primary)',
               }}
               title="零 API 离线 FSRS 间隔复习速刷"
+              aria-label="离线到期速刷"
             >
               <CalendarClock
                 className="h-3.5 w-3.5 shrink-0"
@@ -631,13 +642,14 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
             <button
               type="button"
               onClick={() => setActiveModal('history')}
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium cursor-pointer"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2 sm:px-2.5 py-1.5 text-xs font-medium cursor-pointer"
               style={{
                 borderColor: 'var(--border-hairline)',
                 backgroundColor: 'var(--bg-surface)',
                 color: 'var(--ink-primary)',
               }}
               title="切换内置/自定义题组与错题复盘"
+              aria-label="题组库与错题"
             >
               <History className="h-3.5 w-3.5 shrink-0" />
               <span className="hidden sm:inline">题组库</span>
@@ -651,11 +663,11 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
               )}
             </button>
 
-            {/* AI Generator / BYOK / Prompt Studio */}
+            {/* AI Generator / BYOK / Prompt Studio (desktop bar) */}
             <button
               type="button"
               onClick={() => openGeneratorWithDraft({ tab: 'generate', band: currentBand })}
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium cursor-pointer"
+              className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium cursor-pointer"
               style={{
                 borderColor: 'var(--border-hairline)',
                 backgroundColor: 'var(--bg-surface)',
@@ -664,19 +676,20 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
               title="BYOK API 配置、AI 出题、Prompt 工坊与手动 JSON 导入"
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--cue-text)' }} />
-              <span className="hidden sm:inline">AI 出题</span>
+              <span>AI 出题</span>
             </button>
 
             {/* Wordbook Drawer */}
             <button
               type="button"
               onClick={() => setActiveModal('wordbook')}
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium cursor-pointer"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-lg border px-2 sm:px-2.5 py-1.5 text-xs font-medium cursor-pointer"
               style={{
                 borderColor: 'var(--border-hairline)',
                 backgroundColor: 'var(--bg-surface)',
                 color: 'var(--ink-primary)',
               }}
+              aria-label="生词本"
             >
               <BookMarked className="h-3.5 w-3.5 shrink-0" />
               <span className="hidden sm:inline">生词本</span>
@@ -693,11 +706,11 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
               )}
             </button>
 
-            {/* Theme Toggle */}
+            {/* Theme Toggle (desktop bar) */}
             <button
               type="button"
               onClick={toggleTheme}
-              className="shrink-0 rounded-lg border p-1.5 transition-colors hover:opacity-80 cursor-pointer"
+              className="hidden sm:inline-flex shrink-0 rounded-lg border p-1.5 transition-colors hover:opacity-80 cursor-pointer"
               style={{
                 borderColor: 'var(--border-hairline)',
                 backgroundColor: 'var(--bg-surface)',
@@ -709,11 +722,11 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
               {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </button>
 
-            {/* Separated Usage Guide */}
+            {/* Separated Usage Guide (desktop bar) */}
             <button
               type="button"
               onClick={() => setActiveModal('guide')}
-              className="shrink-0 rounded-lg border p-1.5 transition-colors hover:opacity-80 cursor-pointer"
+              className="hidden sm:inline-flex shrink-0 rounded-lg border p-1.5 transition-colors hover:opacity-80 cursor-pointer"
               style={{
                 borderColor: 'var(--border-hairline)',
                 backgroundColor: 'var(--bg-surface)',
@@ -724,6 +737,158 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
             >
               <HelpCircle className="h-4 w-4" />
             </button>
+
+            {/* Mobile Overflow Menu (< sm only) */}
+            <Popover.Root
+              open={mobileMenuOpen}
+              onOpenChange={(open) => {
+                setMobileMenuOpen(open);
+                if (!open) setMobileRestartConfirm(false);
+              }}
+            >
+              <Popover.Trigger asChild>
+                <button
+                  type="button"
+                  className="sm:hidden inline-flex shrink-0 items-center justify-center rounded-lg border p-1.5 transition-colors hover:opacity-85 cursor-pointer"
+                  style={{
+                    borderColor: 'var(--border-hairline)',
+                    backgroundColor: 'var(--bg-surface)',
+                    color: 'var(--ink-primary)',
+                  }}
+                  aria-label="更多操作"
+                  title="更多操作"
+                >
+                  <MoreHorizontal className="h-4 w-4" />
+                </button>
+              </Popover.Trigger>
+              <Popover.Portal>
+                <Popover.Content
+                  align="end"
+                  sideOffset={8}
+                  collisionPadding={12}
+                  className="z-40 w-56 rounded-xl border p-1.5 space-y-1 outline-none"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    borderColor: 'var(--border-strong)',
+                    boxShadow: 'var(--shadow-popover)',
+                    color: 'var(--ink-primary)',
+                  }}
+                >
+                  {activeSet.kind === 'standard' && drillState.sessionStarted && (
+                    <div
+                      className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px]"
+                      style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--ink-secondary)' }}
+                    >
+                      <Lock className="h-3 w-3 shrink-0" style={{ color: 'var(--ink-muted)' }} />
+                      <span>
+                        {drillState.blindMode ? '盲刷' : '词卡'} ·{' '}
+                        {drillState.clozeMode === 'chips' ? '7选5' : '手打'}
+                      </span>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      openGeneratorWithDraft({ tab: 'generate', band: currentBand });
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors hover:opacity-80 cursor-pointer"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--cue-text)' }} />
+                    <span>AI 出题 / 导入 JSON</span>
+                  </button>
+
+                  {activeSet.kind === 'standard' &&
+                    drillState.sessionStarted &&
+                    (summary.overallAnswered > 0 ? (
+                      mobileRestartConfirm ? (
+                        <div
+                          className="rounded-lg border p-2 space-y-2"
+                          style={{
+                            borderColor: 'var(--border-strong)',
+                            backgroundColor: 'var(--bg-paper)',
+                          }}
+                        >
+                          <p className="text-[11px]" style={{ color: 'var(--ink-secondary)' }}>
+                            清空 {summary.overallAnswered}/{summary.overallTotal} 进度并重选模式？
+                          </p>
+                          <div className="flex justify-end gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setMobileRestartConfirm(false)}
+                              className="rounded border px-2 py-1 text-[11px] cursor-pointer"
+                              style={{
+                                borderColor: 'var(--border-hairline)',
+                                color: 'var(--ink-secondary)',
+                              }}
+                            >
+                              取消
+                            </button>
+                            <button
+                              type="button"
+                              onClick={handleRestartToGate}
+                              className="rounded px-2 py-1 text-[11px] font-medium cursor-pointer"
+                              style={{
+                                backgroundColor: 'var(--ink-primary)',
+                                color: 'var(--ink-inverse)',
+                              }}
+                            >
+                              确认重开
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setMobileRestartConfirm(true)}
+                          className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors hover:opacity-80 cursor-pointer"
+                        >
+                          <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+                          <span>重开并切换模式</span>
+                        </button>
+                      )
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={handleRestartToGate}
+                        className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors hover:opacity-80 cursor-pointer"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+                        <span>返回模式锁定</span>
+                      </button>
+                    ))}
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      toggleTheme();
+                      setMobileMenuOpen(false);
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors hover:opacity-80 cursor-pointer"
+                  >
+                    {theme === 'light' ? (
+                      <Moon className="h-3.5 w-3.5 shrink-0" />
+                    ) : (
+                      <Sun className="h-3.5 w-3.5 shrink-0" />
+                    )}
+                    <span>{theme === 'light' ? '切换夜间模式' : '切换日间模式'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setActiveModal('guide');
+                    }}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors hover:opacity-80 cursor-pointer"
+                  >
+                    <HelpCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>使用指南</span>
+                  </button>
+                </Popover.Content>
+              </Popover.Portal>
+            </Popover.Root>
           </div>
         </div>
 
@@ -748,11 +913,11 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
       >
         <main
           aria-hidden={showBlurGate}
-          className={`mx-auto w-full max-w-4xl px-4 sm:px-6 pt-8 pb-20 transition-all duration-300 ${
+          className={`mx-auto w-full max-w-4xl px-3.5 sm:px-6 pt-5 sm:pt-8 pb-[max(5rem,calc(env(safe-area-inset-bottom,0px)+3.5rem))] transition-all duration-300 ${
             showBlurGate ? 'blur-[8px] opacity-55 pointer-events-none select-none' : ''
           }`}
         >
-        <div className="mb-6">
+        <div className="mb-5 sm:mb-6">
           <div className="flex flex-wrap items-center gap-2 text-xs" style={{ color: 'var(--ink-muted)' }}>
             <span className="font-mono-code uppercase tracking-wider">{activeSet.meta.topic}</span>
             <span>·</span>
@@ -761,7 +926,7 @@ function LexiCraftShell({ activeSet }: { activeSet: AnyVocabSetV2 }) {
               {activeSet.kind === 'standard' ? ` · ${summary.overallTotal} 分` : ' · 近义专练'}
             </span>
           </div>
-          <h1 className="font-editorial mt-1 text-3xl sm:text-[34px] font-semibold leading-tight tracking-tight">
+          <h1 className="font-editorial mt-1 text-2xl sm:text-[34px] font-semibold leading-tight tracking-tight">
             {activeSet.meta.title}
           </h1>
         </div>

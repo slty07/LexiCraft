@@ -29,7 +29,7 @@ export function GuideModal({ open, onOpenChange }: GuideModalProps) {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px]" />
         <Dialog.Content
-          className="fixed top-1/2 left-1/2 z-40 flex h-[84vh] w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border outline-none"
+          className="fixed top-1/2 left-1/2 z-40 flex h-[86dvh] w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border outline-none"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-strong)',
@@ -39,7 +39,7 @@ export function GuideModal({ open, onOpenChange }: GuideModalProps) {
         >
           {/* Header */}
           <div
-            className="flex items-center justify-between border-b px-6 py-4"
+            className="flex items-center justify-between border-b px-4 sm:px-6 py-4"
             style={{ borderColor: 'var(--border-hairline)' }}
           >
             <div className="flex items-center gap-2.5">
@@ -62,7 +62,7 @@ export function GuideModal({ open, onOpenChange }: GuideModalProps) {
 
           <Tabs.Root defaultValue="drills" className="flex flex-1 flex-col min-h-0">
             <Tabs.List
-              className="flex gap-1 overflow-x-auto border-b px-6 pt-2"
+              className="flex gap-1 overflow-x-auto border-b px-4 sm:px-6 pt-2"
               style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-paper)' }}
             >
               {[

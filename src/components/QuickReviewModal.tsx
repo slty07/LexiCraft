@@ -234,7 +234,7 @@ export function QuickReviewModal({ open, onOpenChange }: QuickReviewModalProps) 
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px]" />
         <Dialog.Content
-          className="fixed top-1/2 left-1/2 z-40 w-[94vw] max-w-2xl max-h-[90vh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border p-6 sm:p-7 outline-none"
+          className="fixed top-1/2 left-1/2 z-40 w-[94vw] max-w-2xl max-h-[90dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border p-4 sm:p-7 outline-none safe-pb"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-strong)',
@@ -533,8 +533,11 @@ export function QuickReviewModal({ open, onOpenChange }: QuickReviewModalProps) 
                     autoFocus
                     value={typedInput}
                     onChange={(e) => setTypedInput(e.target.value)}
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
                     placeholder={`输入单词（提示：${currentCard.firstLetterHint}）`}
-                    className="flex-1 rounded-xl border px-4 py-3 font-editorial text-lg outline-none"
+                    className="min-w-0 flex-1 rounded-xl border px-3.5 sm:px-4 py-3 font-editorial text-base sm:text-lg outline-none"
                     style={{
                       borderColor: 'var(--border-strong)',
                       backgroundColor: 'var(--bg-paper)',
@@ -570,7 +573,7 @@ export function QuickReviewModal({ open, onOpenChange }: QuickReviewModalProps) 
                     >
                       <span className="font-editorial text-lg font-semibold">{opt}</span>
                       <span
-                        className="font-mono-code rounded px-1.5 py-0.5 text-[11px]"
+                        className="hidden sm:inline-block font-mono-code rounded px-1.5 py-0.5 text-[11px]"
                         style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--ink-muted)' }}
                       >
                         {idx + 1}

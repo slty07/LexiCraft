@@ -338,9 +338,12 @@ export function Part4Cloze({
                         disabled={state.clozeSubmitted}
                         value={typedVal}
                         onChange={(e) => onSetTyped(blankIndex, e.target.value)}
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        spellCheck={false}
                         placeholder={blank.firstLetterHint}
                         aria-label={`空位 ${blankIndex}（${blank.grammarHint}），提示 ${blank.firstLetterHint}`}
-                        className="h-8 w-36 rounded-md border px-2.5 font-editorial text-[16px] font-medium outline-none transition-colors focus:ring-1"
+                        className="h-8 w-32 sm:w-36 rounded-md border px-2.5 font-editorial text-[16px] font-medium outline-none transition-colors focus:ring-1"
                         style={{
                           borderColor: inputBorder,
                           backgroundColor: inputBg,

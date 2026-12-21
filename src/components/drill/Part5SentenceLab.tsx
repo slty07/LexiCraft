@@ -92,7 +92,7 @@ export function Part5SentenceLab({ set }: Part5SentenceLabProps) {
 
   return (
     <div
-      className="rounded-xl border p-6 space-y-4"
+      className="rounded-xl border p-4 sm:p-6 space-y-4"
       style={{
         backgroundColor: 'var(--bg-surface)',
         borderColor: 'var(--border-hairline)',
@@ -159,6 +159,8 @@ export function Part5SentenceLab({ set }: Part5SentenceLabProps) {
         rows={3}
         value={sentence}
         onChange={(e) => setSentence(e.target.value)}
+        autoCorrect="off"
+        spellCheck={false}
         placeholder={`试着用 ${chosenWords.join(' 和 ')} 写一句地道英文…`}
         className="w-full rounded-xl border p-3.5 font-editorial text-base leading-relaxed outline-none"
         style={{

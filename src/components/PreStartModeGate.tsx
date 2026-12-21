@@ -42,7 +42,7 @@ export function PreStartModeGate({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-x-0 top-[55px] bottom-0 z-20 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-x-0 top-[55px] bottom-0 z-20 flex items-start sm:items-center justify-center p-3.5 sm:p-6 overflow-y-auto safe-pb"
       style={{
         backgroundColor: 'color-mix(in srgb, var(--bg-paper) 72%, transparent)',
         backdropFilter: 'blur(10px)',
@@ -57,7 +57,7 @@ export function PreStartModeGate({
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 8, scale: 0.985 }}
         transition={{ duration: 0.22 }}
-        className="w-full max-w-xl rounded-2xl border p-6 sm:p-8 space-y-6 my-auto"
+        className="w-full max-w-xl rounded-2xl border p-4 sm:p-8 space-y-5 sm:space-y-6 my-auto"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: 'var(--border-strong)',

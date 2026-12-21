@@ -219,7 +219,7 @@ export function WordLookupProvider({
             onEscapeKeyDown={(e) => {
               e.stopPropagation();
             }}
-            className="z-50 w-[340px] max-w-[calc(100vw-2rem)] rounded-xl border p-4 outline-none"
+            className="z-50 w-[340px] max-w-[calc(100vw-2rem)] max-h-[75dvh] overflow-y-auto rounded-xl border p-4 outline-none"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-strong)',
@@ -311,7 +311,7 @@ export function WordLookupProvider({
                       <button
                         type="button"
                         onClick={() => handleSpeak(preferredAccent)}
-                        className="rounded-lg p-1.5 transition-colors hover:opacity-80 cursor-pointer"
+                        className="rounded-lg p-2 sm:p-1.5 transition-colors hover:opacity-80 cursor-pointer"
                         style={{
                           backgroundColor: 'var(--bg-subtle)',
                           color: 'var(--ink-primary)',
@@ -326,7 +326,7 @@ export function WordLookupProvider({
                     <button
                       type="button"
                       onClick={handleToggleSave}
-                      className="rounded-lg p-1.5 transition-colors hover:opacity-80 cursor-pointer"
+                      className="rounded-lg p-2 sm:p-1.5 transition-colors hover:opacity-80 cursor-pointer"
                       style={{
                         backgroundColor: isSaved ? 'var(--ink-primary)' : 'var(--bg-subtle)',
                         color: isSaved ? 'var(--ink-inverse)' : 'var(--ink-primary)',
@@ -344,7 +344,7 @@ export function WordLookupProvider({
                     <button
                       type="button"
                       onClick={closeWordLookup}
-                      className="rounded-lg p-1.5 transition-colors hover:opacity-80 cursor-pointer"
+                      className="rounded-lg p-2 sm:p-1.5 transition-colors hover:opacity-80 cursor-pointer"
                       style={{ color: 'var(--ink-muted)' }}
                       aria-label="关闭查词窗口"
                     >

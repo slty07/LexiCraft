@@ -72,7 +72,7 @@ export function WordbookDrawer({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[1px]" />
         <Dialog.Content
-          className="fixed top-0 right-0 z-40 flex h-full w-full max-w-md flex-col border-l outline-none"
+          className="fixed top-0 right-0 z-40 flex h-full w-full max-w-md flex-col border-l outline-none safe-pt safe-pb"
           style={{
             backgroundColor: 'var(--bg-paper)',
             borderColor: 'var(--border-hairline)',

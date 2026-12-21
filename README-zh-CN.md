@@ -42,8 +42,9 @@ npm run package:demo
 - **Windows**：解压整个文件夹后直接双击「双击启动-LexiCraft.bat」，脚本通过系统自带的 PowerShell 本地回环监听自动拉起浏览器，无需安装 Node.js 或 Python；
 - **macOS**：解压后双击 `start-demo.command`。
 
-### 方式二：通过 GitHub Pages 发布在线链接
+### 方式二：通过 GitHub Pages 发布在线链接与手机离线 PWA
 仓库已附带自动部署配置 [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml)。推送到 `main` 分支并在仓库的 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**，即可自动发布静态在线测试地址。
+- **Android / iOS 手机离线安装（PWA）**：用手机浏览器（Android Chrome / Edge 或 iOS Safari）打开一次在线链接，点击菜单中的「安装应用 / 添加到主屏幕」即可生成桌面图标并全屏离线使用（全部 6 套内置题组、本地字体与 2 万词离线英汉词典均会自动预缓存）。
 
 ## 本地数据与隐私控制
 - **零后端数据库**：作答记录、自定义题组与查词缓存保存在各自浏览器的 IndexedDB 中，生词本与界面偏好保存在 `localStorage` 中，多人测试完全隔离、互不干扰。

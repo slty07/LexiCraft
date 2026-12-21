@@ -304,7 +304,7 @@ export function ApiPromptModal({
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px]" />
         <Dialog.Content
-          className="fixed top-1/2 left-1/2 z-40 flex max-h-[86vh] w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border outline-none"
+          className="fixed top-1/2 left-1/2 z-40 flex max-h-[90dvh] w-[94vw] max-w-2xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border outline-none"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-strong)',
@@ -314,7 +314,7 @@ export function ApiPromptModal({
         >
           {/* Header */}
           <div
-            className="flex items-center justify-between border-b px-6 py-3.5"
+            className="flex items-center justify-between border-b px-4 sm:px-6 py-3.5"
             style={{ borderColor: 'var(--border-hairline)' }}
           >
             <div className="flex items-center gap-2">
@@ -341,7 +341,7 @@ export function ApiPromptModal({
             className="flex flex-1 flex-col min-h-0"
           >
             <Tabs.List
-              className="flex gap-1 overflow-x-auto border-b px-6 pt-1.5"
+              className="flex gap-1 overflow-x-auto border-b px-4 sm:px-6 pt-1.5"
               style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-paper)' }}
             >
               {[
@@ -731,8 +731,11 @@ export function ApiPromptModal({
                     type="text"
                     value={secret.baseUrl}
                     onChange={(e) => secret.updateConfig({ baseUrl: e.target.value })}
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
                     placeholder={protocolMeta.defaultBaseUrl}
-                    className="w-full rounded-lg border px-3 py-2 font-mono-code text-xs outline-none"
+                    className="w-full rounded-lg border px-3 py-2 font-mono-code text-base sm:text-xs outline-none"
                     style={{
                       borderColor: 'var(--border-hairline)',
                       backgroundColor: 'var(--bg-paper)',
@@ -750,8 +753,11 @@ export function ApiPromptModal({
                     type="text"
                     value={secret.model}
                     onChange={(e) => secret.updateConfig({ model: e.target.value })}
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
                     placeholder={protocolMeta.modelPlaceholder}
-                    className="w-full rounded-lg border px-3 py-2 font-mono-code text-xs outline-none"
+                    className="w-full rounded-lg border px-3 py-2 font-mono-code text-base sm:text-xs outline-none"
                     style={{
                       borderColor: 'var(--border-hairline)',
                       backgroundColor: 'var(--bg-paper)',
@@ -785,8 +791,11 @@ export function ApiPromptModal({
                     type={showKey ? 'text' : 'password'}
                     value={secret.apiKey}
                     onChange={(e) => secret.setApiKey(e.target.value)}
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
                     placeholder="仅保存在你的浏览器本地，绝不经过第三方服务器"
-                    className="flex-1 rounded-lg border px-3 py-2 font-mono-code text-xs outline-none"
+                    className="min-w-0 flex-1 rounded-lg border px-3 py-2 font-mono-code text-base sm:text-xs outline-none"
                     style={{
                       borderColor: 'var(--border-hairline)',
                       backgroundColor: 'var(--bg-paper)',

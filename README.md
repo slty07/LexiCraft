@@ -45,8 +45,9 @@ Builds the static app and packages `release/LexiCraft-Demo.zip` (excluded from G
 - **Windows**: Unzip and double-click `双击启动-LexiCraft.bat` (powered by built-in PowerShell user-mode `TcpListener` on `127.0.0.1` — no Node.js or Python installation required).
 - **macOS**: Unzip and double-click `start-demo.command` (uses built-in `python3`).
 
-### Option 2: GitHub Pages
+### Option 2: GitHub Pages & Mobile Offline PWA
 A GitHub Actions workflow is included at [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml). Push to `main` and enable **Settings → Pages → Build and deployment → GitHub Actions** to publish a static demo URL.
+- **Android / iOS Offline Install (PWA)**: Open the published URL once in Chrome/Edge (Android) or Safari (iOS) and choose **Install app / Add to Home Screen** — all 6 built-in sets, fonts, and the 20.7k offline EN-ZH dictionary are precached for full offline use.
 
 ## Local Data & Privacy
 - **Zero Backend Database**: All attempt logs, custom sets, and dictionary cache entries stay in each user's local browser IndexedDB; wordbook and UI preferences stay in `localStorage`. Each tester has a completely isolated local state.

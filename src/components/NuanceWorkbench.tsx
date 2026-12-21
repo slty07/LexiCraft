@@ -395,57 +395,73 @@ export function NuanceWorkbench({
   };
 
   return (
-    <motion.aside
-      initial={{ opacity: 0, x: 24 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: 24 }}
-      transition={{ duration: 0.2 }}
-      onMouseDown={onFocusRegion}
-      onFocusCapture={onFocusRegion}
-      aria-label="近义辨析交互工作台"
-      className={`fixed z-30 flex flex-col overflow-hidden border shadow-2xl
-        inset-x-0 bottom-0 max-h-[82vh] rounded-t-2xl border-t
-        lg:inset-y-0 lg:left-auto lg:right-0 lg:top-[55px] lg:max-h-none lg:w-[45vw] lg:max-w-[640px] lg:rounded-none lg:border-t-0 lg:border-l`}
-      style={{
-        backgroundColor: 'var(--bg-surface)',
-        borderColor: isFocusedRegion ? 'var(--ink-primary)' : 'var(--border-strong)',
-        color: 'var(--ink-primary)',
-        boxShadow: 'var(--shadow-popover)',
-      }}
-    >
-      {/* Workbench Header */}
+    <>
+      {/* Mobile-only backdrop scrim so tapping outside dismisses the bottom sheet cleanly */}
       <div
-        className="flex items-center justify-between gap-2 border-b px-5 py-3.5"
-        style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-paper)' }}
+        className="lg:hidden fixed inset-0 z-20 bg-black/25 backdrop-blur-[1px]"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <motion.aside
+        initial={{ opacity: 0, x: 24 }}
+        animate={{ opacity: 1, x: 0 }}
+        exit={{ opacity: 0, x: 24 }}
+        transition={{ duration: 0.2 }}
+        onMouseDown={onFocusRegion}
+        onFocusCapture={onFocusRegion}
+        aria-label="近义辨析交互工作台"
+        className={`fixed z-30 flex flex-col overflow-hidden border shadow-2xl
+          inset-x-0 bottom-0 max-h-[85dvh] rounded-t-2xl border-t
+          lg:inset-y-0 lg:left-auto lg:right-0 lg:top-[55px] lg:max-h-none lg:w-[45vw] lg:max-w-[640px] lg:rounded-none lg:border-t-0 lg:border-l`}
+        style={{
+          backgroundColor: 'var(--bg-surface)',
+          borderColor: isFocusedRegion ? 'var(--ink-primary)' : 'var(--border-strong)',
+          color: 'var(--ink-primary)',
+          boxShadow: 'var(--shadow-popover)',
+        }}
       >
-        <div className="min-w-0 flex items-center gap-2">
-          <Sparkles className="h-4 w-4 shrink-0" style={{ color: 'var(--cue-text)' }} />
-          <h3 className="font-editorial text-lg font-semibold truncate">
-            近义辨析 · {item.anchorWord}
-          </h3>
-          {isFocusedRegion && (
-            <span
-              className="font-mono-code shrink-0 rounded px-1.5 py-0.5 text-[10px]"
-              style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--ink-muted)' }}
-            >
-              1–4
-            </span>
-          )}
+        {/* Mobile grab-handle indicator */}
+        <div className="lg:hidden flex justify-center pt-2 pb-0.5" style={{ backgroundColor: 'var(--bg-paper)' }}>
+          <span
+            className="h-1 w-10 rounded-full"
+            style={{ backgroundColor: 'var(--border-strong)' }}
+            aria-hidden="true"
+          />
         </div>
 
-        <button
-          type="button"
-          onClick={onClose}
-          className="rounded-lg p-1.5 hover:opacity-75 cursor-pointer"
-          style={{ color: 'var(--ink-muted)' }}
-          aria-label="关闭近义辨析工作台"
+        {/* Workbench Header */}
+        <div
+          className="flex items-center justify-between gap-2 border-b px-4 sm:px-5 py-3 sm:py-3.5"
+          style={{ borderColor: 'var(--border-hairline)', backgroundColor: 'var(--bg-paper)' }}
         >
-          <X className="h-4 w-4" />
-        </button>
-      </div>
+          <div className="min-w-0 flex items-center gap-2">
+            <Sparkles className="h-4 w-4 shrink-0" style={{ color: 'var(--cue-text)' }} />
+            <h3 className="font-editorial text-lg font-semibold truncate">
+              近义辨析 · {item.anchorWord}
+            </h3>
+            {isFocusedRegion && (
+              <span
+                className="hidden sm:inline-block font-mono-code shrink-0 rounded px-1.5 py-0.5 text-[10px]"
+                style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--ink-muted)' }}
+              >
+                1–4
+              </span>
+            )}
+          </div>
 
-      {/* Scrollable Body */}
-      <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-lg p-2 sm:p-1.5 hover:opacity-75 cursor-pointer"
+            style={{ color: 'var(--ink-muted)' }}
+            aria-label="关闭近义辨析工作台"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* Scrollable Body */}
+        <div className="flex-1 overflow-y-auto px-4 sm:px-5 py-4 space-y-5 safe-pb">
         {/* 1. 2D Discrete Spectrum Plot (desktop/tablet >=640px) */}
         <NuanceSpectrumPlot
           words={orderedWords}
@@ -736,6 +752,7 @@ export function NuanceWorkbench({
           )}
         </div>
       </div>
-    </motion.aside>
+      </motion.aside>
+    </>
   );
 }
