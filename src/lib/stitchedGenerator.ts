@@ -43,14 +43,18 @@ type Stage2Data = z.infer<typeof Stage2Schema>;
 type Stage3Data = z.infer<typeof Stage3Schema>;
 
 function extractAndRepairJson(raw: string): unknown {
-  const trimmed = raw.trim();
-  const fenced = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
-  let candidate = fenced ? fenced[1].trim() : trimmed;
+  // Strip <think>...</think> reasoning blocks emitted by hybrid/thinking models before scanning for JSON braces
+  const withoutThink = raw
+    .replace(/<think>[\s\S]*?<\/think>/gi, '')
+    .replace(/<think>[\s\S]*$/gi, '')
+    .trim();
+  const fenced = withoutThink.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+  let candidate = fenced ? fenced[1].trim() : withoutThink;
   if (!fenced) {
-    const first = trimmed.indexOf('{');
-    const last = trimmed.lastIndexOf('}');
+    const first = withoutThink.indexOf('{');
+    const last = withoutThink.lastIndexOf('}');
     if (first !== -1 && last > first) {
-      candidate = trimmed.slice(first, last + 1);
+      candidate = withoutThink.slice(first, last + 1);
     }
   }
   return JSON.parse(jsonrepair(candidate));
@@ -154,7 +158,10 @@ async function runStageWithOneRepair<T>(params: {
   fetchImpl?: typeof fetch;
   validate: (rawText: string) => { ok: true; data: T } | { ok: false; errors: string[] };
   onRepairing?: (errorCount: number) => void;
-}): Promise<{ ok: true; data: T; repaired: boolean } | { ok: false; error: string; details: string[] }> {
+}): Promise<
+  | { ok: true; data: T; repaired: boolean }
+  | { ok: false; error: string; details: string[]; rawText?: string }
+> {
   let firstRaw = '';
   try {
     firstRaw = await callLlmChat({
@@ -219,6 +226,7 @@ async function runStageWithOneRepair<T>(params: {
     ok: false,
     error: `${params.stageName} 连续两次未通过校验`,
     details: secondCheck.errors,
+    rawText: secondRaw || firstRaw,
   };
 }
 
@@ -421,6 +429,12 @@ export async function generateStandardSetStitched(params: {
 }): Promise<GenerateSetResult> {
   const { config, promptOptions, signal, onProgress, fetchImpl } = params;
   let anyRepaired = false;
+  // Never choke max_tokens below 8192 (or 16384 for reasoning/hybrid-thinking models):
+  // non-thinking models stop at EOS immediately, while models with hidden/inline reasoning need headroom.
+  const stageMaxTokens = Math.max(
+    config.maxOutputTokens || 8192,
+    config.isReasoningModel ? 16384 : 8192,
+  );
 
   // --- STAGE 1: Blueprint + 5 Targets + Part 1 ---
   onProgress?.({
@@ -433,7 +447,7 @@ export async function generateStandardSetStitched(params: {
     config,
     systemPrompt: s1Prompts.system,
     userPrompt: s1Prompts.user,
-    maxTokens: 2400,
+    maxTokens: stageMaxTokens,
     signal,
     fetchImpl,
     onRepairing: (cnt) =>
@@ -475,7 +489,7 @@ export async function generateStandardSetStitched(params: {
   });
 
   if (!s1Res.ok) {
-    return { ok: false, error: s1Res.error, details: s1Res.details };
+    return { ok: false, error: s1Res.error, details: s1Res.details, rawText: s1Res.rawText };
   }
   if (s1Res.repaired) anyRepaired = true;
 
@@ -526,7 +540,7 @@ export async function generateStandardSetStitched(params: {
       config,
       systemPrompt: s2Prompts.system,
       userPrompt: s2Prompts.user,
-      maxTokens: 3600,
+      maxTokens: stageMaxTokens,
       signal,
       fetchImpl,
       onRepairing: (cnt) =>
@@ -569,7 +583,7 @@ export async function generateStandardSetStitched(params: {
       config,
       systemPrompt: s3Prompts.system,
       userPrompt: s3Prompts.user,
-      maxTokens: 3200,
+      maxTokens: stageMaxTokens,
       signal,
       fetchImpl,
       onRepairing: (cnt) =>
@@ -610,10 +624,10 @@ export async function generateStandardSetStitched(params: {
   ]);
 
   if (!s2Res.ok) {
-    return { ok: false, error: s2Res.error, details: s2Res.details };
+    return { ok: false, error: s2Res.error, details: s2Res.details, rawText: s2Res.rawText };
   }
   if (!s3Res.ok) {
-    return { ok: false, error: s3Res.error, details: s3Res.details };
+    return { ok: false, error: s3Res.error, details: s3Res.details, rawText: s3Res.rawText };
   }
   if (s2Res.repaired || s3Res.repaired) anyRepaired = true;
 
@@ -658,7 +672,7 @@ export async function generateStandardSetStitched(params: {
     config,
     systemPrompt: s4Prompts.system,
     userPrompt: s4Prompts.user,
-    maxTokens: 2200,
+    maxTokens: stageMaxTokens,
     signal,
     fetchImpl,
     onRepairing: (cnt) =>

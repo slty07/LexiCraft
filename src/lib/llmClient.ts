@@ -292,13 +292,19 @@ export async function callLlmChat(options: LlmCallOptions): Promise<string> {
       const candidates = data.candidates as
         | { content?: { parts?: { text?: string }[] }; finishReason?: string }[]
         | undefined;
+      const finishReason = candidates?.[0]?.finishReason;
       const text = candidates?.[0]?.content?.parts
         ?.map((p) => p.text ?? '')
         .join('')
         .trim();
       if (!text) {
         throw new Error(
-          `Gemini 未返回有效文本（finishReason: ${candidates?.[0]?.finishReason ?? 'unknown'}）`,
+          `Gemini 未返回有效文本（finishReason: ${finishReason ?? 'unknown'}）`,
+        );
+      }
+      if (expectJson && finishReason === 'MAX_TOKENS') {
+        throw new Error(
+          `Gemini 输出达到最大 Token 上限（${maxTokens}）被截断，请在「接口」中调大最大输出 Token（思考模型建议 ≥ 16384）。`,
         );
       }
       return text;
@@ -306,6 +312,7 @@ export async function callLlmChat(options: LlmCallOptions): Promise<string> {
 
     if (protocol === 'anthropic_native') {
       const blocks = data.content as { type?: string; text?: string }[] | undefined;
+      const stopReason = data.stop_reason as string | undefined;
       const text = blocks
         ?.filter((b) => b.type === 'text')
         .map((b) => b.text ?? '')
@@ -313,6 +320,11 @@ export async function callLlmChat(options: LlmCallOptions): Promise<string> {
         .trim();
       if (!text) {
         throw new Error('Anthropic 未返回有效文本内容');
+      }
+      if (expectJson && stopReason === 'max_tokens') {
+        throw new Error(
+          `Anthropic 输出达到最大 Token 上限（${maxTokens}）被截断，请在「接口」中调大最大输出 Token。`,
+        );
       }
       return text;
     }
@@ -328,10 +340,16 @@ export async function callLlmChat(options: LlmCallOptions): Promise<string> {
     const choices = data.choices as
       | { message?: { content?: string }; finish_reason?: string }[]
       | undefined;
+    const finishReason = choices?.[0]?.finish_reason;
     const content = choices?.[0]?.message?.content?.trim();
     if (!content) {
       throw new Error(
-        `模型未返回有效文本（finish_reason: ${choices?.[0]?.finish_reason ?? 'unknown'}）`,
+        `模型未返回有效文本（finish_reason: ${finishReason ?? 'unknown'}）`,
+      );
+    }
+    if (expectJson && finishReason === 'length') {
+      throw new Error(
+        `模型输出达到最大 Token 上限（${maxTokens}）被截断，请在「接口」中调大最大输出 Token（含思考过程的模型建议 ≥ 16384）。`,
       );
     }
     return content;

@@ -26,7 +26,10 @@ export type ValidationResult<T = VocabSetV2> =
     };
 
 function stripCodeFences(raw: string): string {
-  const trimmed = raw.trim();
+  const trimmed = raw
+    .replace(/<think>[\s\S]*?<\/think>/gi, '')
+    .replace(/<think>[\s\S]*$/gi, '')
+    .trim();
   const fenced = trimmed.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
   if (fenced) return fenced[1].trim();
   const firstBrace = trimmed.indexOf('{');

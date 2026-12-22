@@ -297,8 +297,48 @@ describe('multi-provider BYOK llmClient & repair pipeline', () => {
     // 1 (Stage 1) + 1 (Stage 2) + 1 (Stage 3) + 2 (Stage 4 initial + isolated repair) = 5 calls total
     expect(mockFetch).toHaveBeenCalledTimes(5);
     expect(stage4Attempts).toBe(2);
+    // Ensure stitched stages do not choke max_tokens below 8192
+    const stage1Body = JSON.parse((mockFetch.mock.calls[0][1] as RequestInit).body as string);
+    expect(stage1Body.max_tokens).toBeGreaterThanOrEqual(8192);
     expect(messages.some((m) => m.includes('1/4'))).toBe(true);
     expect(messages.some((m) => m.includes('2/4'))).toBe(true);
     expect(messages.some((m) => m.includes('3/4'))).toBe(true);
+  });
+
+  it('throws an explicit truncation error when finish_reason is length on JSON calls', async () => {
+    const mockTruncated = vi.fn().mockResolvedValue(
+      new Response(
+        JSON.stringify({
+          choices: [
+            {
+              message: { content: '{"meta":{"band":"band3","topic":"Tech"' },
+              finish_reason: 'length',
+            },
+          ],
+        }),
+        { status: 200 },
+      ),
+    );
+    const cfg: LlmConfigSnapshot = {
+      providerId: 'deepseek',
+      baseUrl: 'https://api.deepseek.com/v1',
+      model: 'deepseek-flash',
+      apiKey: 'sk-test',
+      isReasoningModel: false,
+      maxOutputTokens: 8192,
+      timeoutSeconds: 60,
+      useLocalProxy: false,
+      jsonMode: 'json_object',
+    };
+
+    await expect(
+      callLlmChat({
+        config: cfg,
+        systemPrompt: 'sys',
+        userPrompt: 'usr',
+        expectJson: true,
+        fetchImpl: mockTruncated,
+      }),
+    ).rejects.toThrow(/截断/);
   });
 });
