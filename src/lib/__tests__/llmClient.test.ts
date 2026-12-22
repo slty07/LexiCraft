@@ -258,11 +258,27 @@ describe('multi-provider BYOK llmClient & repair pipeline', () => {
           { status: 200 },
         );
       }
-      // Stage 4 (Cloze): fail first time, succeed on isolated Stage 4 repair
+      // Stage 4 (Cloze): fail first time, succeed on isolated Stage 4 repair (with out-of-order markers {{3}}..{{1}} to test auto-renumbering)
       stage4Attempts++;
+      if (stage4Attempts === 1) {
+        return new Response(
+          JSON.stringify({ choices: [{ message: { content: brokenStage4Json } }] }),
+          { status: 200 },
+        );
+      }
+      const scrambled = JSON.parse(fixedStage4Json);
+      // Swap {{1}} and {{3}} in passage + blanks to verify deterministic reading-order renumbering
+      scrambled.part4_cloze.passageWithMarkers = scrambled.part4_cloze.passageWithMarkers
+        .replace('{{1}}', '__TMP1__')
+        .replace('{{3}}', '{{1}}')
+        .replace('__TMP1__', '{{3}}');
+      for (const b of scrambled.part4_cloze.blanks) {
+        if (b.index === 1) b.index = 3;
+        else if (b.index === 3) b.index = 1;
+      }
       return new Response(
         JSON.stringify({
-          choices: [{ message: { content: stage4Attempts === 1 ? brokenStage4Json : fixedStage4Json } }],
+          choices: [{ message: { content: JSON.stringify(scrambled) } }],
         }),
         { status: 200 },
       );
@@ -293,6 +309,12 @@ describe('multi-provider BYOK llmClient & repair pipeline', () => {
       expect(res.repaired).toBe(true);
       expect(res.data.schemaVersion).toBe(2);
       expect(res.data.kind).toBe('standard');
+      if (res.data.kind === 'standard') {
+        const markerOrder = Array.from(
+          res.data.part4_cloze.passageWithMarkers.matchAll(/\{\{(\d+)\}\}/g),
+        ).map((m) => Number(m[1]));
+        expect(markerOrder).toEqual([1, 2, 3, 4, 5]);
+      }
     }
     // 1 (Stage 1) + 1 (Stage 2) + 1 (Stage 3) + 2 (Stage 4 initial + isolated repair) = 5 calls total
     expect(mockFetch).toHaveBeenCalledTimes(5);

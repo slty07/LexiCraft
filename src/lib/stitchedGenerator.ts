@@ -92,6 +92,54 @@ function ensureVerbatimCuePhrases(
   return cuePhrases.length > 0 ? cuePhrases : ['context'];
 }
 
+function normalizeClozeReadingOrder(rawCloze: unknown): unknown {
+  if (!rawCloze || typeof rawCloze !== 'object') return rawCloze;
+  const cloze = { ...(rawCloze as Record<string, unknown>) };
+  if (typeof cloze.passageWithMarkers !== 'string' || !Array.isArray(cloze.blanks)) {
+    return rawCloze;
+  }
+
+  // Collect marker indices in exact left-to-right reading order
+  const order: number[] = [];
+  const seen = new Set<number>();
+  for (const m of cloze.passageWithMarkers.matchAll(/\{\{(\d+)\}\}/g)) {
+    const n = Number(m[1]);
+    if (n >= 1 && n <= 5 && !seen.has(n)) {
+      seen.add(n);
+      order.push(n);
+    }
+  }
+  if (order.length !== 5) return rawCloze;
+  const alreadySequential = order.every((n, i) => n === i + 1);
+  if (alreadySequential) return rawCloze;
+
+  const oldToNew = new Map<number, number>();
+  order.forEach((oldIdx, i) => oldToNew.set(oldIdx, i + 1));
+
+  cloze.passageWithMarkers = cloze.passageWithMarkers.replace(
+    /\{\{(\d+)\}\}/g,
+    (full, digits) => {
+      const mapped = oldToNew.get(Number(digits));
+      return mapped ? `{{${mapped}}}` : full;
+    },
+  );
+  cloze.blanks = cloze.blanks
+    .map((b) => {
+      if (!b || typeof b !== 'object') return b;
+      const rec = { ...(b as Record<string, unknown>) };
+      const mapped = oldToNew.get(Number(rec.index));
+      if (mapped) rec.index = mapped;
+      return rec;
+    })
+    .sort((a, b) => {
+      const ai = Number((a as Record<string, unknown>)?.index ?? 0);
+      const bi = Number((b as Record<string, unknown>)?.index ?? 0);
+      return ai - bi;
+    });
+
+  return cloze;
+}
+
 function normalizeRawContrastClusters(
   rawClusters: unknown,
   expectedKind: 'nuance' | 'collocation',
@@ -307,14 +355,16 @@ function buildContrastStagePrompts(params: {
   } clusters.
 Return PURE JSON only: { "${arrayKey}": [ ... ${clusterCount} clusters ... ] }.
 STRICT RULES:
-1. Each cluster has kind="${params.kind}", anchorWord matching the assigned target word, a 4-word "pool" (1 word with isTarget=true matching anchorWord, plus 3 distinct non-target peer words from the same semantic field), and EXACTLY ${slotsPerCluster} sentence "slots".
-2. NEVER put ANY of the other 4 set target words (or their cognates) inside a cluster's pool!
-3. Every slot has:
+1. Each cluster has kind="${params.kind}", anchorWord matching the assigned target word, a 4-word "pool" (1 word with isTarget=true matching anchorWord, plus 3 distinct non-target peer words of the SAME part of speech), and EXACTLY ${slotsPerCluster} sentence "slots".
+2. NO EASY ANTONYMS: All 4 pool words MUST be genuine near-synonyms or closely related shades of meaning (differing in connotation, intensity, register, scope, or typical collocation). NEVER pad the pool with obvious antonyms (e.g. do NOT pair "hobble" with "accelerate/liberate" or "parochial" with "cosmopolitan").
+3. NEVER put ANY of the other 4 set target words (or their cognates) inside a cluster's pool!
+4. GRAMMAR FIT WITH BASE FORM: Because users click base-lemma word cards, write every sentenceWithBlank so the base lemma fits grammatically verbatim (for verbs, frame blanks after "to ______", "can ______", "would ______", or a plural present subject—never require an unshown -ed/-s inflection).
+5. Every slot has:
    - sentenceWithBlank containing EXACTLY ONE "______"
    - cuePhrases: array of 1-2 EXACT substrings copied verbatim from sentenceWithBlank
-   - correctWordId: distinct across slots in the same cluster; the anchorWord MUST be correctWordId in EXACTLY 1 slot (and a non-target pool word answers the remaining slot(s)).
+   - correctWordId: distinct across slots in the same cluster; the anchorWord MUST be correctWordId in EXACTLY 1 slot (and a non-target near-synonym answers the remaining slot(s)).
    - verdicts: EXACTLY 4 items covering all 4 pool wordIds, with EXACTLY ONE verdict="exact" (matching correctWordId) and 3 "awkward" or "contradicts" with crisp Simplified Chinese explanations.
-4. connotationLevel is "-2"|" -1"|"0"|"1"|"2"; formalityLevel is "1"|"2"|"3"|"4"|"5".`;
+6. connotationLevel is "-2"|"-1"|"0"|"1"|"2"; formalityLevel is "1"|"2"|"3"|"4"|"5".`;
 
   const anchorLines = params.anchors.map(
     (a, i) => `${i + 1}. anchorWord="${a.word}" (${a.pos}, ${a.zhGloss}; ${a.enGloss})`,
@@ -373,14 +423,14 @@ function buildStage4ClozePrompts(params: {
   const system = `You are an editorial English writer designing Part 4 (4+1 Discourse Cloze).
 Return PURE JSON only: { "part4_cloze": { "title", "passageWithMarkers", "wordBank", "blanks" } }.
 STRICT 4+1 RULES:
-1. Write ONE cohesive 110-140 word editorial paragraph containing markers {{1}}, {{2}}, {{3}}, {{4}}, {{5}} (each EXACTLY once).
+1. Write ONE cohesive 110-140 word editorial paragraph containing markers {{1}}, {{2}}, {{3}}, {{4}}, {{5}} in strict left-to-right reading order (1 -> 2 -> 3 -> 4 -> 5, each EXACTLY once).
 2. wordBank has EXACTLY 7 items:
    - 4 items with role="target_answer" (isDistractor=false, whyNotFit=""): the 4 assigned active target words
-   - 1 item with role="pool_answer" (isDistractor=false, whyNotFit=""): the assigned carryover word from Part 2/3
+   - 1 item with role="pool_answer" (isDistractor=false, whyNotFit=""): the assigned carryover word from Part 2/3 (use it naturally in a collocation where it genuinely belongs)
    - 1 item with role="rejected_target" (isDistractor=true, non-empty Chinese whyNotFit): the assigned 5th target word that has NO valid slot in the passage
-   - 1 item with role="distractor" (isDistractor=true, non-empty Chinese whyNotFit): 1 fresh distractor that is NOT a cognate of any of the 5 blank answers
-3. blanks has EXACTLY 5 items (index 1..5), mapping 1-to-1 to the 5 non-distractor wordBank items.
-4. Include at least 1 inflected blank (e.g. -ed / -ing / -s) where answer differs from baseLemma and acceptedForms includes answer.`;
+   - 1 item with role="distractor" (isDistractor=true, non-empty Chinese whyNotFit): 1 plausible non-cognate distractor sharing the SAME part of speech as at least one blank (so it cannot be eliminated by POS alone), yet failing by connotation/collocation
+3. blanks has EXACTLY 5 items (index 1..5 in reading order), mapping 1-to-1 to the 5 non-distractor wordBank items.
+4. Include at least 1 inflected blank (e.g. -ed / -ing / -s) where answer differs from baseLemma. List ONLY grammatically valid forms for that specific blank in acceptedForms (e.g. ["extols"] or ["galvanized", "galvanised"], NOT ungrammatical tenses).`;
 
   const user = [
     `Topic: ${params.topic} — "${params.title}" (Band: ${params.band})`,
@@ -682,7 +732,10 @@ export async function generateStandardSetStitched(params: {
       }),
     validate: (rawText) => {
       try {
-        const parsed = extractAndRepairJson(rawText);
+        const parsed = extractAndRepairJson(rawText) as Record<string, unknown>;
+        if (parsed && typeof parsed === 'object' && 'part4_cloze' in parsed) {
+          parsed.part4_cloze = normalizeClozeReadingOrder(parsed.part4_cloze);
+        }
         const zRes = Stage4Schema.safeParse(parsed);
         if (!zRes.success) {
           return { ok: false, errors: formatZodIssues(zRes.error.issues) };

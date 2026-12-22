@@ -524,11 +524,13 @@ export async function judgeWordRelationsWithLlm(
     systemPrompt: system,
     userPrompt: user,
     expectJson: true,
-    maxTokensOverride: 1024,
+    maxTokensOverride: config.isReasoningModel
+      ? Math.max(4096, config.maxOutputTokens || 8192)
+      : 1024,
     fetchImpl,
   });
 
-  const repaired = jsonrepair(raw.replace(/^```(?:json)?|```$/gim, '').trim());
+  const repaired = jsonrepair(stripThinkAndFences(raw));
   const parsed = JSON.parse(repaired) as {
     pairs?: {
       a?: string;
@@ -589,8 +591,24 @@ function formatIpaStrict(raw: unknown): string {
   return clean ? `/${clean}/` : '';
 }
 
+function stripThinkAndFences(raw: string): string {
+  const withoutThink = raw
+    .replace(/<think>[\s\S]*?<\/think>/gi, '')
+    .replace(/<think>[\s\S]*$/gi, '')
+    .trim();
+  const fenced = withoutThink.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+  if (fenced) return fenced[1].trim();
+  const first = withoutThink.indexOf('{');
+  const last = withoutThink.lastIndexOf('}');
+  if (first !== -1 && last > first) {
+    return withoutThink.slice(first, last + 1);
+  }
+  return withoutThink;
+}
+
 /**
- * On-demand structured standard word card generation (~500 tokens total),
+ * On-demand structured standard word card generation (~500 tokens total for non-thinking models;
+ * scales headroom automatically when thinking/reasoning mode is enabled),
  * validated & normalized for permanent IndexedDB caching and Wordbook saving.
  */
 export async function generateStructuredWordCardWithLlm(
@@ -605,11 +623,13 @@ export async function generateStructuredWordCardWithLlm(
     systemPrompt: system,
     userPrompt: user,
     expectJson: true,
-    maxTokensOverride: 700,
+    maxTokensOverride: config.isReasoningModel
+      ? Math.max(4096, config.maxOutputTokens || 8192)
+      : 1200,
     fetchImpl,
   });
 
-  const cleaned = raw.replace(/^```(?:json)?|```$/gim, '').trim();
+  const cleaned = stripThinkAndFences(raw);
   const repaired = jsonrepair(cleaned);
   const parsed = JSON.parse(repaired) as Record<string, unknown>;
 
