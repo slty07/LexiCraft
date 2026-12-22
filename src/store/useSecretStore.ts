@@ -50,6 +50,48 @@ export const LLM_PROTOCOL_META: Record<
 
 export type JsonModePreference = 'auto' | 'json_object' | 'prompt_only';
 
+export type ThinkingLevel = 'off' | 'low' | 'medium' | 'high';
+
+export const THINKING_LEVEL_META: Record<
+  ThinkingLevel,
+  {
+    label: string;
+    maxTokens: number;
+    timeoutSeconds: number;
+    geminiBudget: number;
+    hint: string;
+  }
+> = {
+  off: {
+    label: '关闭',
+    maxTokens: 8192,
+    timeoutSeconds: 120,
+    geminiBudget: 0,
+    hint: '普通 / 快速模型 · 8k Token',
+  },
+  low: {
+    label: '低',
+    maxTokens: 12288,
+    timeoutSeconds: 150,
+    geminiBudget: 2048,
+    hint: '轻度思考 · 预留 12k Token / 150s',
+  },
+  medium: {
+    label: '中',
+    maxTokens: 16384,
+    timeoutSeconds: 180,
+    geminiBudget: 8192,
+    hint: '标准思考 · 预留 16k Token / 180s',
+  },
+  high: {
+    label: '高',
+    maxTokens: 24576,
+    timeoutSeconds: 240,
+    geminiBudget: 16384,
+    hint: '深度思考 · 预留 24k Token / 240s',
+  },
+};
+
 export interface LlmProviderPreset {
   id: LlmProviderId;
   name: string;
@@ -191,6 +233,7 @@ export interface LlmConfigSnapshot {
   model: string;
   apiKey: string;
   isReasoningModel: boolean;
+  thinkingLevel?: ThinkingLevel;
   maxOutputTokens: number;
   timeoutSeconds: number;
   useLocalProxy: boolean;
@@ -241,6 +284,7 @@ interface SecretStoreState {
   baseUrl: string;
   model: string;
   isReasoningModel: boolean;
+  thinkingLevel: ThinkingLevel;
   maxOutputTokens: number;
   timeoutSeconds: number;
   useLocalProxy: boolean;
@@ -255,6 +299,7 @@ interface SecretStoreState {
   customUserPromptExtra: string;
 
   setProtocol: (protocol: LlmProtocol) => void;
+  setThinkingLevel: (level: ThinkingLevel) => void;
   applyProviderPreset: (providerId: LlmProviderId) => void;
   updateConfig: (patch: Partial<Omit<LlmConfigSnapshot, 'apiKey'>>) => void;
   setApiKey: (key: string) => void;
@@ -276,6 +321,7 @@ export const useSecretStore = create<SecretStoreState>()(
       baseUrl: LLM_PROVIDER_PRESETS.gemini.defaultBaseUrl,
       model: LLM_PROVIDER_PRESETS.gemini.defaultModel,
       isReasoningModel: LLM_PROVIDER_PRESETS.gemini.defaultIsReasoning,
+      thinkingLevel: LLM_PROVIDER_PRESETS.gemini.defaultIsReasoning ? 'medium' : 'off',
       maxOutputTokens: LLM_PROVIDER_PRESETS.gemini.defaultMaxTokens,
       timeoutSeconds: LLM_PROVIDER_PRESETS.gemini.defaultTimeoutSeconds,
       useLocalProxy: false,
@@ -306,6 +352,16 @@ export const useSecretStore = create<SecretStoreState>()(
         });
       },
 
+      setThinkingLevel: (level) => {
+        const meta = THINKING_LEVEL_META[level];
+        set({
+          thinkingLevel: level,
+          isReasoningModel: level !== 'off',
+          maxOutputTokens: meta.maxTokens,
+          timeoutSeconds: meta.timeoutSeconds,
+        });
+      },
+
       applyProviderPreset: (providerId) => {
         const preset = LLM_PROVIDER_PRESETS[providerId];
         set({
@@ -314,6 +370,7 @@ export const useSecretStore = create<SecretStoreState>()(
           baseUrl: preset.defaultBaseUrl,
           model: preset.defaultModel,
           isReasoningModel: preset.defaultIsReasoning,
+          thinkingLevel: preset.defaultIsReasoning ? 'medium' : 'off',
           maxOutputTokens: preset.defaultMaxTokens,
           timeoutSeconds: preset.defaultTimeoutSeconds,
           jsonMode: preset.defaultJsonMode,
@@ -351,6 +408,7 @@ export const useSecretStore = create<SecretStoreState>()(
           model: s.model.trim(),
           apiKey: s.apiKey.trim(),
           isReasoningModel: s.isReasoningModel,
+          thinkingLevel: s.thinkingLevel ?? (s.isReasoningModel ? 'medium' : 'off'),
           maxOutputTokens: s.maxOutputTokens,
           timeoutSeconds: s.timeoutSeconds,
           useLocalProxy: s.useLocalProxy,
@@ -360,13 +418,14 @@ export const useSecretStore = create<SecretStoreState>()(
     }),
     {
       name: 'lexicraft-llm-prefs-v1',
-      version: 2,
+      version: 3,
       migrate: (persistedState: unknown) => {
         const st = (persistedState ?? {}) as Partial<SecretStoreState>;
         const pid = st.providerId ?? 'gemini';
         return {
           ...st,
           protocol: st.protocol ?? LLM_PROVIDER_PRESETS[pid]?.protocol ?? 'openai_compat',
+          thinkingLevel: st.thinkingLevel ?? (st.isReasoningModel ? 'medium' : 'off'),
         };
       },
       // Explicitly EXCLUDE apiKey from Zustand's localStorage persistence!
@@ -376,6 +435,7 @@ export const useSecretStore = create<SecretStoreState>()(
         baseUrl: s.baseUrl,
         model: s.model,
         isReasoningModel: s.isReasoningModel,
+        thinkingLevel: s.thinkingLevel,
         maxOutputTokens: s.maxOutputTokens,
         timeoutSeconds: s.timeoutSeconds,
         useLocalProxy: s.useLocalProxy,

@@ -26,9 +26,11 @@ import {
 import { BAND_DISPLAY_META, type DifficultyBand } from '@/schemas/vocabSet';
 import {
   LLM_PROTOCOL_META,
+  THINKING_LEVEL_META,
   useSecretStore,
   type JsonModePreference,
   type LlmProtocol,
+  type ThinkingLevel,
 } from '@/store/useSecretStore';
 import { useAppStore } from '@/store/useAppStore';
 import {
@@ -863,6 +865,38 @@ export function ApiPromptModal({
                 </label>
               </div>
 
+              {/* Thinking / Reasoning Level (Non-Advanced) */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <label className="text-xs font-medium" style={{ color: 'var(--ink-secondary)' }}>
+                    思考等级
+                  </label>
+                  <span className="text-[11px]" style={{ color: 'var(--ink-muted)' }}>
+                    {THINKING_LEVEL_META[secret.thinkingLevel ?? 'off'].hint}
+                  </span>
+                </div>
+                <div className="grid grid-cols-4 gap-1.5">
+                  {(['off', 'low', 'medium', 'high'] as ThinkingLevel[]).map((lvl) => {
+                    const active = (secret.thinkingLevel ?? 'off') === lvl;
+                    return (
+                      <button
+                        key={lvl}
+                        type="button"
+                        onClick={() => secret.setThinkingLevel(lvl)}
+                        className="rounded-lg border px-2.5 py-2 text-xs font-medium transition-colors cursor-pointer"
+                        style={{
+                          borderColor: active ? 'var(--ink-primary)' : 'var(--border-hairline)',
+                          backgroundColor: active ? 'var(--ink-primary)' : 'var(--bg-paper)',
+                          color: active ? 'var(--ink-inverse)' : 'var(--ink-secondary)',
+                        }}
+                      >
+                        {THINKING_LEVEL_META[lvl].label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Test Connection + Collapsed Advanced Toggle */}
               <div
                 className="flex items-center justify-between gap-3 border-t pt-4"
@@ -970,15 +1004,6 @@ export function ApiPromptModal({
                   </div>
 
                   <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-xs">
-                    <label className="inline-flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={secret.isReasoningModel}
-                        onChange={(e) => secret.updateConfig({ isReasoningModel: e.target.checked })}
-                      />
-                      <span>推理模型模式</span>
-                    </label>
-
                     <label className="inline-flex items-center gap-2 cursor-pointer">
                       <input
                         type="checkbox"

@@ -2,6 +2,7 @@ import { jsonrepair } from 'jsonrepair';
 import type { AnyVocabSetV2, ConnotationLevel } from '@/schemas/vocabSet';
 import {
   LLM_PROVIDER_PRESETS,
+  THINKING_LEVEL_META,
   type LlmConfigSnapshot,
 } from '@/store/useSecretStore';
 import { parseAndValidateAnyVocabSet } from '@/lib/validator';
@@ -211,6 +212,13 @@ export async function callLlmChat(options: LlmCallOptions): Promise<string> {
         generationConfig: {
           maxOutputTokens: maxTokens,
           temperature: expectJson ? 0.45 : 0.6,
+          ...(config.thinkingLevel && config.thinkingLevel !== 'off'
+            ? {
+                thinkingConfig: {
+                  thinkingBudget: THINKING_LEVEL_META[config.thinkingLevel].geminiBudget,
+                },
+              }
+            : {}),
           ...(expectJson && config.jsonMode !== 'prompt_only'
             ? { responseMimeType: 'application/json' }
             : {}),
@@ -267,7 +275,12 @@ export async function callLlmChat(options: LlmCallOptions): Promise<string> {
           { role: 'user', content: userPrompt },
         ],
         ...(looksLikeOpenAiReasoning
-          ? { max_completion_tokens: maxTokens }
+          ? {
+              max_completion_tokens: maxTokens,
+              ...(config.thinkingLevel && config.thinkingLevel !== 'off'
+                ? { reasoning_effort: config.thinkingLevel }
+                : {}),
+            }
           : { max_tokens: maxTokens, temperature: expectJson ? 0.45 : 0.6 }),
         ...(expectJson && config.jsonMode !== 'prompt_only'
           ? { response_format: { type: 'json_object' } }
