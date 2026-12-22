@@ -12,7 +12,7 @@
 A local-first editorial reading vocabulary training web app featuring sense recognition, multi-slot connotation/nuance contrast, collocation boundaries, 4+1 discourse cloze, an interactive nuance workbench, Meara stratified self-calibration, and FSRS spaced repetition.
 
 ## Key Features
-- **6 Built-In Hand-Crafted 22-Point Sets** (zero API required): Covers all four difficulty bands — Band 1 (B1), Band 2 (B2 ×2), Band 3 (C1 ×2), and Band 4 (C2/GRE) — totaling 30 distinct target words.
+- **11 Built-In Hand-Crafted 22-Point Sets** (zero API required): Covers all four difficulty bands — Band 1 (B1), Band 2 (B2 ×3), Band 3 (C1 ×5), and Band 4 (C2/GRE ×2) — totaling 54 distinct target words.
 - **Anti-Blind-Guess 4-Stage Drill & Pre-Start Mode Lock**:
   - Part 1: Sense recognition (5 pts)
   - Part 2: Shared-pool connotation & nuance contrast, 3 clusters × 4 words → 2 slots (6 pts)

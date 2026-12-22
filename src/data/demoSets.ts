@@ -6,6 +6,7 @@ import { BAND1_URBAN_SET } from '@/data/band1Set';
 import { BAND2_CLIMATE_SET } from '@/data/band2ClimateSet';
 import { BAND3_AI_AUDIT_SET } from '@/data/band3AiAuditSet';
 import { BAND4_GRE_INQUIRY_SET } from '@/data/band4Set';
+import { EDITORIAL_PACK_SETS } from '@/data/editorialPackSets';
 
 export {
   BAND1_URBAN_SET,
@@ -2046,4 +2047,5 @@ export const BUILTIN_DEMO_SETS: VocabSetV2[] = [
   BAND2_CLIMATE_SET,
   BAND3_AI_AUDIT_SET,
   BAND4_GRE_INQUIRY_SET,
+  ...EDITORIAL_PACK_SETS,
 ];

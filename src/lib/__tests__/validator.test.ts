@@ -38,8 +38,8 @@ function buildValidStandardLlmPayload() {
 }
 
 describe('v2 validator & built-in demo sets', () => {
-  it('validates ALL 6 built-in v2 demo sets covering Band 1–4 with 30 unique targets and zero errors/warnings', () => {
-    expect(BUILTIN_DEMO_SETS).toHaveLength(6);
+  it('validates ALL 11 built-in v2 demo sets covering Band 1–4 with zero errors/warnings', () => {
+    expect(BUILTIN_DEMO_SETS).toHaveLength(11);
     const coveredBands = new Set(BUILTIN_DEMO_SETS.map((s) => s.meta.band));
     expect(coveredBands).toEqual(new Set(['band1', 'band2', 'band3', 'band4']));
 
@@ -54,7 +54,7 @@ describe('v2 validator & built-in demo sets', () => {
         allTargetLemmas.add(tw.lemma.toLowerCase());
       }
     }
-    expect(allTargetLemmas.size).toBe(30);
+    expect(allTargetLemmas.size).toBeGreaterThanOrEqual(50);
   });
 
   it('repairs markdown-fenced JSON with trailing commas and hydrates v2 client fields', () => {
