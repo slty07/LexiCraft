@@ -43,6 +43,7 @@ import {
   type ConnectionTestResult,
   type GenerateSetProgress,
 } from '@/lib/llmClient';
+import { generateStandardSetStitched } from '@/lib/stitchedGenerator';
 import { parseAndValidateAnyVocabSet } from '@/lib/validator';
 import {
   getMasteredExcludeWords,
@@ -219,13 +220,31 @@ export function ApiPromptModal({
     const controller = new AbortController();
     abortRef.current = controller;
 
-    const res = await generateVocabSetWithRepair({
-      config: secret.getSnapshot(),
-      systemPrompt: effectiveSystemPrompt,
-      userPrompt: effectiveUserPrompt,
-      signal: controller.signal,
-      onProgress: (p) => setGenProgress(p),
-    });
+    const useStitchedPipeline =
+      genTemplate === 'standard' && !secret.customSystemPrompt.trim();
+
+    const res = useStitchedPipeline
+      ? await generateStandardSetStitched({
+          config: secret.getSnapshot(),
+          promptOptions: {
+            band: genBand,
+            topic: genTopic,
+            customWords: parsedCustomWords.slice(0, 5),
+            reviewWords:
+              includeFsrsMemory && parsedCustomWords.length === 0 ? autoDueWords : [],
+            excludeWords: includeFsrsMemory ? masteredExcludeWords : [],
+            extraInstructions: secret.customUserPromptExtra,
+          },
+          signal: controller.signal,
+          onProgress: (p) => setGenProgress(p),
+        })
+      : await generateVocabSetWithRepair({
+          config: secret.getSnapshot(),
+          systemPrompt: effectiveSystemPrompt,
+          userPrompt: effectiveUserPrompt,
+          signal: controller.signal,
+          onProgress: (p) => setGenProgress(p),
+        });
 
     setGenerating(false);
     abortRef.current = null;

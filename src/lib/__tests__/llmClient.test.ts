@@ -6,6 +6,7 @@ import {
   judgeWordRelationsWithLlm,
   testLlmConnection,
 } from '@/lib/llmClient';
+import { generateStandardSetStitched } from '@/lib/stitchedGenerator';
 import type { LlmConfigSnapshot } from '@/store/useSecretStore';
 
 function buildValidLlmPayloadFromBand2() {
@@ -218,5 +219,86 @@ describe('multi-provider BYOK llmClient & repair pipeline', () => {
     expect(edges).toHaveLength(2);
     expect(edges[0]).toMatchObject({ a: 'cursory', b: 'perfunctory', relation: 'near_synonym', source: 'llm' });
     expect(edges[1]).toMatchObject({ a: 'mitigate', b: 'exacerbate', relation: 'opposite', source: 'llm' });
+  });
+
+  it('stitches a complete Standard v2 set across 4 focused requests (Stage 2+3 parallel) and repairs only failing stage', async () => {
+    const full = buildValidLlmPayloadFromBand2();
+    const stage1Json = JSON.stringify({
+      meta: full.meta,
+      targetWords: full.targetWords,
+      part1_synonym: full.part1_synonym,
+    });
+    const stage2Json = JSON.stringify({ part2_nuance: full.part2_nuance });
+    const stage3Json = JSON.stringify({ part3_collocation: full.part3_collocation });
+
+    const brokenCloze = structuredClone(full.part4_cloze);
+    brokenCloze.wordBank[5].whyNotFit = ''; // breaks Stage 4 semantic rule
+    const brokenStage4Json = JSON.stringify({ part4_cloze: brokenCloze });
+    const fixedStage4Json = JSON.stringify({ part4_cloze: full.part4_cloze });
+
+    let stage4Attempts = 0;
+    const mockFetch = vi.fn().mockImplementation(async (_url: string, init: RequestInit) => {
+      const body = JSON.parse(init.body as string);
+      const sys = String(body.messages[0].content);
+      if (sys.includes('part1_synonym')) {
+        return new Response(
+          JSON.stringify({ choices: [{ message: { content: stage1Json } }] }),
+          { status: 200 },
+        );
+      }
+      if (sys.includes('part2_nuance')) {
+        return new Response(
+          JSON.stringify({ choices: [{ message: { content: stage2Json } }] }),
+          { status: 200 },
+        );
+      }
+      if (sys.includes('part3_collocation')) {
+        return new Response(
+          JSON.stringify({ choices: [{ message: { content: stage3Json } }] }),
+          { status: 200 },
+        );
+      }
+      // Stage 4 (Cloze): fail first time, succeed on isolated Stage 4 repair
+      stage4Attempts++;
+      return new Response(
+        JSON.stringify({
+          choices: [{ message: { content: stage4Attempts === 1 ? brokenStage4Json : fixedStage4Json } }],
+        }),
+        { status: 200 },
+      );
+    });
+
+    const cfg: LlmConfigSnapshot = {
+      providerId: 'deepseek',
+      baseUrl: 'https://api.deepseek.com/v1',
+      model: 'deepseek-v4.1-flash',
+      apiKey: 'sk-test',
+      isReasoningModel: false,
+      maxOutputTokens: 8192,
+      timeoutSeconds: 60,
+      useLocalProxy: false,
+      jsonMode: 'json_object',
+    };
+
+    const messages: string[] = [];
+    const res = await generateStandardSetStitched({
+      config: cfg,
+      promptOptions: { band: 'band2', topic: 'Urban Transit' },
+      onProgress: (p) => messages.push(p.message),
+      fetchImpl: mockFetch,
+    });
+
+    expect(res.ok, !res.ok ? `${res.error}: ${(res.details ?? []).join('; ')}` : '').toBe(true);
+    if (res.ok) {
+      expect(res.repaired).toBe(true);
+      expect(res.data.schemaVersion).toBe(2);
+      expect(res.data.kind).toBe('standard');
+    }
+    // 1 (Stage 1) + 1 (Stage 2) + 1 (Stage 3) + 2 (Stage 4 initial + isolated repair) = 5 calls total
+    expect(mockFetch).toHaveBeenCalledTimes(5);
+    expect(stage4Attempts).toBe(2);
+    expect(messages.some((m) => m.includes('1/4'))).toBe(true);
+    expect(messages.some((m) => m.includes('2/4'))).toBe(true);
+    expect(messages.some((m) => m.includes('3/4'))).toBe(true);
   });
 });
